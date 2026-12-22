@@ -1,0 +1,96 @@
+.nk-callout {
+	margin: 1em 0;
+	border: 1px solid var(--tpc-table-border);
+	border-inline-start: 4px solid var(--tpc-table-border);
+	border-radius: 4px;
+	background: var(--nk-state-bg);
+	color: var(--tpc-foreground);
+}
+.nk-callout:not([data-nk-state="none"]) {
+	border-inline-start-color: var(--nk-state-line);
+}
+.nk-callout-head {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	padding: 0.5em 0.9em;
+	font-weight: 700;
+}
+.nk-callout-icon {
+	display: flex;
+	flex: none;
+	color: var(--nk-state-line);
+}
+.nk-callout-icon svg {
+	display: block;
+	margin: 0;
+	width: 1.25em;
+	height: 1.25em;
+	fill: none;
+}
+.nk-callout-content {
+	overflow-x: auto;
+	padding: 0 0.9em 0.7em;
+}
+.nk-callout-content > :first-child {
+	margin-top: 0;
+}
+.nk-callout-content > :last-child {
+	margin-bottom: 0;
+}
+
+/* Without its title: the icon stands at the start of the text, and the name of the type is kept for
+   screen readers */
+.nk-callout-untitled {
+	display: flex;
+}
+.nk-callout-untitled > .nk-callout-head {
+	display: block;
+	flex: none;
+	padding: 0.6em 0 0.6em 0.9em;
+}
+/* the icon is laid in a line of text, level with the first line of the content */
+.nk-callout-untitled .nk-callout-icon {
+	display: inline;
+}
+.nk-callout-untitled .nk-callout-icon svg {
+	display: inline-block;
+	vertical-align: -0.25em;
+}
+.nk-callout-untitled > .nk-callout-content {
+	flex: 1;
+	min-width: 0;
+	padding: 0.6em 0.9em;
+}
+.nk-callout-untitled .nk-callout-label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Folding: the native marker of <summary> is replaced by a chevron at the end of the line */
+summary.nk-callout-head {
+	min-height: 2.75em;
+	box-sizing: border-box;
+	cursor: pointer;
+	list-style: none;
+}
+summary.nk-callout-head::-webkit-details-marker {
+	display: none;
+}
+summary.nk-callout-head::after {
+	content: "";
+	flex: none;
+	width: 0.5em;
+	height: 0.5em;
+	margin-inline-start: auto;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(-45deg);
+}
+details[open] > summary.nk-callout-head::after {
+	transform: rotate(45deg);
+}

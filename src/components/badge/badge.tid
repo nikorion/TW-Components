@@ -1,0 +1,20 @@
+title: $:/plugins/nikorion/components/badge
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!--
+A short label in the text. Only the four states bring a colour, always with their icon: the colour is
+never alone to tell the state. Any other type gives a neutral badge.
+-->
+\procedure badge(type:"", src:"")
+\whitespace trim
+<$let
+	nk-type-tiddler={{{ [[$:/plugins/nikorion/components/callout/types/]addsuffix<type>] }}}
+	nk-components-state={{{ [<nk-type-tiddler>get[state]] :else[[none]] }}}
+>
+<span class="nk-badge" data-nk-state=<<nk-components-state>>>
+<%if [<nk-components-state>!match[none]] %><$transclude $tiddler=<<nk-type-tiddler>> $mode="inline"/><%endif%>
+<span><$transclude $variable="src" $mode="inline"/></span>
+</span>
+</$let>
+\end

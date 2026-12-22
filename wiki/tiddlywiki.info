@@ -1,0 +1,69 @@
+{
+  "description": "TW-Components development wiki",
+  "plugins": [
+    "nikorion/components",
+    "tiddlywiki/highlight",
+    "nikorion/scroll-layout",
+    "nikorion/math",
+    "nikorion/font-manager",
+    "nikorion/detect-language",
+    "nikorion/dev-lingo"
+  ],
+  "themes": [
+    "tiddlywiki/vanilla"
+  ],
+  "languages": [
+    "fr-FR"
+  ],
+  "config": {
+    "retain-original-tiddler-path": true
+  },
+  "build": {
+    "plugin-json": [
+      "--output",
+      "dist",
+      "--render",
+      "$:/core/templates/exporters/JsonFile",
+      "TW-Components-Plugin.json",
+      "text/plain",
+      "",
+      "exportFilter",
+      "[[$:/plugins/nikorion/components]]"
+    ],
+    "demo": [
+      "--output",
+      "docs",
+      "--render",
+      "$:/core/templates/exporters/JsonFile",
+      "TW-Components-Plugin.json",
+      "text/plain",
+      "",
+      "exportFilter",
+      "[[$:/plugins/nikorion/components]]",
+      "--savetiddlers",
+      "[!is[system]] :filter[get[type]prefix[image/]] -[get[type]match[image/svg+xml]]",
+      "images",
+      "--setfield",
+      "[!is[system]] :filter[get[type]prefix[image/]] -[get[type]match[image/svg+xml]]",
+      "_canonical_uri",
+      "$:/core/templates/canonical-uri-external-image",
+      "text/plain",
+      "--setfield",
+      "[!is[system]] :filter[get[type]prefix[image/]] -[get[type]match[image/svg+xml]]",
+      "text",
+      "",
+      "text/plain",
+      "--rendertiddler",
+      "$:/core/save/offline-external-js",
+      "index.html",
+      "text/plain",
+      "",
+      "publishFilter",
+      "-[[$:/config/SyncFilter]] -[[$:/config/FileSystemPaths]] -[[$:/config/OriginalTiddlerPaths]] -[[$:/plugins/wikilabs/link-to-tabs]] -[[$:/plugins/wikilabs/link-to-tabs/config]] -[[$:/plugins/kookma/commander]] -[[$:/plugins/oeyoews/tiddlywiki-codemirror-6]]",
+      "--render",
+      "$:/core/templates/tiddlywiki5.js",
+      "[[tiddlywikicore-]addsuffix<version>addsuffix[.js]]",
+      "text/plain"
+    ]
+  }
+}

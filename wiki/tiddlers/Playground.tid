@@ -1,0 +1,62 @@
+created: 20261222230000000
+creator: nikorion
+modified: 20261222230000000
+modifier: nikorion
+title: Playground
+type: text/vnd.tiddlywiki
+
+<<dev-lingo "Playground/Types" mode="block">>
+
+<<callout type:"note" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"abstract" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"info" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"tip" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"success" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"question" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"warning" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"danger" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"example" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"todo" src:"<<dev-lingo Playground/Sample>>">>
+
+<<dev-lingo "Playground/Untitled" mode="block">>
+
+<<callout type:"note" showTitle:"no" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"info" showTitle:"no" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"success" showTitle:"no" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"warning" showTitle:"no" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"danger" showTitle:"no" src:"<<dev-lingo Playground/Sample>>">>
+
+<<dev-lingo "Playground/Fold" mode="block">>
+
+<<callout type:"question" fold:"closed" src:"<<dev-lingo Playground/Sample>>">>
+
+<<callout type:"warning" fold:"open" title:"Title" src:"""
+* ''one''
+* [[two|Playground]]
+
+|!A |!B |
+|1 |2 |
+""">>
+
+<<dev-lingo "Playground/Badges" mode="block">>
+
+<<badge src:"neutral">> <<badge info "info">> <<badge success "success">> <<badge warning "warning">> <<badge danger "danger">>
+
+<<dev-lingo "Playground/Cards" mode="block">>
+
+<<card header:"OGG" text:"<<dev-lingo Playground/Sample>>">>
+
+<<card title:"OGG" text:"<<dev-lingo Playground/Sample>>">>

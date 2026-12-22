@@ -1,0 +1,20 @@
+title: $:/plugins/nikorion/components/card
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!--
+A card: one subject, set apart in a frame. It tells no state, so it has no type and no colour.
+The names of its parameters are those of the card of Shiraz, so that its calls still work.
+-->
+\procedure card(header:"", title:"", text:"")
+\whitespace trim
+<div class="nk-card">
+<%if [<header>!is[blank]] %><div class="nk-card-header"><$transclude $variable="header" $mode="inline"/></div><%endif%>
+<%if [<title>!is[blank]] %><div class="nk-card-title"><$transclude $variable="title" $mode="inline"/></div><%endif%>
+<%if [<text>!is[blank]] %>
+<div class="nk-card-content">
+<%if [<text>has[text]] %><$transclude $tiddler=<<text>> $mode="block"/><%else%><$transclude $variable="text" $mode="block"/><%endif%>
+</div>
+<%endif%>
+</div>
+\end

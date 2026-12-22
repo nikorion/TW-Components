@@ -1,0 +1,29 @@
+.nk-card {
+	margin: 1em 0;
+	border: 1px solid var(--tpc-table-border);
+	border-radius: 4px;
+	background: var(--tpc-tiddler-background);
+	color: var(--tpc-foreground);
+	overflow: hidden;
+}
+.nk-card-header {
+	padding: 0.5em 0.9em;
+	border-bottom: 1px solid var(--tpc-table-border);
+	background: var(--tpc-table-header-background);
+	font-weight: 700;
+}
+.nk-card-title {
+	padding: 0.6em 0.9em 0;
+	font-size: 1.15em;
+	font-weight: 600;
+}
+.nk-card-content {
+	overflow-x: auto;
+	padding: 0.6em 0.9em;
+}
+.nk-card-content > :first-child {
+	margin-top: 0;
+}
+.nk-card-content > :last-child {
+	margin-bottom: 0;
+}

@@ -1,0 +1,60 @@
+title: $:/plugins/nikorion/components/language/en-GB/readme
+type: text/vnd.tiddlywiki
+
+Three components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart.
+
+''Their colour only tells a state'': information, success, warning or danger. It never decorates. Every other type keeps the colours of the text, and its icon and title tell it apart. All the colours come from the palette of the wiki.
+
+!! Callout
+
+```
+<<callout warning "Back up your wiki first.">>
+<<callout type:"tip" title:"Good to know" src:"""
+* A list
+* with ''wikitext''
+""">>
+```
+
+<<callout warning "Back up your wiki first.">>
+
+|!Parameter |!Default |!Role |
+|`type` |`note` |one of the types below; an unknown type gives a `note` |
+|`src` | |the text, or the title of a tiddler to show |
+|`title` |name of the type |the title |
+|`showTitle` |`yes` |`no` hides the title and keeps the icon; ignored if the callout folds |
+|`fold` | |`open` or `closed`: the callout folds, and starts in that state |
+
+!! Types
+
+|!Type |!Colour |
+|`info`, `success`, `warning`, `danger` |the colour of the state |
+|`note`, `abstract`, `tip`, `question`, `example`, `todo` |none |
+
+!! Badge
+
+```
+<<badge success "Tested">> <<badge danger "Broken">> <<badge src:"Draft">>
+```
+
+<<badge success "Tested">> <<badge danger "Broken">> <<badge src:"Draft">>
+
+`type` takes one of the four states; without it, or with any other type, the badge is neutral.
+
+!! Card
+
+```
+<<card header:"OGG" text:"A container for audio and video.">>
+```
+
+<<card header:"OGG" text:"A container for audio and video.">>
+
+|!Parameter |!Role |
+|`header` |the band at the top |
+|`title` |a title, above the text |
+|`text` |the text, or the title of a tiddler to show |
+
+All three are optional. A card tells no state, so it has no colour.
+
+!! With Shiraz
+
+Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.

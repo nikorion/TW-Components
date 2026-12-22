@@ -1,0 +1,12 @@
+title: $:/plugins/nikorion/components/language/en-GB/Callout/
+
+note: Note
+abstract: Summary
+info: Information
+tip: Tip
+success: Success
+question: Question
+warning: Warning
+danger: Danger
+example: Example
+todo: To do

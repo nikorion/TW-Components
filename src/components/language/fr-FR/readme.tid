@@ -1,0 +1,60 @@
+title: $:/plugins/nikorion/components/language/fr-FR/readme
+type: text/vnd.tiddlywiki
+
+Trois composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part.
+
+''Leur couleur ne dit qu’un état'' : information, succès, avertissement ou danger. Elle ne décore jamais. Les autres types gardent les couleurs du texte ; leur icône et leur titre les distinguent. Toutes les couleurs viennent de la palette du wiki.
+
+!! Callout
+
+```
+<<callout warning "Sauvegardez d’abord votre wiki.">>
+<<callout type:"tip" title:"Bon à savoir" src:"""
+* Une liste
+* en ''wikitexte''
+""">>
+```
+
+<<callout warning "Sauvegardez d’abord votre wiki.">>
+
+|!Paramètre |!Par défaut |!Rôle |
+|`type` |`note` |un des types ci-dessous ; un type inconnu donne une `note` |
+|`src` | |le texte, ou le titre d’un tiddler à afficher |
+|`title` |nom du type |le titre |
+|`showTitle` |`yes` |`no` masque le titre et garde l’icône ; sans effet si le callout se replie |
+|`fold` | |`open` ou `closed` : le callout se replie, et s’affiche d’abord ouvert ou fermé |
+
+!! Types
+
+|!Type |!Couleur |
+|`info`, `success`, `warning`, `danger` |celle de l’état |
+|`note`, `abstract`, `tip`, `question`, `example`, `todo` |aucune |
+
+!! Badge
+
+```
+<<badge success "Testé">> <<badge danger "En panne">> <<badge src:"Brouillon">>
+```
+
+<<badge success "Testé">> <<badge danger "En panne">> <<badge src:"Brouillon">>
+
+`type` prend un des quatre états ; sans lui, ou avec un autre type, le badge est neutre.
+
+!! Fiche
+
+```
+<<card header:"OGG" text:"Un conteneur pour le son et la vidéo.">>
+```
+
+<<card header:"OGG" text:"Un conteneur pour le son et la vidéo.">>
+
+|!Paramètre |!Rôle |
+|`header` |le bandeau du haut |
+|`title` |un titre, au-dessus du texte |
+|`text` |le texte, ou le titre d’un tiddler à afficher |
+
+Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
+
+!! Avec Shiraz
+
+Shiraz définit aussi `callout`, `badge` et `card`. Si les deux plugins sont actifs, ceux de Components sont utilisés. Les appels écrits pour Shiraz marchent encore, mais `width`, `class`, `subtitle` et `footer` sont ignorés.

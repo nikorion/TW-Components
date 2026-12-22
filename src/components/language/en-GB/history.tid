@@ -1,0 +1,4 @@
+title: $:/plugins/nikorion/components/language/en-GB/history
+type: text/vnd.tiddlywiki
+
+* ''0.1.0'' (2026-12-22) -- First version: `callout`, `badge` and `card`.

@@ -1,0 +1,47 @@
+title: $:/plugins/nikorion/components/callout
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!--
+A framed remark. Each type is a tiddler of $:/plugins/nikorion/components/callout/types/: its text is the icon,
+its "state" field the only source of colour (none = neutral). An unknown type falls back to "note".
+The first three parameters keep the order of the callout of Shiraz, so that its calls still work.
+-->
+\procedure nk-callout-body()
+<%if [<src>has[text]] %><$transclude $tiddler=<<src>> $mode="block"/><%else%><$transclude $variable="src" $mode="block"/><%endif%>
+\end
+
+\procedure nk-callout-head()
+\whitespace trim
+<span class="nk-callout-icon"><$transclude $tiddler=<<nk-type-tiddler>> $mode="inline"/></span>
+<span class="nk-callout-label"><$text text=<<nk-title>>/></span>
+\end
+
+\procedure callout(type:"note", src:"", title:"", showTitle:"yes", fold:"")
+\whitespace trim
+<$let
+	nk-types="$:/plugins/nikorion/components/callout/types/"
+	nk-type={{{ [<nk-types>addsuffix<type>get[text]then<type>] :else[[note]] }}}
+	nk-type-tiddler={{{ [<nk-types>addsuffix<nk-type>] }}}
+	nk-components-state={{{ [<nk-type-tiddler>get[state]] :else[[none]] }}}
+	nk-label-key={{{ [[Callout/]addsuffix<nk-type>] }}}
+	nk-title={{{ [<title>!is[blank]] :else[function[components-lingo-text],<nk-label-key>] }}}
+>
+<%if [<fold>match[open]] [<fold>match[closed]] %>
+<$genesis $type="details" class="nk-callout" data-nk-state=<<nk-components-state>> $names="[<fold>match[open]]" $values="[<fold>match[open]]">
+<summary class="nk-callout-head"><<nk-callout-head>></summary>
+<div class="nk-callout-content"><<nk-callout-body>></div>
+</$genesis>
+<%elseif [<showTitle>match[no]] %>
+<div class="nk-callout nk-callout-untitled" role="note" data-nk-state=<<nk-components-state>>>
+<div class="nk-callout-head"><<nk-callout-head>></div>
+<div class="nk-callout-content"><<nk-callout-body>></div>
+</div>
+<%else%>
+<div class="nk-callout" role="note" data-nk-state=<<nk-components-state>>>
+<div class="nk-callout-head"><<nk-callout-head>></div>
+<%if [<src>!is[blank]] %><div class="nk-callout-content"><<nk-callout-body>></div><%endif%>
+</div>
+<%endif%>
+</$let>
+\end
