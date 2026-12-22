@@ -1,4 +1,4 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
-* ''0.1.0'' (2026-12-22) -- Première version : `callout`, `badge` et `card`.
+* ''0.1.0'' (2026-12-22) -- Première version : `callout`, `badge` et `card`. Chaque type de callout a sa couleur.

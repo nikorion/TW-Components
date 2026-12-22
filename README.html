@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14151f">
 <title>TW-Components</title>
-<meta name="description" content="A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Colour only tells a state; it never decorates.">
+<meta name="description" content="A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Each colour has one meaning; it never decorates.">
 <meta name="generator" content="markdown-html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23b8a4ff'/%3E%3Cstop%20offset='.55'%20stop-color='%236fd3f2'/%3E%3Cstop%20offset='1'%20stop-color='%23ff9fcf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%2314151f'/%3E%3Cpath%20d='M9%208h9a5%205%200%200%201%200%2010h-4l6%206'%20fill='none'%20stroke='url(%23g)'%20stroke-width='3.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M9%208v16'%20stroke='url(%23g)'%20stroke-width='3.2'%20stroke-linecap='round'/%3E%3C/svg%3E">
 <noscript><style>.lang-page[hidden],.lang-page main[hidden]{display:block}.lang-page .langues{display:none}</style></noscript>
@@ -950,14 +950,14 @@
 <body>
 <a class="evitement" href="#en-contenu">Skip to content</a>
 <div class="progression" aria-hidden="true"></div>
-<div class="lang-page" lang="en" data-lang="en" data-titre="TW-Components" data-description="A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Colour only tells a state; it never decorates." data-evitement="Skip to content" data-sommaire="Contents" data-copie-ok="Code copied to clipboard" data-copie-echec="Copy failed: the code is selected, press Ctrl+C"><header class="entete" aria-label="English">
+<div class="lang-page" lang="en" data-lang="en" data-titre="TW-Components" data-description="A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Each colour has one meaning; it never decorates." data-evitement="Skip to content" data-sommaire="Contents" data-copie-ok="Code copied to clipboard" data-copie-echec="Copy failed: the code is selected, press Ctrl+C"><header class="entete" aria-label="English">
 <div class="aurore" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="grille">
 <div class="entete-texte">
 <nav class="langues" aria-label="Language"><ul><li><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button></li><li><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button></li></ul></nav>
 <h1>TW-Components</h1>
 <div class="chapo">
-<p>A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Colour only tells a state; it never decorates.</p>
+<p>A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Each colour has one meaning; it never decorates.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async">
 <img src="https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue" alt="TiddlyWiki" loading="lazy" decoding="async"></p>
@@ -1003,13 +1003,13 @@
 </div>
 <p>The plugin’s readme lists every parameter and type.</p>
 <h2 id="en-the-rule-on-colour">The rule on colour<a class="ancre" href="#en-the-rule-on-colour"><span class="visuellement-cache">Link to section « The rule on colour »</span><span aria-hidden="true">#</span></a></h2>
-<p>Four states have a colour: <code>info</code>, <code>success</code>, <code>warning</code> and <code>danger</code>. Everything else keeps the colours of the text, and is told apart by its icon and title. A state is never shown by colour alone: its icon always comes with it.</p>
+<p>Each type of callout has its own colour, and a badge takes the colour of one of the 4 states: <code>info</code>, <code>success</code>, <code>warning</code> or <code>danger</code>. Only <code>note</code> and <code>todo</code> share one, the grey. A colour never stands alone: an icon always comes with it. A card tells no type and no state, so it has no colour.</p>
 <p>No colour is written in the stylesheets. They all come from the palette, in this order:</p>
 <ol>
-<li><code>nk-&lt;state&gt;-line</code>, <code>nk-&lt;state&gt;</code> and <code>nk-&lt;state&gt;-bg</code>, if the palette and the theme provide them (Folio does);</li>
-<li>otherwise the <code>stability-*</code> keys of TiddlyWiki, mixed with the text colour. Used alone, some of them are hard to see on a dark background.</li>
+<li><code>nk-&lt;kind&gt;-line</code> and <code>nk-&lt;kind&gt;-bg</code>, if the palette and the theme provide them (Folio does);</li>
+<li>otherwise the 4 <code>stability-*</code> keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background.</li>
 </ol>
-<p>The colour of a state reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.</p>
+<p>Every colour reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.</p>
 <h2 id="en-installation">Installation<a class="ancre" href="#en-installation"><span class="visuellement-cache">Link to section « Installation »</span><span aria-hidden="true">#</span></a></h2>
 <p>The plugin is not published yet. Build it, then drag <code>dist/TW-Components-Plugin.json</code> onto your wiki. It requires TiddlyWiki 5.4.0 or later.</p>
 <h2 id="en-development">Development<a class="ancre" href="#en-development"><span class="visuellement-cache">Link to section « Development »</span><span aria-hidden="true">#</span></a></h2>
@@ -1022,9 +1022,9 @@
 </div>
 <p><code>pnpm build</code> alone needs <code>TIDDLYWIKI_PLUGIN_PATH</code>: point it to <code>../tw-dev/.state/TW-Components/plugins</code>, created by <code>pnpm dev</code>.</p>
 <h2 id="en-structure">Structure<a class="ancre" href="#en-structure"><span class="visuellement-cache">Link to section « Structure »</span><span aria-hidden="true">#</span></a></h2>
-<p>Each component has its own folder in <code>src/components/</code>, with its procedure and its stylesheet in separate files. <code>styles/states.css</code> holds the only thing they share: the colours of the states.</p>
-<p><strong>Add a type of callout</strong>: create a tiddler in <code>callout/types/</code>, with the icon as its text, and its name in the <code>callout.multids</code> file of each language. Give it a <code>state</code> field only if it tells one of the four states.</p>
-<p><strong>Restyle a component from a theme</strong>: target its <code>nk-*</code> classes and the <code>data-nk-state</code> attribute. The plugin needs no theme, and no theme needs the plugin.</p>
+<p>Each component has its own folder in <code>src/components/</code>, with its procedure and its stylesheet in separate files. <code>styles/kinds.css</code> holds the only thing they share: the colours.</p>
+<p><strong>Add a type of callout</strong>: create a tiddler in <code>callout/types/</code>, with the icon as its text, and its name in the <code>callout.multids</code> file of each language. Its <code>kind</code> field names its colour: one that exists, or a new one to add to <code>styles/kinds.css</code>.</p>
+<p><strong>Restyle a component from a theme</strong>: target its <code>nk-*</code> classes and the <code>data-nk-kind</code> attribute. The plugin needs no theme, and no theme needs the plugin.</p>
 <h2 id="en-credits">Credits<a class="ancre" href="#en-credits"><span class="visuellement-cache">Link to section « Credits »</span><span aria-hidden="true">#</span></a></h2>
 <p>The icons come from <a href="https://lucide.dev" class="externe avec-fin" rel="noopener"><span class="mot-fin">Lucide</span></a>. The parameters follow those of <a href="https://github.com/kookma/TW-Shiraz" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">Shiraz</span></span></a> by Mohammad Rahmani, so that existing calls still work.</p>
 <p>Developed with assistance from Anthropic Claude for code, review and documentation.</p>
@@ -1035,18 +1035,18 @@
 </div>
 <footer class="pied" aria-label="English">
 <div class="grille">
-<p>Page generated from <code>README.md</code> · <time datetime="2026-12-22">December 22, 2026</time> · <a href="#en-contenu">Back to top</a></p>
+<p>Page generated from <code>README.md</code> · <time datetime="2026-12-23">December 23, 2026</time> · <a href="#en-contenu">Back to top</a></p>
 <ul class="normes" aria-label="Standards and conventions followed"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA: no violation detected by axe-core (automated check, not exhaustive)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">Valid HTML: html-validate, recommended rules, 0 errors</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Offline, no trackers: system fonts, no external script or stylesheet</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Full keyboard support: skip link, contents (Alt+S, arrows), every control reachable</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Reduced motion honoured: animations off when the system asks for it</span></li></ul>
 </div>
 </footer></div>
-<div class="lang-page" lang="fr" data-lang="fr" data-titre="TW-Components" data-description="Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le callout (remarque encadrée), le badge et la fiche. La couleur ne dit qu’un état…" data-evitement="Aller au contenu" data-sommaire="Sommaire" data-copie-ok="Code copié dans le presse-papiers" data-copie-echec="Copie impossible : le code est sélectionné, utilisez Ctrl+C" hidden><header class="entete" aria-label="Français">
+<div class="lang-page" lang="fr" data-lang="fr" data-titre="TW-Components" data-description="Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le callout (remarque encadrée), le badge et la fiche. Chaque couleur a un seul…" data-evitement="Aller au contenu" data-sommaire="Sommaire" data-copie-ok="Code copié dans le presse-papiers" data-copie-echec="Copie impossible : le code est sélectionné, utilisez Ctrl+C" hidden><header class="entete" aria-label="Français">
 <div class="aurore" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="grille">
 <div class="entete-texte">
 <nav class="langues" aria-label="Langue"><ul><li><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button></li><li><button type="button" data-lang="fr" lang="fr" aria-pressed="true">Français</button></li></ul></nav>
 <h1>TW-Components</h1>
 <div class="chapo">
-<p>Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note&nbsp;: le callout (remarque encadrée), le badge et la fiche. La couleur ne dit qu’un état ; elle ne décore jamais.</p>
+<p>Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note&nbsp;: le callout (remarque encadrée), le badge et la fiche. Chaque couleur a un seul sens ; elle ne décore jamais.</p>
 </div>
 <p class="badges"><img src="https://img.shields.io/badge/status-experimental-orange" alt="Status" loading="lazy" decoding="async">
 <img src="https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue" alt="TiddlyWiki" loading="lazy" decoding="async"></p>
@@ -1092,13 +1092,13 @@
 </div>
 <p>Le readme du plugin décrit tous les paramètres et tous les types.</p>
 <h2 id="fr-la-règle-sur-la-couleur">La règle sur la couleur<a class="ancre" href="#fr-la-règle-sur-la-couleur"><span class="visuellement-cache">Lien vers la section « La règle sur la couleur »</span><span aria-hidden="true">#</span></a></h2>
-<p>Quatre états ont une couleur&nbsp;: <code>info</code>, <code>success</code>, <code>warning</code> et <code>danger</code>. Tout le reste garde les couleurs du texte et se distingue par son icône et son titre. La couleur n’est jamais seule à dire un état&nbsp;: son icône l’accompagne toujours.</p>
+<p>Chaque type de callout a sa couleur, et un badge prend celle d’un des 4 états&nbsp;: <code>info</code>, <code>success</code>, <code>warning</code> ou <code>danger</code>. Seuls <code>note</code> et <code>todo</code> partagent la leur, le gris. Une couleur n’est jamais seule&nbsp;: une icône l’accompagne toujours. Une fiche n’a ni type ni état, donc pas de couleur.</p>
 <p>Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes de la palette, dans cet ordre&nbsp;:</p>
 <ol>
-<li><code>nk-&lt;état&gt;-line</code>, <code>nk-&lt;état&gt;</code> et <code>nk-&lt;état&gt;-bg</code>, si la palette et le thème les fournissent (c’est le cas de Folio) ;</li>
-<li>sinon, les clés <code>stability-*</code> de TiddlyWiki, mélangées à la couleur du texte. Seules, certaines se voient mal sur un fond sombre.</li>
+<li><code>nk-&lt;genre&gt;-line</code> et <code>nk-&lt;genre&gt;-bg</code>, si la palette et le thème les fournissent (c’est le cas de Folio) ;</li>
+<li>sinon, les 4 clés <code>stability-*</code> de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre.</li>
 </ol>
-<p>La couleur d’un état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.</p>
+<p>Chaque couleur atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.</p>
 <h2 id="fr-installation">Installation<a class="ancre" href="#fr-installation"><span class="visuellement-cache">Lien vers la section « Installation »</span><span aria-hidden="true">#</span></a></h2>
 <p>Le plugin n’est pas encore publié. Construisez-le, puis glissez <code>dist/TW-Components-Plugin.json</code> sur votre wiki. Il nécessite TiddlyWiki 5.4.0 ou plus récent.</p>
 <h2 id="fr-développement">Développement<a class="ancre" href="#fr-développement"><span class="visuellement-cache">Lien vers la section « Développement »</span><span aria-hidden="true">#</span></a></h2>
@@ -1111,9 +1111,9 @@
 </div>
 <p>La commande <code>pnpm build</code> seule a besoin de la variable <code>TIDDLYWIKI_PLUGIN_PATH</code>&nbsp;: faites-la pointer sur <code>../tw-dev/.state/TW-Components/plugins</code>, créé par <code>pnpm dev</code>.</p>
 <h2 id="fr-structure">Structure<a class="ancre" href="#fr-structure"><span class="visuellement-cache">Lien vers la section « Structure »</span><span aria-hidden="true">#</span></a></h2>
-<p>Chaque composant a son dossier dans <code>src/components/</code>, avec sa procédure et sa feuille de style dans des fichiers séparés. <code>styles/states.css</code> contient la seule chose qu’ils partagent&nbsp;: les couleurs des états.</p>
-<p><strong>Ajouter un type de callout</strong>&nbsp;: créez un tiddler dans <code>callout/types/</code>, avec l’icône pour texte, et ajoutez son nom au fichier <code>callout.multids</code> de chaque langue. Donnez-lui un champ <code>state</code> seulement s’il exprime un des quatre états.</p>
-<p><strong>Changer le style depuis un thème</strong>&nbsp;: visez les classes <code>nk-*</code> et l’attribut <code>data-nk-state</code>. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.</p>
+<p>Chaque composant a son dossier dans <code>src/components/</code>, avec sa procédure et sa feuille de style dans des fichiers séparés. <code>styles/kinds.css</code> contient la seule chose qu’ils partagent&nbsp;: les couleurs.</p>
+<p><strong>Ajouter un type de callout</strong>&nbsp;: créez un tiddler dans <code>callout/types/</code>, avec l’icône pour texte, et ajoutez son nom au fichier <code>callout.multids</code> de chaque langue. Son champ <code>kind</code> (genre) nomme sa couleur&nbsp;: une qui existe, ou une nouvelle à ajouter dans <code>styles/kinds.css</code>.</p>
+<p><strong>Changer le style depuis un thème</strong>&nbsp;: visez les classes <code>nk-*</code> et l’attribut <code>data-nk-kind</code>. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.</p>
 <h2 id="fr-crédits">Crédits<a class="ancre" href="#fr-crédits"><span class="visuellement-cache">Lien vers la section « Crédits »</span><span aria-hidden="true">#</span></a></h2>
 <p>Les icônes viennent de <a href="https://lucide.dev" class="externe avec-fin" rel="noopener"><span class="mot-fin">Lucide</span></a>. Les paramètres suivent ceux de <a href="https://github.com/kookma/TW-Shiraz" class="externe avec-fin" rel="noopener"><span class="icone-mot"><svg class="icone-marque" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg> <span class="mot-fin">Shiraz</span></span></a>, de Mohammad Rahmani, pour que les appels existants marchent encore.</p>
 <p>Développé avec l’aide d’Anthropic Claude pour le code, la relecture et la documentation.</p>
@@ -1124,7 +1124,7 @@
 </div>
 <footer class="pied" aria-label="Français">
 <div class="grille">
-<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-22">22 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
+<p>Page générée depuis <code>README.fr.md</code> · <time datetime="2026-12-23">23 décembre 2026</time> · <a href="#fr-contenu">Haut de page</a></p>
 <ul class="normes" aria-label="Normes et conventions respectées"><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0 0-.01M5 8.5l7 1.5 7-1.5M12 10v4.5M9 20l3-5.5 3 5.5"></path></svg><span class="norme-libelle">WCAG 2.2 AA : aucune violation détectée par axe-core (contrôle automatique, non exhaustif)</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"></path></svg><span class="norme-libelle">HTML valide : html-validate, règles recommandées, 0 erreur</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4-2.6M22 8.8a15 15 0 0 0-8-3.7M5 12.9a10 10 0 0 1 3.5-2M19 12.9a10 10 0 0 0-3.5-2M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"></path></svg><span class="norme-libelle">Hors ligne, sans traceur : polices système, aucun script ni style externe</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg><span class="norme-libelle">Clavier complet : lien d’évitement, sommaire (Alt+S, flèches), tous les contrôles atteignables</span></li><li class="norme" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6"></path></svg><span class="norme-libelle">Mouvement réduit respecté : animations coupées si le système le demande</span></li></ul>
 </div>
 </footer></div>

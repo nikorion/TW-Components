@@ -10,10 +10,10 @@ never alone to tell the state. Any other type gives a neutral badge.
 \whitespace trim
 <$let
 	nk-type-tiddler={{{ [[$:/plugins/nikorion/components/callout/types/]addsuffix<type>] }}}
-	nk-components-state={{{ [<nk-type-tiddler>get[state]] :else[[none]] }}}
+	nk-components-kind={{{ [<type>match[info]] [<type>match[success]] [<type>match[warning]] [<type>match[danger]] :else[[none]] }}}
 >
-<span class="nk-badge" data-nk-state=<<nk-components-state>>>
-<%if [<nk-components-state>!match[none]] %><$transclude $tiddler=<<nk-type-tiddler>> $mode="inline"/><%endif%>
+<span class="nk-badge" data-nk-kind=<<nk-components-kind>>>
+<%if [<nk-components-kind>!match[none]] %><$transclude $tiddler=<<nk-type-tiddler>> $mode="inline"/><%endif%>
 <span><$transclude $variable="src" $mode="inline"/></span>
 </span>
 </$let>

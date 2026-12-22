@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le callout (remarque encadrée), le badge et la fiche. La couleur ne dit qu’un état ; elle ne décore jamais.
+Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le callout (remarque encadrée), le badge et la fiche. Chaque couleur a un seul sens ; elle ne décore jamais.
 
 ## Présentation
 
@@ -19,14 +19,14 @@ Le readme du plugin décrit tous les paramètres et tous les types.
 
 ## La règle sur la couleur
 
-Quatre états ont une couleur : `info`, `success`, `warning` et `danger`. Tout le reste garde les couleurs du texte et se distingue par son icône et son titre. La couleur n’est jamais seule à dire un état : son icône l’accompagne toujours.
+Chaque type de callout a sa couleur, et un badge prend celle d’un des 4 états : `info`, `success`, `warning` ou `danger`. Seuls `note` et `todo` partagent la leur, le gris. Une couleur n’est jamais seule : une icône l’accompagne toujours. Une fiche n’a ni type ni état, donc pas de couleur.
 
 Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes de la palette, dans cet ordre :
 
-1. `nk-<état>-line`, `nk-<état>` et `nk-<état>-bg`, si la palette et le thème les fournissent (c’est le cas de Folio) ;
-2. sinon, les clés `stability-*` de TiddlyWiki, mélangées à la couleur du texte. Seules, certaines se voient mal sur un fond sombre.
+1. `nk-<genre>-line` et `nk-<genre>-bg`, si la palette et le thème les fournissent (c’est le cas de Folio) ;
+2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre.
 
-La couleur d’un état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
+Chaque couleur atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
 
 ## Installation
 
@@ -46,11 +46,11 @@ La commande `pnpm build` seule a besoin de la variable `TIDDLYWIKI_PLUGIN_PATH`�
 
 ## Structure
 
-Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/states.css` contient la seule chose qu’ils partagent : les couleurs des états.
+Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/kinds.css` contient la seule chose qu’ils partagent : les couleurs.
 
-**Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Donnez-lui un champ `state` seulement s’il exprime un des quatre états.
+**Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
 
-**Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-state`. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
+**Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 
 ## Crédits
 

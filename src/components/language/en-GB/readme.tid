@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Three components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart.
 
-''Their colour only tells a state'': information, success, warning or danger. It never decorates. Every other type keeps the colours of the text, and its icon and title tell it apart. All the colours come from the palette of the wiki.
+''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. All the colours come from the palette of the wiki.
 
 !! Callout
 
@@ -26,9 +26,19 @@ Three components for the content of your notes: the callout, a framed remark; th
 
 !! Types
 
-|!Type |!Colour |
-|`info`, `success`, `warning`, `danger` |the colour of the state |
-|`note`, `abstract`, `tip`, `question`, `example`, `todo` |none |
+|!Type |!For |!Colour with Folio |
+|`note` |a remark, an opinion |grey |
+|`abstract` |a definition, a summary |cyan |
+|`info` |a detail |blue |
+|`tip` |advice |orange |
+|`success` |a good result |green |
+|`question` |a question |purple |
+|`warning` |a trap, a risk of confusion |yellow |
+|`danger` |a loss of data, a failure, a safety issue |red |
+|`example` |an example |magenta |
+|`todo` |something left to do |grey |
+
+Other palettes give close hues, taken from their own colours.
 
 !! Badge
 

@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Trois composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part.
 
-''Leur couleur ne dit qu’un état'' : information, succès, avertissement ou danger. Elle ne décore jamais. Les autres types gardent les couleurs du texte ; leur icône et leur titre les distinguent. Toutes les couleurs viennent de la palette du wiki.
+''Chaque couleur a un seul sens'' : le type d’un callout, ou l’état donné par un badge. Elle ne décore jamais, et elle n’est jamais seule : une icône l’accompagne toujours. Toutes les couleurs viennent de la palette du wiki.
 
 !! Callout
 
@@ -26,9 +26,19 @@ Trois composants pour le contenu de vos notes : le callout, une remarque encadr
 
 !! Types
 
-|!Type |!Couleur |
-|`info`, `success`, `warning`, `danger` |celle de l’état |
-|`note`, `abstract`, `tip`, `question`, `example`, `todo` |aucune |
+|!Type |!Pour |!Couleur avec Folio |
+|`note` |une remarque, un avis |gris |
+|`abstract` |une définition, un résumé |cyan |
+|`info` |une précision |bleu |
+|`tip` |un conseil |orange |
+|`success` |un bon résultat |vert |
+|`question` |une question |violet |
+|`warning` |un piège, une confusion possible |jaune |
+|`danger` |une perte de données, une panne, un risque |rouge |
+|`example` |un exemple |magenta |
+|`todo` |une chose à faire |gris |
+
+Les autres palettes donnent des teintes proches, tirées de leurs propres couleurs.
 
 !! Badge
 

@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Colour only tells a state; it never decorates.
+A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Each colour has one meaning; it never decorates.
 
 ## Overview
 
@@ -19,14 +19,14 @@ The plugin’s readme lists every parameter and type.
 
 ## The rule on colour
 
-Four states have a colour: `info`, `success`, `warning` and `danger`. Everything else keeps the colours of the text, and is told apart by its icon and title. A state is never shown by colour alone: its icon always comes with it.
+Each type of callout has its own colour, and a badge takes the colour of one of the 4 states: `info`, `success`, `warning` or `danger`. Only `note` and `todo` share one, the grey. A colour never stands alone: an icon always comes with it. A card tells no type and no state, so it has no colour.
 
 No colour is written in the stylesheets. They all come from the palette, in this order:
 
-1. `nk-<state>-line`, `nk-<state>` and `nk-<state>-bg`, if the palette and the theme provide them (Folio does);
-2. otherwise the `stability-*` keys of TiddlyWiki, mixed with the text colour. Used alone, some of them are hard to see on a dark background.
+1. `nk-<kind>-line` and `nk-<kind>-bg`, if the palette and the theme provide them (Folio does);
+2. otherwise the 4 `stability-*` keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background.
 
-The colour of a state reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.
+Every colour reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.
 
 ## Installation
 
@@ -46,11 +46,11 @@ pnpm build    # dist/TW-Components-Plugin.json and docs/ (demo wiki)
 
 ## Structure
 
-Each component has its own folder in `src/components/`, with its procedure and its stylesheet in separate files. `styles/states.css` holds the only thing they share: the colours of the states.
+Each component has its own folder in `src/components/`, with its procedure and its stylesheet in separate files. `styles/kinds.css` holds the only thing they share: the colours.
 
-**Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Give it a `state` field only if it tells one of the four states.
+**Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Its `kind` field names its colour: one that exists, or a new one to add to `styles/kinds.css`.
 
-**Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-state` attribute. The plugin needs no theme, and no theme needs the plugin.
+**Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The plugin needs no theme, and no theme needs the plugin.
 
 ## Credits
 

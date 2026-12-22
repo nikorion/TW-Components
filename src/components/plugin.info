@@ -1,7 +1,7 @@
 {
   "title": "$:/plugins/nikorion/components",
   "name": "Components",
-  "description": "Callouts, badges and cards; colour only tells a state",
+  "description": "Callouts, badges and cards; each colour has one meaning",
   "author": "nikorion",
   "source": "https://github.com/nikorion/TW-Components",
   "list": "readme license history",

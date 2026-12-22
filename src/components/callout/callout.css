@@ -1,13 +1,10 @@
 .nk-callout {
 	margin: 1em 0;
 	border: 1px solid var(--tpc-table-border);
-	border-inline-start: 4px solid var(--tpc-table-border);
+	border-inline-start: 4px solid var(--nk-components-line);
 	border-radius: 4px;
-	background: var(--nk-state-bg);
+	background: var(--nk-components-bg);
 	color: var(--tpc-foreground);
-}
-.nk-callout:not([data-nk-state="none"]) {
-	border-inline-start-color: var(--nk-state-line);
 }
 .nk-callout-head {
 	display: flex;
@@ -19,7 +16,7 @@
 .nk-callout-icon {
 	display: flex;
 	flex: none;
-	color: var(--nk-state-line);
+	color: var(--nk-components-line);
 }
 .nk-callout-icon svg {
 	display: block;

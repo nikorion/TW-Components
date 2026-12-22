@@ -5,20 +5,20 @@
 	padding: 0.1em 0.5em;
 	border: 1px solid var(--tpc-muted-foreground);
 	border-radius: 4px;
-	background: var(--nk-state-bg);
+	background: var(--nk-components-bg);
 	color: var(--tpc-foreground);
 	font-size: 0.875em;
 	font-weight: 600;
 	line-height: 1.4;
 	vertical-align: middle;
 }
-.nk-badge:not([data-nk-state="none"]) {
-	border-color: var(--nk-state-line);
+.nk-badge:not([data-nk-kind="none"]) {
+	border-color: var(--nk-components-line);
 }
 .nk-badge > svg {
 	flex: none;
 	width: 1.1em;
 	height: 1.1em;
 	fill: none;
-	color: var(--nk-state-line);
+	color: var(--nk-components-line);
 }

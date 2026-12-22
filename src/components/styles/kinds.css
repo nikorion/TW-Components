@@ -1,0 +1,45 @@
+/* The colour of each kind, shared by the components: one hue, one meaning, never a decoration. A palette
+   may give its own (nk-<kind>-line and nk-<kind>-bg, as Folio does). Otherwise it comes from the four
+   stability-* keys of the core, alone or two by two, mixed with the text colour: alone, some are too
+   close to the background of a dark palette. No colour is written here. */
+.nk-callout,
+.nk-badge {
+	--nk-components-line: var(--tpc-nk-note-line, var(--tpc-foreground));
+	--nk-components-bg: var(--tpc-nk-note-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="info"],
+.nk-badge[data-nk-kind="info"] {
+	--nk-components-line: var(--tpc-nk-info-line, color-mix(in srgb, var(--tpc-stability-legacy) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-info-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="success"],
+.nk-badge[data-nk-kind="success"] {
+	--nk-components-line: var(--tpc-nk-success-line, color-mix(in srgb, var(--tpc-stability-stable) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-success-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="warning"],
+.nk-badge[data-nk-kind="warning"] {
+	--nk-components-line: var(--tpc-nk-warning-line, color-mix(in srgb, var(--tpc-stability-experimental) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-warning-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="danger"],
+.nk-badge[data-nk-kind="danger"] {
+	--nk-components-line: var(--tpc-nk-danger-line, color-mix(in srgb, var(--tpc-stability-deprecated) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-danger-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="abstract"] {
+	--nk-components-line: var(--tpc-nk-abstract-line, color-mix(in srgb, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-stable)) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-abstract-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="tip"] {
+	--nk-components-line: var(--tpc-nk-tip-line, color-mix(in srgb, color-mix(in srgb, var(--tpc-stability-experimental) 50%, var(--tpc-stability-deprecated)) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-tip-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="question"] {
+	--nk-components-line: var(--tpc-nk-question-line, color-mix(in srgb, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-deprecated)) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-question-bg, var(--tpc-tiddler-background));
+}
+.nk-callout[data-nk-kind="example"] {
+	--nk-components-line: var(--tpc-nk-example-line, color-mix(in srgb, color-mix(in srgb, var(--tpc-stability-deprecated) 75%, var(--tpc-stability-legacy)) 40%, var(--tpc-foreground)));
+	--nk-components-bg: var(--tpc-nk-example-bg, var(--tpc-tiddler-background));
+}
