@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Three components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart.
+Four components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study.
 
 ''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. All the colours come from the palette of the wiki.
 
@@ -64,6 +64,23 @@ Other palettes give close hues, taken from their own colours.
 |`text` |the text, or the title of a tiddler to show |
 
 All three are optional. A card tells no state, so it has no colour.
+
+!! Example
+
+```
+<<ex "It is raining cats and dogs.">> means that it rains a lot.
+
+<<ex "She @@goes@@ ~~go~~ home.">>
+```
+
+<<ex "It is raining cats and dogs.">> means that it rains a lot.
+
+<<ex "She @@goes@@ ~~go~~ home.">>
+
+For a word or a sentence you study, so that it stands out from your comment: in italics, in the font of the headings if the theme gives one, between the quotation marks of the language of the wiki. In it, `@@…@@` highlights and `~~…~~` strikes out a mistake, even in the middle of a word.
+
+|!Parameter |!Role |
+|`src` |the text; the quotes are optional around a single word: `<<ex word>>` |
 
 !! With Shiraz
 

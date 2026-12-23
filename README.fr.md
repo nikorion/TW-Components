@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le callout (remarque encadrée), le badge et la fiche. Chaque couleur a un seul sens ; elle ne décore jamais.
+Un plugin TiddlyWiki qui apporte quatre composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche et l’exemple. Chaque couleur a un seul sens ; elle ne décore jamais.
 
 ## Présentation
 
@@ -14,6 +14,7 @@ Un plugin TiddlyWiki qui apporte trois composants au contenu d’une note : le 
 | `callout` | une remarque encadrée | `<<callout warning "Sauvegardez d’abord.">>` |
 | `badge` | une courte étiquette dans le texte | `<<badge success "Testé">>` |
 | `card` | une fiche, qui met un sujet à part | `<<card header:"OGG" text:"Un conteneur.">>` |
+| `ex` | un texte qu’on étudie, distingué du commentaire qui en parle | `<<ex "Il pleut.">>` |
 
 Le readme du plugin décrit tous les paramètres et tous les types.
 
@@ -50,7 +51,7 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 **Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
 
-**Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
+**Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 
 ## Crédits
 

@@ -60,3 +60,7 @@ type: text/vnd.tiddlywiki
 <<card header:"OGG" text:"<<dev-lingo Playground/Sample>>">>
 
 <<card title:"OGG" text:"<<dev-lingo Playground/Sample>>">>
+
+<<dev-lingo "Playground/Examples" mode="block">>
+
+<<ex "<<dev-lingo Playground/Sample>>">> <<ex mot>> <<ex "t@@es@@t~~s~~">>

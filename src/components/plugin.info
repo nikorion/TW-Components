@@ -1,11 +1,11 @@
 {
   "title": "$:/plugins/nikorion/components",
   "name": "Components",
-  "description": "Callouts, badges and cards; each colour has one meaning",
+  "description": "Callouts, badges, cards and examples; each colour has one meaning",
   "author": "nikorion",
   "source": "https://github.com/nikorion/TW-Components",
   "list": "readme license history",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.4.0",
   "type": "application/json",

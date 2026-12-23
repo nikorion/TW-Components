@@ -1,4 +1,5 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.2.0'' (2026-12-23) -- Nouveau composant : `ex`, un mot ou une phrase qu’on étudie, distingué du commentaire qui en parle.
 * ''0.1.0'' (2026-12-22) -- Première version : `callout`, `badge` et `card`. Chaque type de callout a sa couleur.

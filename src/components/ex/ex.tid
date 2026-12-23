@@ -1,0 +1,14 @@
+title: $:/plugins/nikorion/components/ex
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!--
+A word or a sentence under study, told apart from the comment about it: italic, in the font of the
+headings if the theme names one, between the quotation marks of the language of the wiki.
+-->
+\procedure ex(src:"")
+\whitespace trim
+<i class="nk-ex">
+<<components-lingo Ex/Open>><$transclude $variable="src" $mode="inline"/><<components-lingo Ex/Close>>
+</i>
+\end

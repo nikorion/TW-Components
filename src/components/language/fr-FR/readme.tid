@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Trois composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part.
+Quatre composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part ; l’exemple, un texte qu’on étudie.
 
 ''Chaque couleur a un seul sens'' : le type d’un callout, ou l’état donné par un badge. Elle ne décore jamais, et elle n’est jamais seule : une icône l’accompagne toujours. Toutes les couleurs viennent de la palette du wiki.
 
@@ -64,6 +64,23 @@ Les autres palettes donnent des teintes proches, tirées de leurs propres couleu
 |`text` |le texte, ou le titre d’un tiddler à afficher |
 
 Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
+
+!! Exemple
+
+```
+<<ex "Il pleut des cordes.">> veut dire qu’il pleut beaucoup.
+
+<<ex "Elle @@va@@ ~~aller~~ au marché.">>
+```
+
+<<ex "Il pleut des cordes.">> veut dire qu’il pleut beaucoup.
+
+<<ex "Elle @@va@@ ~~aller~~ au marché.">>
+
+Pour un mot ou une phrase que vous étudiez, afin de le distinguer de votre commentaire : en italique, dans la police des titres si le thème en donne une, entre les guillemets de la langue du wiki. À l’intérieur, `@@…@@` surligne et `~~…~~` barre une faute, même au milieu d’un mot.
+
+|!Paramètre |!Rôle |
+|`src` |le texte ; les guillemets droits sont facultatifs autour d’un seul mot : `<<ex mot>>` |
 
 !! Avec Shiraz
 

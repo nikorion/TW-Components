@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-A TiddlyWiki plugin with three components for the content of a note: callout, badge and card. Each colour has one meaning; it never decorates.
+A TiddlyWiki plugin with four components for the content of a note: callout, badge, card and example. Each colour has one meaning; it never decorates.
 
 ## Overview
 
@@ -14,6 +14,7 @@ A TiddlyWiki plugin with three components for the content of a note: callout, ba
 | `callout` | a framed remark | `<<callout warning "Back up first.">>` |
 | `badge` | a short label in the text | `<<badge success "Tested">>` |
 | `card` | one subject, set apart | `<<card header:"OGG" text:"A container.">>` |
+| `ex` | a text under study, told apart from the comment about it | `<<ex "It is raining.">>` |
 
 The plugin’s readme lists every parameter and type.
 
@@ -50,7 +51,7 @@ Each component has its own folder in `src/components/`, with its procedure and i
 
 **Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Its `kind` field names its colour: one that exists, or a new one to add to `styles/kinds.css`.
 
-**Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The plugin needs no theme, and no theme needs the plugin.
+**Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The font of `ex` is the `--nk-heading-font` variable, if the theme sets it. The plugin needs no theme, and no theme needs the plugin.
 
 ## Credits
 

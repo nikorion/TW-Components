@@ -1,0 +1,8 @@
+/* --nk-heading-font: the font of the headings, given by Folio and Kern. No font-size-adjust: those themes
+   set one for their text font, which would change the size with the font in use. */
+.nk-ex {
+	font-family: var(--nk-heading-font, "Palatino Linotype", Palatino, Georgia, serif);
+	font-size: 1.12em;
+	font-size-adjust: none;
+	font-style: italic;
+}
