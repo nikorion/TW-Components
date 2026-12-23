@@ -160,6 +160,10 @@ const tags = ["wiki", "notes"];
 A plain text
 ```""">>
 
+!! Link to Wikipedia
+
+<<sample "[[https://en.wikipedia.org/wiki/Latin_alphabet]]">>
+
 !! French spaces
 
 In a wiki in French, the stamp button of the editor also offers the non-breaking spaces and the quotation marks. To try it, choose French in the control panel, then create a tiddler.

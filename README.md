@@ -22,6 +22,8 @@ Classes such as `table-lines` or `thead-blue` also change the look of any table,
 
 The plugin’s readme lists every parameter, type and class.
 
+An address of Wikipedia alone between brackets, `[[https://en.wikipedia.org/wiki/Latin_alphabet]]`, shows the name of the article.
+
 In a wiki in French, the plugin also adds the non-breaking spaces and the quotation marks « » to the stamp button of the editor.
 
 ## The rule on colour

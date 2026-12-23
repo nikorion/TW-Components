@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.8.0'' (2026-12-23) -- Une adresse de Wikipédia seule entre crochets, `[[https://fr.wikipedia.org/wiki/Alphabet_latin]]`, affiche le nom de l’article.
 * ''0.7.0'' (2026-12-23) -- Nouveau composant : le bloc de code. Il donne le système, le langage et le fichier, met des lignes en valeur, et range dans des onglets les blocs de plusieurs systèmes. Le bouton pour copier ne cache plus le code. Sa première ligne accepte aussi les attributs du widget, et `color` donne à l’en-tête et au trait des lignes mises en valeur une des 8 teintes. Une icône donne la famille du langage. Quand la place manque, l’en-tête garde ses icônes et laisse des noms de côté. Un chemin trop long passe à la ligne après une barre. Une fiche qui contient un tableau ou du code a la largeur qu’il leur faut. Les traits d’un tableau aux en-têtes colorés prennent un ton discret de leur couleur.
 * ''0.6.0'' (2026-12-23) -- Des classes pour la grille d’un tableau : `table-bordered`, `table-lines`, `table-borderless` et `table-ground`, seules ou ensemble. Un callout n’a plus de cadre : un trait épais à gauche et sa couleur suffisent à le détacher. Il a la largeur du texte qui l’entoure, et s’élargit s’il contient un tableau ou du code.
 * ''0.5.0'' (2026-12-23) -- Un callout a maintenant un fond entièrement coloré, en clair comme en sombre, plus soutenu derrière son titre. Dans un callout sans titre, ce ton est derrière l’icône.

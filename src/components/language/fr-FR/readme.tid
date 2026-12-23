@@ -141,6 +141,18 @@ Le widget `<$codeblock>` accepte les mêmes informations : `code`, `language`, 
 
 Sans ce plugin, ~TiddlyWiki ne lit pas un bloc dont le langage est suivi d’autre chose.
 
+!! Lien vers Wikipédia
+
+```
+[[https://fr.wikipedia.org/wiki/Alphabet_latin]]
+```
+
+[[https://fr.wikipedia.org/wiki/Alphabet_latin]]
+
+Une adresse de Wikipédia seule entre les crochets affiche le nom de l’article, dans toutes les langues de Wikipédia. L’adresse d’une section donne « Article § Section ». Pour le reste, c’est un lien externe ordinaire : il s’ouvre dans un nouvel onglet, et le thème lui donne la même icône qu’aux autres.
+
+Un lien qui a déjà un titre, `[[titre|adresse]]`, ne change pas. Sans ce plugin, le lien marche encore et montre son adresse.
+
 !! Espaces et guillemets français
 
 Dans un wiki en français, le bouton tampon de l’éditeur commence par trois entrées de plus : l’espace insécable, l’espace fine insécable et les guillemets «  » avec leurs espaces. Un wiki dans une autre langue ne les montre pas.

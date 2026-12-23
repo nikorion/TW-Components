@@ -141,6 +141,18 @@ The `<$codeblock>` widget takes the same words: `code`, `language`, `system`, `t
 
 Without this plugin, ~TiddlyWiki does not read a block that has something after its language.
 
+!! Link to Wikipedia
+
+```
+[[https://en.wikipedia.org/wiki/Latin_alphabet]]
+```
+
+[[https://en.wikipedia.org/wiki/Latin_alphabet]]
+
+An address of Wikipedia alone between the brackets shows the name of the article, in every language of Wikipedia. The address of a section gives “Article § Section”. In all other ways it is an ordinary external link: it opens in a new tab, and the theme gives it the same icon as the others.
+
+A link that already has a title, `[[title|address]]`, does not change. Without this plugin, the link still works and shows its address.
+
 !! French spaces and quotation marks
 
 In a wiki in French, the stamp button of the editor starts with three more entries: the non-breaking space, the narrow non-breaking space, and the quotation marks «  » with their spaces. A wiki in another language does not show them.

@@ -22,6 +22,8 @@ Des classes comme `table-lines` ou `thead-blue` changent aussi l’aspect de n�
 
 Le readme du plugin décrit tous les paramètres, tous les types et toutes les classes.
 
+Une adresse de Wikipédia seule entre crochets, `[[https://fr.wikipedia.org/wiki/Alphabet_latin]]`, affiche le nom de l’article.
+
 Dans un wiki en français, le plugin ajoute aussi les espaces insécables et les guillemets français au bouton tampon de l’éditeur.
 
 ## La règle sur la couleur

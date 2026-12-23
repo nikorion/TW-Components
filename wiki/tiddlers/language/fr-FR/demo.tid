@@ -160,6 +160,10 @@ const tags = ["wiki", "notes"];
 Un texte brut
 ```""">>
 
+!! Lien vers Wikipédia
+
+<<sample "[[https://fr.wikipedia.org/wiki/Alphabet_latin]]">>
+
 !! Espaces et guillemets français
 
 Le bouton tampon de l’éditeur propose les espaces insécables et les guillemets. Pour l’essayer, créez un tiddler et ouvrez le tampon.
