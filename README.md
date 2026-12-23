@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-A TiddlyWiki plugin with four components for the content of a note: callout, badge, card and example. Each colour has one meaning; it never decorates.
+A TiddlyWiki plugin with five components for the content of a note: callout, badge, card, example and table. All the colours come from the palette of the wiki.
 
 ## Overview
 
@@ -15,8 +15,11 @@ A TiddlyWiki plugin with four components for the content of a note: callout, bad
 | `badge` | a short label in the text | `<<badge success "Tested">>` |
 | `card` | one subject, set apart | `<<card header:"OGG" text:"A container.">>` |
 | `ex` | a text under study, told apart from the comment about it | `<<ex "It is raining.">>` |
+| `table` | a sortable table, written as CSV (comma-separated values) in the note | `<<table class:"thead-blue">>` |
 
-The plugin’s readme lists every parameter and type.
+Classes such as `table-center` or `thead-blue` also change the look of any table, those in WikiText included.
+
+The plugin’s readme lists every parameter, type and class.
 
 In a wiki in French, the plugin also adds the non-breaking spaces and the quotation marks « » to the stamp button of the editor.
 
@@ -24,12 +27,16 @@ In a wiki in French, the plugin also adds the non-breaking spaces and the quotat
 
 Each type of callout has its own colour, and a badge takes the colour of one of the 4 states: `info`, `success`, `warning` or `danger`. Only `note` and `todo` share one, the grey. A colour never stands alone: an icon always comes with it. A card tells no type and no state, so it has no colour.
 
+One exception: the headings of a table can take one of 8 pale tints, at the choice of the writer. The tint has no meaning.
+
 No colour is written in the stylesheets. They all come from the palette, in this order:
 
 1. `nk-<kind>-line` and `nk-<kind>-bg`, if the palette and the theme provide them (Folio does);
 2. otherwise the 4 `stability-*` keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background.
 
-Every colour reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.
+The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note.
+
+The colour of each type and state reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.
 
 ## Installation
 
@@ -43,6 +50,8 @@ Every colour reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 
 **By hand**: download [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) and drag it onto your wiki, then reload the page.
 
 It requires TiddlyWiki 5.4.0 or later.
+
+It replaces the Table plugin (`TW-Table`): `<<table>>` and the classes keep their names.
 
 ## Development
 
@@ -68,7 +77,7 @@ Each component has its own folder in `src/components/`, with its procedure and i
 
 ## Credits
 
-The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work.
+The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work. The table and its classes come from it.
 
 Developed with assistance from Anthropic Claude for code, review and documentation.
 

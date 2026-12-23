@@ -1,9 +1,9 @@
 title: $:/plugins/nikorion/components/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Four components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study.
+Five components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study; the table, sortable and written as CSV. Classes also change the look of any table.
 
-''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. All the colours come from the palette of the wiki.
+''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. One exception: the headings of a table, whose tint you choose. All the colours come from the palette of the wiki.
 
 !! Callout
 
@@ -97,6 +97,90 @@ Both prevent a line break at that point; the narrow one is only thinner. Point a
 
 To add signs for a language, create a tiddler with the tag `$:/tags/nikorion/components/Typography/` followed by the code of the language, such as `de`. Its `caption` names it, and its text is inserted. With the fields `prefix` and `suffix`, it surrounds the selected text instead.
 
+!! Table
+
+```
+@@.nk-table-block
+Book,Author,Year
+Dune,Frank Herbert,1965
+Emma,Jane Austen,1815
+@@
+
+<<table class:"thead-blue">>
+```
+
+<$tiddler tiddler="$:/plugins/nikorion/components/language/en-GB/readme">
+
+<<table class:"thead-blue">>
+
+</$tiddler>
+
+The rows are written in the note as CSV, one row per line and commas between the values. This block stays hidden in the note: only the table shows. Select a heading to sort the table by its column, and again to reverse the order.
+
+|!Parameter |!Default |!Role |
+|`tiddler` |this note |the title of the tiddler that holds the block |
+|`delimiter` |`,` |what separates the values; `\t` for a tab |
+|`header` |`yes` |`no`: the first line is a row like the others |
+|`format` |`text` |how to show each column, in order: `"text date rate"` |
+|`sortType` |`alphanumeric` |how to sort each column, in order: `"alphanumeric number date"` |
+|`caption` | |the name of a procedure that gives the caption |
+|`class` | |the look of the table: the classes below |
+|`id` | |the name of the block, if the note has several: `@@.nk-table-block.books` |
+|`stateTiddler` |`01` |a different name for each table of the same note, so that they sort apart |
+|`dclass` |`nk-table-block` |another class for the block |
+
+!!! Formats of the columns
+
+|!Format |!Shows |
+|`text`, `code` |the text as it is, or as code |
+|`transclude` |a title of tiddler |
+|`date`, `shortdate`, `longdate` |a date, written `2026-12-23` or as TiddlyWiki does |
+|`email` |a link to an email address |
+|`rate` |one star for each `*` |
+|`checkbox` |a ticked box for `x`, an empty one for `-` |
+|`todo` |the same box, but you can tick it: the note is changed |
+|`katex`, `katex-inline`, `pu`, `equation` |a formula, or a quantity with its unit; needs a KaTeX plugin |
+
+To add one, create a tiddler whose title starts with `$:/plugins/nikorion/components/table/formats/`, with a procedure that shows the variable `entry`.
+
+!! Classes for the tables
+
+They work for any table, in the `class` parameter of `<<table>>` or in the first line of a table in ~WikiText:
+
+```
+|table-center thead-green|k
+|!Folder |!Content |
+|`/boot` |startup files |
+|`/home` |personal files |
+```
+
+|table-center thead-green|k
+|!Folder |!Content |
+|`/boot` |startup files |
+|`/home` |personal files |
+
+|!Class |!Effect |
+|`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |a pale, matt tint on the headings |
+|`table-center` |centres the table |
+|`table-tight` |smaller text |
+|`table-caption-top` |puts the caption above the table |
+|`table-borderless` |no borders |
+|`table-lines` |a thin line under each row; use it with `table-borderless` |
+|`table-sides` |a thin line on the left and on the right; use it with `table-borderless` |
+|`table-striped-row`, `table-striped-col` |tints one row, or one column, out of two |
+|`table-hover`, `table-hover-yellow`, `table-hover-cyan` |tints the row under the mouse |
+|`table-rounded`, `table-rounded-0` to `-5` |rounds the corners; use it with `table-borderless` and a `thead-` class |
+
+The tint of the headings is yours to choose: it has no meaning. If it matters to the reader, say so in the text too.
+
+The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-info` cyan, `thead-success` green, `thead-warning` yellow and `thead-danger` red. `thead-secondary`, `thead-dark` and `thead-light` give the headings of an ordinary table.
+
 !! With Shiraz
 
 Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.
+
+Its classes for the tables have the same names: here too, those of Components win. Its macro `<<table-csv>>` stays apart from `<<table>>`, which reads its rows from another block, `@@.nk-table-block`.
+
+!! Coming from the Table plugin
+
+This component replaces the Table plugin: `<<table>>` and the classes keep their names. Remove the Table plugin. If you wrote a format of your own, give its tiddler a title that starts with `$:/plugins/nikorion/components/table/formats/`.

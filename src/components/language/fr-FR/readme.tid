@@ -1,9 +1,9 @@
 title: $:/plugins/nikorion/components/language/fr-FR/readme
 type: text/vnd.tiddlywiki
 
-Quatre composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part ; l’exemple, un texte qu’on étudie.
+Cinq composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part ; l’exemple, un texte qu’on étudie ; le tableau, triable et écrit au format CSV. Des classes changent aussi l’aspect de n’importe quel tableau.
 
-''Chaque couleur a un seul sens'' : le type d’un callout, ou l’état donné par un badge. Elle ne décore jamais, et elle n’est jamais seule : une icône l’accompagne toujours. Toutes les couleurs viennent de la palette du wiki.
+''Chaque couleur a un seul sens'' : le type d’un callout, ou l’état donné par un badge. Elle ne décore jamais, et elle n’est jamais seule : une icône l’accompagne toujours. Une exception : les en-têtes de tableau, dont vous choisissez la teinte. Toutes les couleurs viennent de la palette du wiki.
 
 !! Callout
 
@@ -97,6 +97,90 @@ Les deux empêchent un retour à la ligne à cet endroit ; la fine est seuleme
 
 Pour ajouter des signes à une langue, créez un tiddler avec le tag `$:/tags/nikorion/components/Typography/` suivi du code de la langue, par exemple `de`. Son champ `caption` donne son nom, et son texte est inséré. Avec les champs `prefix` et `suffix`, il entoure plutôt le texte sélectionné.
 
+!! Tableau
+
+```
+@@.nk-table-block
+Livre,Auteur,Année
+Dune,Frank Herbert,1965
+Emma,Jane Austen,1815
+@@
+
+<<table class:"thead-blue">>
+```
+
+<$tiddler tiddler="$:/plugins/nikorion/components/language/fr-FR/readme">
+
+<<table class:"thead-blue">>
+
+</$tiddler>
+
+Les lignes s’écrivent dans la note au format CSV : une ligne du tableau par ligne de texte, des virgules entre les valeurs. Ce bloc reste caché dans la note : seul le tableau s’affiche. Sélectionnez un en-tête pour trier le tableau d’après sa colonne, et de nouveau pour inverser l’ordre.
+
+|!Paramètre |!Par défaut |!Rôle |
+|`tiddler` |cette note |le titre du tiddler qui contient le bloc |
+|`delimiter` |`,` |ce qui sépare les valeurs ; `\t` pour une tabulation |
+|`header` |`yes` |`no` : la première ligne est une ligne comme les autres |
+|`format` |`text` |la façon d’afficher chaque colonne, dans l’ordre : `"text date rate"` |
+|`sortType` |`alphanumeric` |la façon de trier chaque colonne, dans l’ordre : `"alphanumeric number date"` |
+|`caption` | |le nom d’une procédure qui donne la légende |
+|`class` | |l’aspect du tableau : les classes ci-dessous |
+|`id` | |le nom du bloc, si la note en a plusieurs : `@@.nk-table-block.livres` |
+|`stateTiddler` |`01` |un nom différent pour chaque tableau d’une même note, pour les trier séparément |
+|`dclass` |`nk-table-block` |une autre classe pour le bloc |
+
+!!! Formats des colonnes
+
+|!Format |!Affiche |
+|`text`, `code` |le texte tel quel, ou comme du code |
+|`transclude` |un titre de tiddler |
+|`date`, `shortdate`, `longdate` |une date, écrite `2026-12-23` ou à la façon de TiddlyWiki |
+|`email` |un lien vers une adresse électronique |
+|`rate` |une étoile pour chaque `*` |
+|`checkbox` |une case cochée pour `x`, vide pour `-` |
+|`todo` |la même case, mais vous pouvez la cocher : la note est modifiée |
+|`katex`, `katex-inline`, `pu`, `equation` |une formule, ou une grandeur avec son unité ; nécessite un plugin KaTeX |
+
+Pour en ajouter un, créez un tiddler dont le titre commence par `$:/plugins/nikorion/components/table/formats/`, avec une procédure qui affiche la variable `entry`.
+
+!! Classes pour les tableaux
+
+Elles servent pour tous les tableaux, dans le paramètre `class` de `<<table>>` ou sur la première ligne d’un tableau en ~WikiText :
+
+```
+|table-center thead-green|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |
+|`/home` |fichiers personnels |
+```
+
+|table-center thead-green|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |
+|`/home` |fichiers personnels |
+
+|!Classe |!Effet |
+|`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |une teinte pâle et mate sur les en-têtes |
+|`table-center` |centre le tableau |
+|`table-tight` |texte plus petit |
+|`table-caption-top` |place la légende au-dessus du tableau |
+|`table-borderless` |sans bordures |
+|`table-lines` |un trait fin sous chaque ligne ; à employer avec `table-borderless` |
+|`table-sides` |un trait fin à gauche et à droite ; à employer avec `table-borderless` |
+|`table-striped-row`, `table-striped-col` |teinte une ligne, ou une colonne, sur deux |
+|`table-hover`, `table-hover-yellow`, `table-hover-cyan` |teinte la ligne sous la souris |
+|`table-rounded`, `table-rounded-0` à `-5` |arrondit les coins ; à employer avec `table-borderless` et une classe `thead-` |
+
+La teinte des en-têtes est à votre choix : elle n’a pas de sens. Si elle compte pour le lecteur, dites-le aussi dans le texte.
+
+Les noms de Shiraz et de Bootstrap marchent aussi : `thead-primary` est bleu, `thead-info` cyan, `thead-success` vert, `thead-warning` jaune et `thead-danger` rouge. `thead-secondary`, `thead-dark` et `thead-light` donnent les en-têtes d’un tableau ordinaire.
+
 !! Avec Shiraz
 
 Shiraz définit aussi `callout`, `badge` et `card`. Si les deux plugins sont actifs, ceux de Components sont utilisés. Les appels écrits pour Shiraz marchent encore, mais `width`, `class`, `subtitle` et `footer` sont ignorés.
+
+Ses classes pour les tableaux portent les mêmes noms : là aussi, celles de Components l’emportent. Sa macro `<<table-csv>>` reste distincte de `<<table>>`, qui lit ses lignes dans un autre bloc, `@@.nk-table-block`.
+
+!! Si vous aviez le plugin Table
+
+Ce composant remplace le plugin Table : `<<table>>` et les classes gardent leurs noms. Retirez le plugin Table. Si vous aviez écrit un format, donnez à son tiddler un titre qui commence par `$:/plugins/nikorion/components/table/formats/`.

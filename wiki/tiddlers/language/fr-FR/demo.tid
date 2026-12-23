@@ -60,6 +60,69 @@ Dix types, chacun avec sa couleur et son icône.
 
 <<sample """<<ex "Elle @@va@@ ~~aller~~ au marché.">>""">>
 
+!! Tableau
+
+<$tiddler tiddler="$:/nikorion/language/fr-FR/Demo">
+
+<<sample """@@.nk-table-block
+Livre,Année,Avis,Lu
+Dune,1965,***,x
+Emma,1815,**,-
+Ulysse,1922,*,-
+@@
+
+<<table class:"thead-blue table-hover" sortType:"alphanumeric number" format:"text text rate checkbox">>""">>
+
+</$tiddler>
+
+Sélectionnez un en-tête pour trier le tableau.
+
+!!! N’importe quel tableau
+
+<<sample """|table-center thead-green|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |
+|`/home` |fichiers personnels |""">>
+
+<<sample """|table-borderless table-lines thead-orange|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |
+|`/home` |fichiers personnels |""">>
+
+!!! Les 8 teintes
+
+|thead-red|k
+|!Rouge |!`thead-red` |
+|Texte |[[Demo]] |
+
+|thead-orange|k
+|!Orange |!`thead-orange` |
+|Texte |[[Demo]] |
+
+|thead-yellow|k
+|!Jaune |!`thead-yellow` |
+|Texte |[[Demo]] |
+
+|thead-green|k
+|!Vert |!`thead-green` |
+|Texte |[[Demo]] |
+
+|thead-cyan|k
+|!Cyan |!`thead-cyan` |
+|Texte |[[Demo]] |
+
+|thead-blue|k
+|!Bleu |!`thead-blue` |
+|Texte |[[Demo]] |
+
+|thead-purple|k
+|!Violet |!`thead-purple` |
+|Texte |[[Demo]] |
+
+|thead-magenta|k
+|!Magenta |!`thead-magenta` |
+|Texte |[[Demo]] |
+
 !! Espaces et guillemets français
 
 Le bouton tampon de l’éditeur propose les espaces insécables et les guillemets. Pour l’essayer, créez un tiddler et ouvrez le tampon.

@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-Un plugin TiddlyWiki qui apporte quatre composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche et l’exemple. Chaque couleur a un seul sens ; elle ne décore jamais.
+Un plugin TiddlyWiki qui apporte cinq composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche, l’exemple et le tableau. Toutes les couleurs viennent de la palette du wiki.
 
 ## Présentation
 
@@ -15,8 +15,11 @@ Un plugin TiddlyWiki qui apporte quatre composants au contenu d’une note : le
 | `badge` | une courte étiquette dans le texte | `<<badge success "Testé">>` |
 | `card` | une fiche, qui met un sujet à part | `<<card header:"OGG" text:"Un conteneur.">>` |
 | `ex` | un texte qu’on étudie, distingué du commentaire qui en parle | `<<ex "Il pleut.">>` |
+| `table` | un tableau triable, écrit au format CSV (valeurs séparées par des virgules) dans la note | `<<table class:"thead-blue">>` |
 
-Le readme du plugin décrit tous les paramètres et tous les types.
+Des classes comme `table-center` ou `thead-blue` changent aussi l’aspect de n’importe quel tableau, y compris en WikiText.
+
+Le readme du plugin décrit tous les paramètres, tous les types et toutes les classes.
 
 Dans un wiki en français, le plugin ajoute aussi les espaces insécables et les guillemets français au bouton tampon de l’éditeur.
 
@@ -24,12 +27,16 @@ Dans un wiki en français, le plugin ajoute aussi les espaces insécables et les
 
 Chaque type de callout a sa couleur, et un badge prend celle d’un des 4 états : `info`, `success`, `warning` ou `danger`. Seuls `note` et `todo` partagent la leur, le gris. Une couleur n’est jamais seule : une icône l’accompagne toujours. Une fiche n’a ni type ni état, donc pas de couleur.
 
+Une exception : les en-têtes d’un tableau peuvent prendre une des 8 teintes pâles, au choix de l’auteur. Cette teinte n’a pas de sens.
+
 Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes de la palette, dans cet ordre :
 
 1. `nk-<genre>-line` et `nk-<genre>-bg`, si la palette et le thème les fournissent (c’est le cas de Folio) ;
 2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre.
 
-Chaque couleur atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
+Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note.
+
+La couleur de chaque type et de chaque état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
 
 ## Installation
 
@@ -43,6 +50,8 @@ Chaque couleur atteint un contraste d’au moins 3:1 avec les palettes de Tiddly
 **À la main** : téléchargez [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) et glissez-le sur votre wiki, puis rechargez la page.
 
 Le plugin nécessite TiddlyWiki 5.4.0 ou plus récent.
+
+Il remplace le plugin Table (`TW-Table`) : `<<table>>` et les classes gardent leurs noms.
 
 ## Développement
 
@@ -68,7 +77,7 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 ## Crédits
 
-Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore.
+Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore. Le tableau et ses classes en viennent.
 
 Développé avec l’aide d’Anthropic Claude pour le code, la relecture et la documentation.
 

@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.4.0'' (2026-12-23) -- New component: `table`, a sortable table written as CSV in the note, and classes for the look of any table. They come from the Table plugin, which this one replaces. The headings can take one of eight pale, matt tints, `thead-blue` for example, and every colour now comes from the palette of the wiki.
 * ''0.3.0'' (2026-12-23) -- In a wiki in French, the stamp button of the editor offers the non-breaking spaces and the quotation marks.
 * ''0.2.0'' (2026-12-23) -- New component: `ex`, a word or a sentence under study, told apart from the comment about it.
 * ''0.1.0'' (2026-12-22) -- First version: `callout`, `badge` and `card`. Each type of callout has its own colour.

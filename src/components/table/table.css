@@ -1,0 +1,30 @@
+/* The <<table>> macro. Its data block is a paragraph made by @@.nk-table-block: hidden in the note */
+.tc-tiddler-body p.nk-table-block,
+.tc-tiddler-preview-preview p.nk-table-block {
+	display: none;
+}
+table thead .nk-table-header th button {
+	text-transform: capitalize;
+}
+button.nk-table-sort-svg > svg {
+	height: 10px;
+	padding: 0 0 2px;
+	fill: currentColor;
+	text-shadow: none;
+}
+.nk-table-star svg {
+	width: 1.2em;
+	height: 1.2em;
+	vertical-align: middle;
+	fill: var(--tpc-nk-warning-line, var(--tpc-stability-experimental));
+}
+/* Formulas, with a KaTeX plugin: aligned like the text of the cell */
+.falign .katex-display > .katex {
+	text-align: left;
+}
+.ralign .katex-display > .katex {
+	text-align: right;
+}
+table.table-mathbox tr td {
+	vertical-align: baseline;
+}

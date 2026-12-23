@@ -1,0 +1,118 @@
+/* Classes for any table of a note: |table-center thead-blue|k, or the class parameter of <<table>>.
+   They have the names of Shiraz and Bootstrap, so that existing notes keep working. No colour is written
+   here: they come from the palette. Selectors start with "table" to win over the copies of these classes
+   in Shiraz and TW-Dynamic-Table, whatever the order of the stylesheets. */
+
+table.table-tight {
+	font-size: 0.8em;
+}
+table.table-center {
+	margin: 0 auto;
+}
+table.table-caption-top caption {
+	caption-side: top;
+	margin-bottom: 0.2rem;
+}
+
+/* Rows and columns. The tints are translucent, for light and dark palettes alike. The text of a row
+   under the mouse keeps its colour: Shiraz writes it in near black, unreadable on a dark palette */
+table.table-striped-row tr:nth-child(even) td,
+table.table-striped-col tbody tr td:nth-child(odd) {
+	background-color: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+}
+table.table-hover tbody tr:hover {
+	background-color: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+	color: inherit;
+}
+table.table-hover-yellow tbody tr:hover {
+	background-color: color-mix(in srgb, var(--tpc-nk-warning-line, var(--tpc-stability-experimental)) 18%, transparent);
+}
+table.table-hover-cyan tbody tr:hover {
+	background-color: color-mix(in srgb, var(--tpc-nk-abstract-line, var(--tpc-stability-legacy)) 18%, transparent);
+}
+
+/* Borders */
+table.table-borderless,
+table.table-borderless :is(tr, th, td) {
+	border: 0;
+}
+table.table-lines :is(thead td, th) {
+	border-bottom: 2px solid var(--tpc-table-border);
+	background-color: unset;
+}
+table.table-lines td {
+	border-bottom: 1px solid var(--tpc-table-border);
+}
+table.table-sides tbody tr > :first-child {
+	border-left: 1px solid var(--tpc-table-border);
+}
+table.table-sides tbody tr > :last-child {
+	border-right: 1px solid var(--tpc-table-border);
+}
+
+/* Header cells: a matt tint, barely apart from the background of the note, chosen by the writer of the
+   note. Not a state: it tells nothing that the text does not say. A palette may give its own tints
+   (nk-thead-<hue>), otherwise they come from the colours of the callouts. */
+table:is(.thead-blue, .thead-primary) {
+	--nk-thead: var(--tpc-nk-thead-blue, color-mix(in srgb, var(--tpc-nk-info-line, var(--tpc-stability-legacy)) 12%, var(--tpc-tiddler-background)));
+}
+table:is(.thead-cyan, .thead-info) {
+	--nk-thead: var(--tpc-nk-thead-cyan, color-mix(in srgb, var(--tpc-nk-abstract-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-stable))) 12%, var(--tpc-tiddler-background)));
+}
+table:is(.thead-green, .thead-success) {
+	--nk-thead: var(--tpc-nk-thead-green, color-mix(in srgb, var(--tpc-nk-success-line, var(--tpc-stability-stable)) 12%, var(--tpc-tiddler-background)));
+}
+table:is(.thead-yellow, .thead-warning) {
+	--nk-thead: var(--tpc-nk-thead-yellow, color-mix(in srgb, var(--tpc-nk-warning-line, var(--tpc-stability-experimental)) 12%, var(--tpc-tiddler-background)));
+}
+table:is(.thead-red, .thead-danger) {
+	--nk-thead: var(--tpc-nk-thead-red, color-mix(in srgb, var(--tpc-nk-danger-line, var(--tpc-stability-deprecated)) 12%, var(--tpc-tiddler-background)));
+}
+table.thead-orange {
+	--nk-thead: var(--tpc-nk-thead-orange, color-mix(in srgb, var(--tpc-nk-tip-line, color-mix(in srgb, var(--tpc-stability-experimental) 50%, var(--tpc-stability-deprecated))) 12%, var(--tpc-tiddler-background)));
+}
+table.thead-purple {
+	--nk-thead: var(--tpc-nk-thead-purple, color-mix(in srgb, var(--tpc-nk-question-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-deprecated))) 12%, var(--tpc-tiddler-background)));
+}
+table.thead-magenta {
+	--nk-thead: var(--tpc-nk-thead-magenta, color-mix(in srgb, var(--tpc-nk-example-line, color-mix(in srgb, var(--tpc-stability-deprecated) 75%, var(--tpc-stability-legacy))) 12%, var(--tpc-tiddler-background)));
+}
+/* Neutral: the header of an ordinary table */
+table:is(.thead-secondary, .thead-dark, .thead-light) {
+	--nk-thead: var(--tpc-table-header-background);
+}
+table[class*="thead-"] :is(thead td, th) {
+	background-color: var(--nk-thead, var(--tpc-table-header-background));
+	color: var(--tpc-foreground);
+}
+/* Their links and icons keep the colours of the note: Shiraz writes them in white */
+table[class*="thead-"] th a.tc-tiddlylink {
+	color: var(--tpc-tiddler-link-foreground);
+}
+table[class*="thead-"] th a.tc-tiddlylink-external {
+	color: var(--tpc-external-link-foreground);
+}
+table[class*="thead-"] th button.tc-tiddlylink {
+	color: inherit;
+}
+table[class*="thead-"] > thead > tr > :is(td, th) svg:not([fill="none"]) {
+	fill: currentColor;
+}
+table[class*="thead-"] > thead > tr > :is(td, th) svg[fill="none"] {
+	fill: none;
+}
+
+/* Rounded outer corners. On a table with collapsed borders, only a cell with a background shows them:
+   combine with thead-* and table-borderless. Sizes of Bootstrap: rounded-1 to rounded-5. */
+table.table-rounded-0 { --nk-table-radius: 0; }
+table.table-rounded-1 { --nk-table-radius: 0.25rem; }
+table:is(.table-rounded, .table-rounded-2) { --nk-table-radius: 0.375rem; }
+table.table-rounded-3 { --nk-table-radius: 0.5rem; }
+table.table-rounded-4 { --nk-table-radius: 1rem; }
+table.table-rounded-5 { --nk-table-radius: 2rem; }
+table[class*="table-rounded"] thead tr:first-child > :first-child { border-top-left-radius: var(--nk-table-radius); }
+table[class*="table-rounded"] thead tr:first-child > :last-child { border-top-right-radius: var(--nk-table-radius); }
+table[class*="table-rounded"]:has(tfoot tr) tfoot tr:last-child > :first-child,
+table[class*="table-rounded"]:not(:has(tfoot tr)) tbody tr:last-child > :first-child { border-bottom-left-radius: var(--nk-table-radius); }
+table[class*="table-rounded"]:has(tfoot tr) tfoot tr:last-child > :last-child,
+table[class*="table-rounded"]:not(:has(tfoot tr)) tbody tr:last-child > :last-child { border-bottom-right-radius: var(--nk-table-radius); }

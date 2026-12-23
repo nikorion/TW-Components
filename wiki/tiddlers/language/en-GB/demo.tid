@@ -60,6 +60,69 @@ Ten types, each with its colour and its icon.
 
 <<sample """<<ex "She @@goes@@ ~~go~~ home.">>""">>
 
+!! Table
+
+<$tiddler tiddler="$:/nikorion/language/en-GB/Demo">
+
+<<sample """@@.nk-table-block
+Book,Year,Rating,Read
+Dune,1965,***,x
+Emma,1815,**,-
+Ulysses,1922,*,-
+@@
+
+<<table class:"thead-blue table-hover" sortType:"alphanumeric number" format:"text text rate checkbox">>""">>
+
+</$tiddler>
+
+Select a heading to sort the table.
+
+!!! Any table
+
+<<sample """|table-center thead-green|k
+|!Folder |!Content |
+|`/boot` |startup files |
+|`/home` |personal files |""">>
+
+<<sample """|table-borderless table-lines thead-orange|k
+|!Folder |!Content |
+|`/boot` |startup files |
+|`/home` |personal files |""">>
+
+!!! The eight tints
+
+|thead-red|k
+|!Red |!`thead-red` |
+|Text |[[Demo]] |
+
+|thead-orange|k
+|!Orange |!`thead-orange` |
+|Text |[[Demo]] |
+
+|thead-yellow|k
+|!Yellow |!`thead-yellow` |
+|Text |[[Demo]] |
+
+|thead-green|k
+|!Green |!`thead-green` |
+|Text |[[Demo]] |
+
+|thead-cyan|k
+|!Cyan |!`thead-cyan` |
+|Text |[[Demo]] |
+
+|thead-blue|k
+|!Blue |!`thead-blue` |
+|Text |[[Demo]] |
+
+|thead-purple|k
+|!Purple |!`thead-purple` |
+|Text |[[Demo]] |
+
+|thead-magenta|k
+|!Magenta |!`thead-magenta` |
+|Text |[[Demo]] |
+
 !! French spaces
 
 In a wiki in French, the stamp button of the editor also offers the non-breaking spaces and the quotation marks. To try it, choose French in the control panel, then create a tiddler.
