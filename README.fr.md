@@ -18,6 +18,8 @@ Un plugin TiddlyWiki qui apporte quatre composants au contenu d’une note : le
 
 Le readme du plugin décrit tous les paramètres et tous les types.
 
+Dans un wiki en français, le plugin ajoute aussi les espaces insécables et les guillemets français au bouton tampon de l’éditeur.
+
 ## La règle sur la couleur
 
 Chaque type de callout a sa couleur, et un badge prend celle d’un des 4 états : `info`, `success`, `warning` ou `danger`. Seuls `note` et `todo` partagent la leur, le gris. Une couleur n’est jamais seule : une icône l’accompagne toujours. Une fiche n’a ni type ni état, donc pas de couleur.
@@ -50,6 +52,8 @@ La commande `pnpm build` seule a besoin de la variable `TIDDLYWIKI_PLUGIN_PATH`�
 Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/kinds.css` contient la seule chose qu’ils partagent : les couleurs.
 
 **Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
+
+**Suivre TiddlyWiki** : `snippets/stamp-dropdown.tid` remplace un tiddler du cœur, qui n’offre pas de point d’accroche pour cela. Comparez-le avec l’original à chaque nouvelle version de TiddlyWiki.
 
 **Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 

@@ -82,6 +82,12 @@ For a word or a sentence you study, so that it stands out from your comment: in 
 |!Parameter |!Role |
 |`src` |the text; the quotes are optional around a single word: `<<ex word>>` |
 
+!! French spaces and quotation marks
+
+In a wiki in French, the stamp button of the editor starts with three more entries: the non-breaking space, the narrow non-breaking space, and the quotation marks «  » with their spaces. A wiki in another language does not show them.
+
+To add signs for a language, create a tiddler with the tag `$:/tags/nikorion/components/Typography/` followed by the code of the language, such as `de`. Its `caption` names it, and its text is inserted. With the fields `prefix` and `suffix`, it surrounds the selected text instead.
+
 !! With Shiraz
 
 Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.

@@ -82,6 +82,12 @@ Pour un mot ou une phrase que vous étudiez, afin de le distinguer de votre comm
 |!Paramètre |!Rôle |
 |`src` |le texte ; les guillemets droits sont facultatifs autour d’un seul mot : `<<ex mot>>` |
 
+!! Espaces et guillemets français
+
+Dans un wiki en français, le bouton tampon de l’éditeur commence par trois entrées de plus : l’espace insécable, l’espace fine insécable et les guillemets «  » avec leurs espaces. Un wiki dans une autre langue ne les montre pas.
+
+Pour ajouter des signes à une langue, créez un tiddler avec le tag `$:/tags/nikorion/components/Typography/` suivi du code de la langue, par exemple `de`. Son champ `caption` donne son nom, et son texte est inséré. Avec les champs `prefix` et `suffix`, il entoure plutôt le texte sélectionné.
+
 !! Avec Shiraz
 
 Shiraz définit aussi `callout`, `badge` et `card`. Si les deux plugins sont actifs, ceux de Components sont utilisés. Les appels écrits pour Shiraz marchent encore, mais `width`, `class`, `subtitle` et `footer` sont ignorés.

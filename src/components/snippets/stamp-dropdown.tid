@@ -1,0 +1,32 @@
+title: $:/core/ui/EditorToolbar/stamp-dropdown
+
+<!--
+Overrides the core (5.4.1): its list takes every tiddler with the tag, and has no hook to show some of
+them in one language only. Added: the first line. The rest is the core text, to compare at each update.
+-->
+<$transclude $tiddler="$:/plugins/nikorion/components/snippets/typography" $mode="block"/>
+
+<$macrocall $name="list-tagged-draggable" tag="$:/tags/TextEditor/Snippet" subFilter="!is[draft]" itemTemplate="$:/core/ui/EditorToolbar/StampDropdown/ItemTemplate"/>
+
+----
+
+<$button tag="a">
+
+<$action-sendmessage
+	$message="tm-new-tiddler"
+	tags="$:/tags/TextEditor/Snippet"
+	caption={{$:/language/Buttons/Stamp/New/Title}}
+	text={{$:/language/Buttons/Stamp/New/Text}}
+/>
+
+<$action-deletetiddler
+	$tiddler=<<dropdown-state>>
+/>
+
+<em>
+
+<$text text={{$:/language/Buttons/Stamp/Caption/New}}/>
+
+</em>
+
+</$button>

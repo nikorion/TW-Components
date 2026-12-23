@@ -1,0 +1,28 @@
+[
+	{
+		"title": "$:/plugins/nikorion/components/snippets/fr/nbsp",
+		"tags": "$:/tags/nikorion/components/Typography/fr",
+		"order": "1",
+		"caption": "Espace ins\u00e9cable",
+		"description": "Avant : et entre un nombre et son unit\u00e9 (5\u00a0km)",
+		"text": "\u00a0"
+	},
+	{
+		"title": "$:/plugins/nikorion/components/snippets/fr/nnbsp",
+		"tags": "$:/tags/nikorion/components/Typography/fr",
+		"order": "2",
+		"caption": "Espace fine ins\u00e9cable",
+		"description": "Avant ; ! ? et dans les grands nombres (12\u202f000)",
+		"text": "\u202f"
+	},
+	{
+		"title": "$:/plugins/nikorion/components/snippets/fr/quotes",
+		"tags": "$:/tags/nikorion/components/Typography/fr",
+		"order": "3",
+		"caption": "Guillemets \u00ab\u00a0\u00a0\u00bb",
+		"description": "Entoure le texte s\u00e9lectionn\u00e9, espaces ins\u00e9cables comprises",
+		"prefix": "\u00ab\u00a0",
+		"suffix": "\u00a0\u00bb",
+		"text": ""
+	}
+]

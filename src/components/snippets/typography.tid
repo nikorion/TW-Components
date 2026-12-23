@@ -1,0 +1,29 @@
+title: $:/plugins/nikorion/components/snippets/typography
+type: text/vnd.tiddlywiki
+
+<!--
+The signs a language needs and a keyboard lacks. They have a tag of their own, ending with the code of
+the language (fr for fr-FR), so that a wiki in another language does not show them.
+insert-text, not the replace-selection of the core snippets: that one leaves the inserted text selected,
+and the next key pressed would replace the space.
+-->
+\whitespace trim
+<$let
+	nk-language={{{ [{$:/language}removeprefix[$:/languages/]split[-]first[]] }}}
+	nk-tag={{{ [[$:/tags/nikorion/components/Typography/]addsuffix<nk-language>] }}}
+>
+<%if [all[shadows+tiddlers]tag<nk-tag>] %>
+<$list filter="[all[shadows+tiddlers]tag<nk-tag>!is[draft]nsort[order]]">
+<$button tag="a" tooltip={{!!description}}>
+<%if [<currentTiddler>has[suffix]] %>
+<$action-sendmessage $message="tm-edit-text-operation" $param="wrap-selection" prefix={{!!prefix}} suffix={{!!suffix}}/>
+<%else%>
+<$action-sendmessage $message="tm-edit-text-operation" $param="insert-text" text={{!!text}}/>
+<%endif%>
+<$action-deletetiddler $tiddler=<<dropdown-state>>/>
+<$view field="caption"/>
+</$button>
+</$list>
+<hr/>
+<%endif%>
+</$let>

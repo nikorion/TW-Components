@@ -18,6 +18,8 @@ A TiddlyWiki plugin with four components for the content of a note: callout, bad
 
 The plugin’s readme lists every parameter and type.
 
+In a wiki in French, the plugin also adds the non-breaking spaces and the quotation marks « » to the stamp button of the editor.
+
 ## The rule on colour
 
 Each type of callout has its own colour, and a badge takes the colour of one of the 4 states: `info`, `success`, `warning` or `danger`. Only `note` and `todo` share one, the grey. A colour never stands alone: an icon always comes with it. A card tells no type and no state, so it has no colour.
@@ -50,6 +52,8 @@ pnpm build    # dist/TW-Components-Plugin.json and docs/ (demo wiki)
 Each component has its own folder in `src/components/`, with its procedure and its stylesheet in separate files. `styles/kinds.css` holds the only thing they share: the colours.
 
 **Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Its `kind` field names its colour: one that exists, or a new one to add to `styles/kinds.css`.
+
+**Follow TiddlyWiki**: `snippets/stamp-dropdown.tid` overrides a tiddler of the core, which has no hook for this. Compare it with the original at each new version of TiddlyWiki.
 
 **Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The font of `ex` is the `--nk-heading-font` variable, if the theme sets it. The plugin needs no theme, and no theme needs the plugin.
 
