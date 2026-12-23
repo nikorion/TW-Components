@@ -84,7 +84,7 @@ For a word or a sentence you study, so that it stands out from your comment: in 
 
 !! Code block
 
-The three backquotes of ~TiddlyWiki, with more behind them. The heading of the block tells the language, the system and the file; the button that copies the code has its own place, so it never hides the code.
+The three backquotes of ~TiddlyWiki, with more behind them. The heading of the block tells the system, the language and the file; the button that copies the code has its own place, so it never hides the code.
 
 <$codeblock language="text" code="""```sh Linux title="install.sh" {1}
 sudo apt install nodejs

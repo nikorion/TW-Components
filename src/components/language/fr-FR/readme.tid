@@ -84,7 +84,7 @@ Pour un mot ou une phrase que vous étudiez, afin de le distinguer de votre comm
 
 !! Bloc de code
 
-Les trois accents graves de ~TiddlyWiki, avec plus d’informations derrière. L’en-tête du bloc donne le langage, le système et le fichier ; le bouton qui copie le code a sa propre place, il ne cache donc jamais le code.
+Les trois accents graves de ~TiddlyWiki, avec plus d’informations derrière. L’en-tête du bloc donne le système, le langage et le fichier ; le bouton qui copie le code a sa propre place, il ne cache donc jamais le code.
 
 <$codeblock language="text" code="""```sh Linux title="installer.sh" {1}
 sudo apt install nodejs

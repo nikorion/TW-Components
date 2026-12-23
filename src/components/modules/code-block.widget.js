@@ -3,7 +3,7 @@ title: $:/plugins/nikorion/components/modules/code-block.widget.js
 type: application/javascript
 module-type: widget-subclass
 
-<$codeblock>, with a frame around the block of the core: a heading that tells the language, the system and the file,
+<$codeblock>, with a frame around the block of the core: a heading that tells the system, the language and the file,
 and a copy button that never lies over the code. The code itself is still made by the core and by highlight.js.
 
 A block with none of these has no heading: the button stands in a column of its own.
@@ -55,16 +55,15 @@ exports.prototype.render = function(parent,nextSibling) {
 	this.computeAttributes();
 	var block = this.getBlock(),
 		hasHeading = !!(block.system || block.title || !frame.isPlain(block.language)),
-		id = frame.newId(),
 		body = el(document,"div",{"class": "nk-code-body"}),
 		copy = frame.copyButton(document,this.wiki,function() {
 			return self.getBlock();
 		},!hasHeading),
 		root = el(document,"div",{"class": "nk-code", role: "group"});
 	if(hasHeading) {
-		root.setAttribute("aria-labelledby",id);
+		root.setAttribute("aria-label",frame.describe(this.wiki,block));
 		root.appendChild(el(document,"div",{"class": "nk-code-head"},[
-			el(document,"span",{"class": "nk-code-label", id: id},frame.label(document,this.wiki,block))
+			el(document,"span",{"class": "nk-code-label"},frame.label(document,this.wiki,block))
 		].concat(copy)));
 		root.appendChild(body);
 	} else {

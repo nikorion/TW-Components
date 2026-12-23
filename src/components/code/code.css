@@ -1,7 +1,9 @@
-/* The frame of a code block: a heading (language, system, file, copy button) over the code. It takes the colours of
+/* The frame of a code block: a heading (system, language, file, copy button) over the code. It takes the colours of
    highlight.js (class hljs) when the code is coloured, for a theme may put coloured code on a dark ground of its own
-   in light mode; everything else is mixed from the text colour. */
+   in light mode; everything else is mixed from the text colour, unless the palette gives its own tones (nk-code-ground,
+   -head, -head-tx, -hover, -sheen: Folio). */
 .nk-code {
+	position: relative;
 	margin: 1em 0;
 	/* As wide as the lines of text around it, where the theme sets their length (nk-measure), and wider only for
 	   code that needs it, like a callout */
@@ -12,8 +14,17 @@
 	overflow: hidden;
 	border: 1px solid var(--tpc-pre-border);
 	border-radius: var(--nk-radius-l, 4px);
-	background-color: var(--tpc-pre-background);
+	background-color: var(--tpc-nk-code-ground, var(--tpc-pre-background));
 	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
+}
+/* A light line inside the border, for a little relief, over the grounds of the heading and of the code */
+.nk-code::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: calc(var(--nk-radius-l, 4px) - 1px);
+	box-shadow: inset 0 0 0 1px var(--tpc-nk-code-sheen, transparent);
+	pointer-events: none;
 }
 .nk-code.hljs {
 	font-family: inherit;
@@ -43,7 +54,8 @@
 	align-items: center;
 	gap: 0 0.9em;
 	padding-inline-start: 0.9em;
-	background-color: color-mix(in srgb, currentColor 7%, transparent);
+	background-color: var(--tpc-nk-code-head, color-mix(in srgb, currentColor 7%, transparent));
+	color: var(--tpc-nk-code-head-tx, inherit);
 	font-size: 0.85em;
 	line-height: 1.4;
 }
@@ -70,6 +82,7 @@
 	padding-inline-start: 0.75em;
 	border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
+.nk-code-system,
 .nk-code-language {
 	font-weight: 700;
 }
@@ -117,7 +130,7 @@
 	cursor: pointer;
 }
 .nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):hover {
-	background-color: color-mix(in srgb, currentColor 10%, transparent);
+	background-color: var(--tpc-nk-code-hover, color-mix(in srgb, currentColor 10%, transparent));
 }
 .nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):focus-visible {
 	outline: 2px solid currentColor;
@@ -143,7 +156,7 @@
 	white-space: nowrap;
 }
 
-/* The tab shown: a bar under its name, and bold. The bold name takes no more room than the other: its place is kept */
+/* The tab shown: a bar above its name, bold, and the ground of the code under it, where the palette gives one */
 .nk-code-tabs > .nk-code-head {
 	flex-wrap: wrap;
 	padding-inline-start: 0;
@@ -166,8 +179,8 @@
 }
 .nk-code.nk-code button.nk-code-tab[aria-selected="true"] {
 	font-weight: 700;
-	background-color: color-mix(in srgb, currentColor 9%, transparent);
-	box-shadow: inset 0 -3px 0 currentColor;
+	background-color: var(--tpc-nk-code-ground, color-mix(in srgb, currentColor 9%, transparent));
+	box-shadow: inset 0 3px 0 currentColor;
 }
 
 /* ---------- No heading: the button in a column of its own, beside the code ---------- */

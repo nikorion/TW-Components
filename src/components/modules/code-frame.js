@@ -123,19 +123,20 @@ function languageName(wiki,language) {
 
 /* ---------- Heading ---------- */
 
-/* What the heading of a block says: the language, the system unless a tab shows it, the file.
+/* What the heading of a block says: the system unless a tab shows it, the language, the file. The system first, as
+   the tabs come before the language.
    block: {language, system, title} */
 exports.label = function(document,wiki,block,options) {
 	return [
-		el(document,"span",{"class": "nk-code-language"},[icon(document,SHELL.test(resolve(wiki,block.language)) ? "terminal" : "code"), languageName(wiki,block.language)]),
 		block.system && !(options && options.inTabs) && el(document,"span",{"class": "nk-code-system"},exports.system(document,block.system)),
+		el(document,"span",{"class": "nk-code-language"},[icon(document,SHELL.test(resolve(wiki,block.language)) ? "terminal" : "code"), languageName(wiki,block.language)]),
 		block.title && el(document,"span",{"class": "nk-code-title"},[block.title])
 	];
 };
 
 /* The same, in one sentence, for a screen reader */
 exports.describe = function(wiki,block) {
-	return [languageName(wiki,block.language),block.system,block.title].filter(Boolean).join(", ");
+	return [block.system,languageName(wiki,block.language),block.title].filter(Boolean).join(", ");
 };
 
 /* The copy button. getBlock: gives the block to copy; short: the icon alone, its name in the tooltip */
