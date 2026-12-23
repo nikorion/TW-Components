@@ -159,14 +159,18 @@ Elles servent pour tous les tableaux, dans le paramètre `class` de `<<table>>` 
 |`/boot` |fichiers de démarrage |
 |`/home` |fichiers personnels |
 
+Sans classe pour la grille, un tableau a l’aspect prévu par le thème : des traits avec Vanilla, des cases sur fond pâle avec Folio et Kern.
+
 |!Classe |!Effet |
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |une teinte pâle et mate sur les en-têtes |
 |`table-center` |centre le tableau |
 |`table-tight` |texte plus petit |
 |`table-caption-top` |place la légende au-dessus du tableau |
-|`table-borderless` |sans bordures |
-|`table-lines` |un trait fin sous chaque ligne ; à employer avec `table-borderless` |
-|`table-sides` |un trait fin à gauche et à droite ; à employer avec `table-borderless` |
+|`table-bordered` |un trait autour de chaque case |
+|`table-lines` |un trait sous chaque ligne, rien d’autre |
+|`table-borderless` |aucun trait |
+|`table-ground` |les lignes sur un fond pâle, de la teinte des en-têtes ; seule, ou avec une des 3 classes ci-dessus |
+|`table-sides` |un trait fin à gauche et à droite ; à employer avec `table-lines` ou `table-borderless` |
 |`table-striped-row`, `table-striped-col` |teinte une ligne, ou une colonne, sur deux |
 |`table-hover`, `table-hover-yellow`, `table-hover-cyan` |teinte la ligne sous la souris |
 |`table-rounded`, `table-rounded-0` à `-5` |arrondit les coins ; à employer avec `table-borderless` et une classe `thead-` |

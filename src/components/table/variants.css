@@ -14,34 +14,71 @@ table.table-caption-top caption {
 	margin-bottom: 0.2rem;
 }
 
-/* Rows and columns. The tints are translucent, for light and dark palettes alike. The text of a row
+/* Rows and columns. The tints are translucent, for light and dark palettes alike, and laid over the ground
+   of the cells (an image), which a theme may colour. The text of a row
    under the mouse keeps its colour: Shiraz writes it in near black, unreadable on a dark palette */
 table.table-striped-row tr:nth-child(even) td,
 table.table-striped-col tbody tr td:nth-child(odd) {
-	background-color: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+	background-color: var(--nk-table-rows, transparent);
+	--nk-row-tint: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+	background-image: linear-gradient(var(--nk-row-tint), var(--nk-row-tint));
 }
-table.table-hover tbody tr:hover {
-	background-color: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+table:is(.table-hover, .table-hover-yellow, .table-hover-cyan) tbody tr:hover {
+	background-color: unset;
 	color: inherit;
 }
-table.table-hover-yellow tbody tr:hover {
-	background-color: color-mix(in srgb, var(--tpc-nk-warning-line, var(--tpc-stability-experimental)) 18%, transparent);
+table:is(.table-hover, .table-hover-yellow, .table-hover-cyan) tbody tr:hover > td {
+	--nk-row-tint: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+	background-image: linear-gradient(var(--nk-row-tint), var(--nk-row-tint));
 }
-table.table-hover-cyan tbody tr:hover {
-	background-color: color-mix(in srgb, var(--tpc-nk-abstract-line, var(--tpc-stability-legacy)) 18%, transparent);
+table.table-hover-yellow tbody tr:hover > td {
+	--nk-row-tint: color-mix(in srgb, var(--tpc-nk-warning-line, var(--tpc-stability-experimental)) 18%, transparent);
+}
+table.table-hover-cyan tbody tr:hover > td {
+	--nk-row-tint: color-mix(in srgb, var(--tpc-nk-abstract-line, var(--tpc-stability-legacy)) 18%, transparent);
 }
 
-/* Borders */
-table.table-borderless,
-table.table-borderless :is(tr, th, td) {
+/* The look of the grid, one class at a time (request of the user, 2026-12-23). Without any, the table has the
+   look of the theme: lines and a frame with Vanilla; with Folio and Kern, tiles on a pale ground.
+   - table-bordered: the lines and the frame, on the paper;
+   - table-lines: a line under each row, nothing else;
+   - table-borderless: no line at all;
+   - table-ground, alone or with one of the others: the rows on a pale ground, the colour of the headings.
+   The corners stay to the theme, or to table-rounded. */
+table:is(.table-bordered, .table-lines, .table-borderless) {
+	--nk-table-rows: transparent;
 	border: 0;
 }
-table.table-lines :is(thead td, th) {
-	border-bottom: 2px solid var(--tpc-table-border);
-	background-color: unset;
+table.table-ground {
+	--nk-table-rows: var(--nk-table-tint, color-mix(in srgb, var(--tpc-foreground) 4%, var(--tpc-tiddler-background)));
 }
-table.table-lines td {
-	border-bottom: 1px solid var(--tpc-table-border);
+table:is(.table-bordered, .table-lines, .table-borderless) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border: 0 solid var(--tpc-table-border);
+	background-clip: border-box;
+}
+table:is(.table-bordered, .table-lines, .table-borderless, .table-ground) > tbody > tr > td {
+	background-color: var(--nk-table-rows);
+}
+/* Each cell draws its end and bottom edges, the first row its top and the first column its start: the same
+   grid whether the borders are collapsed (Vanilla) or not (Folio, Kern) */
+table.table-bordered > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border-width: 0 1px 1px 0;
+}
+table.table-bordered > :is(thead, tbody, tfoot) > tr > :is(td, th):first-child {
+	border-left-width: 1px;
+}
+table.table-bordered > :is(thead, tbody:not(thead ~ tbody)):not(caption) > tr:first-child > :is(td, th) {
+	border-top-width: 1px;
+}
+table.table-lines > :is(thead, tbody, tfoot) > tr > :is(td, th) {
+	border-bottom-width: 1px;
+}
+table.table-lines:where(:not(.table-ground)) > :is(tbody, tfoot) > tr > td {
+	border-radius: 0;
+}
+table.table-lines > thead > tr > :is(td, th) {
+	border-bottom-width: 2px;
+	background-color: unset;
 }
 table.table-sides tbody tr > :first-child {
 	border-left: 1px solid var(--tpc-table-border);
@@ -77,13 +114,18 @@ table.thead-purple {
 table.thead-magenta {
 	--nk-thead: var(--tpc-nk-thead-magenta, color-mix(in srgb, var(--tpc-nk-example-line, color-mix(in srgb, var(--tpc-stability-deprecated) 75%, var(--tpc-stability-legacy))) 12%, var(--tpc-tiddler-background)));
 }
+/* The rows on a ground (table-ground, or the look of the theme) take a part of the same tint */
+table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) {
+	--nk-table-tint: color-mix(in srgb, var(--nk-thead) 38%, var(--tpc-tiddler-background));
+}
 /* Neutral: the header of an ordinary table */
 table:is(.thead-secondary, .thead-dark, .thead-light) {
 	--nk-thead: var(--tpc-table-header-background);
+	--nk-thead-tx: var(--tpc-foreground);
 }
-table[class*="thead-"] :is(thead td, th) {
+table[class*="thead-"] > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
 	background-color: var(--nk-thead, var(--tpc-table-header-background));
-	color: var(--tpc-foreground);
+	color: var(--nk-thead-tx, var(--tpc-nk-tint-tx, var(--tpc-foreground)));
 }
 /* Their links and icons keep the colours of the note: Shiraz writes them in white */
 table[class*="thead-"] th a.tc-tiddlylink {

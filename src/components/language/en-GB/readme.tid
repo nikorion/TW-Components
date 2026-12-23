@@ -159,14 +159,18 @@ They work for any table, in the `class` parameter of `<<table>>` or in the first
 |`/boot` |startup files |
 |`/home` |personal files |
 
+Without a class for the grid, a table has the look of the theme: lines with Vanilla, tiles on a pale ground with Folio and Kern.
+
 |!Class |!Effect |
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |a pale, matt tint on the headings |
 |`table-center` |centres the table |
 |`table-tight` |smaller text |
 |`table-caption-top` |puts the caption above the table |
-|`table-borderless` |no borders |
-|`table-lines` |a thin line under each row; use it with `table-borderless` |
-|`table-sides` |a thin line on the left and on the right; use it with `table-borderless` |
+|`table-bordered` |a line around every cell |
+|`table-lines` |a line under each row, nothing else |
+|`table-borderless` |no lines |
+|`table-ground` |the rows on a pale ground, in the tint of the headings; alone or with one of the 3 above |
+|`table-sides` |a thin line on the left and on the right; use it with `table-lines` or `table-borderless` |
 |`table-striped-row`, `table-striped-col` |tints one row, or one column, out of two |
 |`table-hover`, `table-hover-yellow`, `table-hover-cyan` |tints the row under the mouse |
 |`table-rounded`, `table-rounded-0` to `-5` |rounds the corners; use it with `table-borderless` and a `thead-` class |

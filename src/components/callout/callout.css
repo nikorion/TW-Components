@@ -1,31 +1,45 @@
-/* The whole callout has the colour of its kind, its title deeper than the rest (choice of the user,
-   2026-12-23). Without nk-<kind>-head and nk-<kind>-body in the palette, a part of the hue over the tiddler. */
+/* The whole callout has the colour of its kind, its title deeper than the rest, and a thick line at its start:
+   no frame, the colour alone sets it off (choices of the user, 2026-12-23). Without nk-<kind>-head and nk-<kind>-body in the palette, a part of the hue over the tiddler. */
 .nk-callout {
 	margin: 1em 0;
-	border: 1px solid var(--tpc-table-border);
-	border-inline-start-color: var(--nk-components-line);
+	/* as wide as the lines of text around it, where the theme sets their length (nk-measure) */
+	max-inline-size: var(--nk-measure, none);
+	border: 0;
+	border-inline-start: 4px solid var(--nk-components-line);
 	border-radius: 4px;
+	border-start-start-radius: 2px;
+	border-end-start-radius: 2px;
+	/* drawn in the high contrast mode of Windows only, which removes the colours */
+	outline: 1px solid transparent;
+	outline-offset: -1px;
 	background: var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background)));
 	color: var(--tpc-foreground);
+}
+/* With something wider than text inside, as wide as it needs */
+.nk-callout:has(> .nk-callout-content :is(table, pre, img, svg.tc-image, video, iframe, .katex-display, .tc-tab-set)) {
+	inline-size: fit-content;
+	min-inline-size: min(100%, var(--nk-measure, 100%));
+	max-inline-size: 100%;
 }
 .nk-callout-head {
 	display: flex;
 	align-items: center;
 	gap: 0.6em;
 	padding: 0.35em 0.9em;
-	border-radius: 3px;
+	border-start-end-radius: 4px;
+	border-end-end-radius: 4px;
 	background: var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background)));
+	color: var(--tpc-nk-tint-tx, inherit);
 	font-weight: 700;
 }
 /* Square corners towards the content: open, or not foldable */
 :not(details:not([open])) > .nk-callout-head:not(:last-child) {
-	border-end-start-radius: 0;
 	border-end-end-radius: 0;
 }
 .nk-callout-icon {
 	display: flex;
 	flex: none;
-	color: color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-foreground));
+	color: color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground)));
 }
 .nk-callout-icon svg {
 	display: block;
@@ -56,9 +70,7 @@
 	padding: 0.6em;
 }
 .nk-callout-untitled > .nk-callout-head:not(:last-child) {
-	border-radius: 3px;
-	border-start-end-radius: 0;
-	border-end-end-radius: 0;
+	border-radius: 0;
 }
 /* the icon is laid in a line of text, level with the first line of the content */
 .nk-callout-untitled .nk-callout-icon {

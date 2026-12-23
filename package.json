@@ -1,6 +1,6 @@
 {
   "name": "tw-components",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "TiddlyWiki plugin: callouts, badges, cards, examples and tables; colours from your palette",
   "private": true,
   "type": "module",

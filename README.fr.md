@@ -17,7 +17,7 @@ Un plugin TiddlyWiki qui apporte cinq composants au contenu d’une note : le c
 | `ex` | un texte qu’on étudie, distingué du commentaire qui en parle | `<<ex "Il pleut.">>` |
 | `table` | un tableau triable, écrit au format CSV (valeurs séparées par des virgules) dans la note | `<<table class:"thead-blue">>` |
 
-Des classes comme `table-center` ou `thead-blue` changent aussi l’aspect de n’importe quel tableau, y compris en WikiText.
+Des classes comme `table-lines` ou `thead-blue` changent aussi l’aspect de n’importe quel tableau, y compris en WikiText.
 
 Le readme du plugin décrit tous les paramètres, tous les types et toutes les classes.
 
@@ -34,7 +34,7 @@ Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes
 1. les clés de la palette, si elle les a (c’est le cas de celles de Folio et de Kern) : `nk-<genre>-line` pour l’icône, `nk-<genre>-head` et `nk-<genre>-body` pour le titre et le reste d’un callout, `nk-<genre>-bg` pour un badge ;
 2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre. Les fonds d’un callout prennent alors un peu de la couleur, sur le fond de la note.
 
-Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note.
+Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`.
 
 La couleur de chaque type et de chaque état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
 

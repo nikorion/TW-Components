@@ -84,10 +84,23 @@ Sélectionnez un en-tête pour trier le tableau.
 |`/boot` |fichiers de démarrage |
 |`/home` |fichiers personnels |""">>
 
-<<sample """|table-borderless table-lines thead-orange|k
+!!! La grille d’un tableau
+
+<<sample """|table-bordered thead-orange|k
 |!Dossier |!Contenu |
-|`/boot` |fichiers de démarrage |
-|`/home` |fichiers personnels |""">>
+|`/boot` |fichiers de démarrage |""">>
+
+<<sample """|table-lines thead-orange|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |""">>
+
+<<sample """|table-borderless thead-orange|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |""">>
+
+<<sample """|table-ground table-lines thead-orange|k
+|!Dossier |!Contenu |
+|`/boot` |fichiers de démarrage |""">>
 
 !!! Les 8 teintes
 

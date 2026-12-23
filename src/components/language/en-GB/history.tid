@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.6.0'' (2026-12-23) -- Classes for the grid of a table: `table-bordered`, `table-lines`, `table-borderless` and `table-ground`, alone or together. A callout has no frame any more: a thick line at its start and its colour set it off. It is as wide as the text around it, and wider if it holds a table or code.
 * ''0.5.0'' (2026-12-23) -- A callout now has a full coloured background, light or dark, with a deeper tone behind its title. In a callout without a title, that tone is behind the icon.
 * ''0.4.0'' (2026-12-23) -- New component: `table`, a sortable table written as CSV in the note, and classes for the look of any table. They come from the Table plugin, which this one replaces. The headings can take one of eight pale, matt tints, `thead-blue` for example, and every colour now comes from the palette of the wiki.
 * ''0.3.0'' (2026-12-23) -- In a wiki in French, the stamp button of the editor offers the non-breaking spaces and the quotation marks.

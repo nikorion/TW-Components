@@ -17,16 +17,8 @@ The first three parameters keep the order of the callout of Shiraz, so that its 
 <span class="nk-callout-label"><$text text=<<nk-title>>/></span>
 \end
 
-\procedure callout(type:"note", src:"", title:"", showTitle:"yes", fold:"")
+\procedure nk-callout-frame()
 \whitespace trim
-<$let
-	nk-types="$:/plugins/nikorion/components/callout/types/"
-	nk-type={{{ [<nk-types>addsuffix<type>get[text]then<type>] :else[[note]] }}}
-	nk-type-tiddler={{{ [<nk-types>addsuffix<nk-type>] }}}
-	nk-components-kind={{{ [<nk-type-tiddler>get[kind]] :else[[note]] }}}
-	nk-label-key={{{ [[Callout/]addsuffix<nk-type>] }}}
-	nk-title={{{ [<title>!is[blank]] :else[function[components-lingo-text],<nk-label-key>] }}}
->
 <%if [<fold>match[open]] [<fold>match[closed]] %>
 <$genesis $type="details" class="nk-callout" data-nk-kind=<<nk-components-kind>> $names="[<fold>match[open]]" $values="[<fold>match[open]]">
 <summary class="nk-callout-head"><<nk-callout-head>></summary>
@@ -43,5 +35,21 @@ The first three parameters keep the order of the callout of Shiraz, so that its 
 <%if [<src>!is[blank]] %><div class="nk-callout-content"><<nk-callout-body>></div><%endif%>
 </div>
 <%endif%>
+\end
+
+<!-- The blank lines keep a call on its own line out of a paragraph -->
+\procedure callout(type:"note", src:"", title:"", showTitle:"yes", fold:"")
+\whitespace trim
+<$let
+	nk-types="$:/plugins/nikorion/components/callout/types/"
+	nk-type={{{ [<nk-types>addsuffix<type>get[text]then<type>] :else[[note]] }}}
+	nk-type-tiddler={{{ [<nk-types>addsuffix<nk-type>] }}}
+	nk-components-kind={{{ [<nk-type-tiddler>get[kind]] :else[[note]] }}}
+	nk-label-key={{{ [[Callout/]addsuffix<nk-type>] }}}
+	nk-title={{{ [<title>!is[blank]] :else[function[components-lingo-text],<nk-label-key>] }}}
+>
+
+<$transclude $variable="nk-callout-frame" $mode="inline"/>
+
 </$let>
 \end
