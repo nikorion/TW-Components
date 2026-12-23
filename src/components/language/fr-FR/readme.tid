@@ -86,6 +86,15 @@ Pour un mot ou une phrase que vous étudiez, afin de le distinguer de votre comm
 
 Dans un wiki en français, le bouton tampon de l’éditeur commence par trois entrées de plus : l’espace insécable, l’espace fine insécable et les guillemets «  » avec leurs espaces. Un wiki dans une autre langue ne les montre pas.
 
+|!Entrée |!Où l’employer |!Exemple |
+|Espace insécable |avant le deux-points |Attention : danger |
+|~|entre un nombre et son unité ou son symbole |5 km, 20 %, 30 € |
+|~|à l’intérieur des guillemets (l’entrée « Guillemets » la met pour vous) |« Bonjour » |
+|Espace fine insécable |avant `;` `!` et `?` |Vraiment ? |
+|~|entre les tranches de trois chiffres |12 000 |
+
+Les deux empêchent un retour à la ligne à cet endroit ; la fine est seulement plus étroite. Survolez une entrée du tampon pour revoir son usage.
+
 Pour ajouter des signes à une langue, créez un tiddler avec le tag `$:/tags/nikorion/components/Typography/` suivi du code de la langue, par exemple `de`. Son champ `caption` donne son nom, et son texte est inséré. Avec les champs `prefix` et `suffix`, il entoure plutôt le texte sélectionné.
 
 !! Avec Shiraz

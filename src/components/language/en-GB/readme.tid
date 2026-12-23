@@ -86,6 +86,15 @@ For a word or a sentence you study, so that it stands out from your comment: in 
 
 In a wiki in French, the stamp button of the editor starts with three more entries: the non-breaking space, the narrow non-breaking space, and the quotation marks «  » with their spaces. A wiki in another language does not show them.
 
+|!Entry |!Where French uses it |!Example |
+|Non-breaking space |before a colon |Attention : danger |
+|~|between a number and its unit or symbol |5 km, 20 %, 30 € |
+|~|inside the quotation marks (their entry adds it for you) |« Bonjour » |
+|Narrow non-breaking space |before `;` `!` and `?` |Vraiment ? |
+|~|between groups of three digits |12 000 |
+
+Both prevent a line break at that point; the narrow one is only thinner. Point at an entry of the stamp button to see its use again.
+
 To add signs for a language, create a tiddler with the tag `$:/tags/nikorion/components/Typography/` followed by the code of the language, such as `de`. Its `caption` names it, and its text is inserted. With the fields `prefix` and `suffix`, it surrounds the selected text instead.
 
 !! With Shiraz
