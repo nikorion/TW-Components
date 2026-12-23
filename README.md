@@ -35,6 +35,11 @@ Every colour reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 
 
 **Live demo**: [nikorion.github.io/TW-Components](https://nikorion.github.io/TW-Components/), to try the plugin before installing it.
 
+**From the nikorion plugin library** (TiddlyWiki then offers each new version as an update):
+
+1. On [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), drag the **nikorion plugin library** button onto your wiki (once per wiki).
+2. Open *Control Panel → Plugins → Get more plugins → Open plugin library*, choose the nikorion tab and install **Components**.
+
 **By hand**: download [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) and drag it onto your wiki, then reload the page.
 
 It requires TiddlyWiki 5.4.0 or later.

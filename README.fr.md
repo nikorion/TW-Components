@@ -35,6 +35,11 @@ Chaque couleur atteint un contraste d’au moins 3:1 avec les palettes de Tiddly
 
 **Démo en ligne** : [nikorion.github.io/TW-Components](https://nikorion.github.io/TW-Components/), pour essayer le plugin avant de l’installer.
 
+**Depuis la bibliothèque de plugins nikorion** (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour) :
+
+1. Sur [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), glissez le bouton **Bibliothèque de plugins nikorion** sur votre wiki (une fois par wiki).
+2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Components**.
+
 **À la main** : téléchargez [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) et glissez-le sur votre wiki, puis rechargez la page.
 
 Le plugin nécessite TiddlyWiki 5.4.0 ou plus récent.
