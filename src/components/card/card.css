@@ -6,6 +6,12 @@
 	color: var(--tpc-foreground);
 	overflow: hidden;
 }
+/* With something wider than text inside, as wide as it needs, like a callout */
+.nk-card:has(> .nk-card-content :is(table, pre, img, svg.tc-image, video, iframe, .katex-display, .tc-tab-set)) {
+	inline-size: fit-content;
+	min-inline-size: min(100%, var(--nk-measure, 100%));
+	max-inline-size: 100%;
+}
 .nk-card-header {
 	padding: 0.5em 0.9em;
 	border-bottom: 1px solid var(--tpc-table-border);

@@ -24,30 +24,40 @@
 :is(td, th) > .nk-code {
 	margin-block: 0.4em;
 }
-/* The colours, for the heading only. Without a tone in the palette: a deep one, that carries a white text */
+/* The colours, for the heading and for the bar of the marked lines: a tone of the palette (nk-code-<colour>-bar), or the
+   line of the callouts of that hue with a little of the text, for the bar shows on the code, which may be as dark as the heading. Without a tone in the palette: a deep one, that carries a
+   white text */
 .nk-code[data-nk-color="blue"] {
 	--nk-code-head: var(--tpc-nk-code-blue, #1a3b63);
+	--nk-code-bar: var(--tpc-nk-code-blue-bar, color-mix(in srgb, var(--tpc-nk-info-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="cyan"] {
 	--nk-code-head: var(--tpc-nk-code-cyan, #144a47);
+	--nk-code-bar: var(--tpc-nk-code-cyan-bar, color-mix(in srgb, var(--tpc-nk-abstract-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="green"] {
 	--nk-code-head: var(--tpc-nk-code-green, #33490b);
+	--nk-code-bar: var(--tpc-nk-code-green-bar, color-mix(in srgb, var(--tpc-nk-success-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="yellow"] {
 	--nk-code-head: var(--tpc-nk-code-yellow, #574407);
+	--nk-code-bar: var(--tpc-nk-code-yellow-bar, color-mix(in srgb, var(--tpc-nk-warning-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="red"] {
 	--nk-code-head: var(--tpc-nk-code-red, #6d201b);
+	--nk-code-bar: var(--tpc-nk-code-red-bar, color-mix(in srgb, var(--tpc-nk-danger-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="orange"] {
 	--nk-code-head: var(--tpc-nk-code-orange, #6b3012);
+	--nk-code-bar: var(--tpc-nk-code-orange-bar, color-mix(in srgb, var(--tpc-nk-tip-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="purple"] {
 	--nk-code-head: var(--tpc-nk-code-purple, #3f2b68);
+	--nk-code-bar: var(--tpc-nk-code-purple-bar, color-mix(in srgb, var(--tpc-nk-question-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color="magenta"] {
 	--nk-code-head: var(--tpc-nk-code-magenta, #64234a);
+	--nk-code-bar: var(--tpc-nk-code-magenta-bar, color-mix(in srgb, var(--tpc-nk-example-line, var(--nk-code-head)) 75%, currentColor));
 }
 .nk-code[data-nk-color] {
 	--nk-code-edge: var(--nk-code-head);
@@ -274,9 +284,10 @@
 .nk-code mark.nk-code-line {
 	display: block;
 	margin-inline: -0.9em;
-	padding-inline: 0.9em;
+	/* a border, not a shadow: at some heights a shadow left a thread of its colour under the line */
+	border-inline-start: 3px solid var(--nk-code-bar, currentColor);
+	padding-inline: calc(0.9em - 3px) 0.9em;
 	background-color: var(--tpc-nk-code-mark, color-mix(in srgb, currentColor 8%, transparent));
-	box-shadow: inset 3px 0 0 currentColor;
 	color: inherit;
 }
 
