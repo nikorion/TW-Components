@@ -20,6 +20,10 @@
 	/* An edge in the tone of the heading, as the frame of a window, where the palette asks for it (its share, in %) */
 	box-shadow: 0 0 0 1px color-mix(in srgb, var(--nk-code-edge) var(--tpc-nk-code-edge, 0%), transparent), 0 1px 4px var(--tpc-nk-control-shade, transparent);
 }
+/* In the cell of a table: the same small space above and under the block, for a row no higher than it needs */
+:is(td, th) > .nk-code {
+	margin-block: 0.4em;
+}
 /* The colours, for the heading only. Without a tone in the palette: a deep one, that carries a white text */
 .nk-code[data-nk-color="blue"] {
 	--nk-code-head: var(--tpc-nk-code-blue, #1a3b63);
