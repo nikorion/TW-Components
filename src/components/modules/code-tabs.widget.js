@@ -103,6 +103,9 @@ CodeTabsWidget.prototype.render = function(parent,nextSibling) {
 		root.classList.add("hljs");
 	}
 	this.show(this.findShown());
+	frame.fit(head,this.tabs.map(function(item) {
+		return item.label;
+	}));
 	parent.insertBefore(root,nextSibling);
 	this.domNodes.push(root);
 };

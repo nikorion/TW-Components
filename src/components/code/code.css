@@ -1,7 +1,7 @@
 /* The frame of a code block: a heading (system, language, file, copy button) over the code. It takes the colours of
    highlight.js (class hljs) when the code is coloured, for a theme may put coloured code on a dark ground of its own
    in light mode; everything else is mixed from the text colour, unless the palette gives its own tones (nk-code-ground,
-   -head, -head-tx, -hover, -sheen: Folio). */
+   -head, -head-tx, -tab, -hover, -sheen: Folio). */
 .nk-code {
 	position: relative;
 	margin: 1em 0;
@@ -12,18 +12,17 @@
 	max-inline-size: 100%;
 	box-sizing: border-box;
 	overflow: hidden;
-	border: 1px solid var(--tpc-pre-border);
 	border-radius: var(--nk-radius-l, 4px);
 	background-color: var(--tpc-nk-code-ground, var(--tpc-pre-background));
 	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
 }
-/* A light line inside the border, for a little relief, over the grounds of the heading and of the code */
+/* A light edge at the top, for a little relief, over the ground of the heading or of the code. No border around */
 .nk-code::after {
 	content: "";
 	position: absolute;
 	inset: 0;
-	border-radius: calc(var(--nk-radius-l, 4px) - 1px);
-	box-shadow: inset 0 0 0 1px var(--tpc-nk-code-sheen, transparent);
+	border-radius: inherit;
+	box-shadow: inset 0 1px 0 var(--tpc-nk-code-sheen, transparent);
 	pointer-events: none;
 }
 .nk-code.hljs {
@@ -48,36 +47,40 @@
 	color: inherit;
 }
 
-/* ---------- Heading ---------- */
+/* ---------- Heading ----------
+   One line, that never widens the block (no width of its own, then the whole width); what it leaves out in a narrow
+   place: data-nk-fit, below */
 .nk-code-head {
 	display: flex;
 	align-items: center;
-	gap: 0 0.9em;
+	box-sizing: border-box;
+	inline-size: 0;
+	min-inline-size: 100%;
 	padding-inline-start: 0.9em;
 	background-color: var(--tpc-nk-code-head, color-mix(in srgb, currentColor 7%, transparent));
 	color: var(--tpc-nk-code-head-tx, inherit);
 	font-size: 0.85em;
+	font-weight: 500;
 	line-height: 1.4;
+	white-space: nowrap;
 }
 .nk-code-label {
 	display: flex;
-	flex: 1;
-	flex-wrap: wrap;
+	flex: 1 0 auto;
 	align-items: center;
 	min-inline-size: 0;
-	padding: 0.35em 0;
-	gap: 0.1em 0;
 }
 .nk-code-label[hidden] {
 	display: none;
 }
 .nk-code-label > span {
 	display: inline-flex;
+	flex: none;
 	align-items: center;
 	gap: 0.4em;
-	min-inline-size: 0;
 }
-.nk-code-label > span + span {
+.nk-code-label > span + span,
+.nk-code-tools > .nk-code-label > span {
 	margin-inline-start: 0.75em;
 	padding-inline-start: 0.75em;
 	border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
@@ -85,9 +88,6 @@
 .nk-code-system,
 .nk-code-language {
 	font-weight: 700;
-}
-.nk-code-title {
-	overflow-wrap: anywhere;
 }
 .nk-code .nk-code-head svg,
 .nk-code-copy svg {
@@ -129,8 +129,9 @@
 	font: inherit;
 	cursor: pointer;
 }
-.nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):hover {
-	background-color: var(--tpc-nk-code-hover, color-mix(in srgb, currentColor 10%, transparent));
+.nk-code.nk-code button.nk-code-copy:hover,
+.nk-code.nk-code button.nk-code-tab:hover::before {
+	background-color: var(--tpc-nk-code-hover, color-mix(in srgb, currentColor 8%, transparent));
 }
 .nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):focus-visible {
 	outline: 2px solid currentColor;
@@ -147,7 +148,8 @@
 	display: none;
 }
 .nk-code-status,
-.nk-code-bare .nk-code-copy-text {
+.nk-code-bare .nk-code-copy-text,
+.nk-code-head[data-nk-fit]:not([data-nk-fit="0"]) :is(.nk-code-name, .nk-code-copy-text) {
 	position: absolute;
 	inline-size: 1px;
 	block-size: 1px;
@@ -156,31 +158,67 @@
 	white-space: nowrap;
 }
 
-/* The tab shown: a bar above its name, bold, and the ground of the code under it, where the palette gives one */
+/* The systems: soft pills laid in the heading, not the tabs of a page, for the heading stays apart from the code under
+   it. The one shown: its name in bold on a faint ground. The pill is smaller than the button, which keeps its 44px */
 .nk-code-tabs > .nk-code-head {
-	flex-wrap: wrap;
-	padding-inline-start: 0;
-}
-/* In a narrow window, the language, the file and the button go under the tabs */
-.nk-code-tools {
-	display: flex;
-	flex: 1 1 13em;
-	align-items: center;
-	min-inline-size: 0;
-}
-.nk-code-tools > .nk-code-label {
-	padding-inline-start: 0.9em;
-	border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	padding-inline-start: 0.35em;
 }
 .nk-code-tablist {
 	display: flex;
-	flex-wrap: wrap;
-	min-inline-size: 0;
+	flex: none;
+}
+.nk-code.nk-code button.nk-code-tab {
+	position: relative;
+	isolation: isolate;
+	padding: 0 0.85em;
+}
+.nk-code.nk-code button.nk-code-tab:hover {
+	background: none;
+}
+.nk-code.nk-code button.nk-code-tab::before {
+	content: "";
+	position: absolute;
+	inset: 7px 2px;
+	z-index: -1;
+	border-radius: 999px;
+	transition: background-color 0.2s ease-out;
 }
 .nk-code.nk-code button.nk-code-tab[aria-selected="true"] {
 	font-weight: 700;
-	background-color: var(--tpc-nk-code-ground, color-mix(in srgb, currentColor 9%, transparent));
-	box-shadow: inset 0 3px 0 currentColor;
+}
+.nk-code.nk-code button.nk-code-tab[aria-selected="true"]::before {
+	background-color: var(--tpc-nk-code-tab, color-mix(in srgb, currentColor 14%, transparent));
+}
+.nk-code.nk-code button.nk-code-tab:focus-visible {
+	border-radius: 999px;
+}
+.nk-code-tools {
+	display: flex;
+	flex: 1 0 auto;
+	align-items: center;
+	min-inline-size: 0;
+}
+
+/* ---------- A narrow heading (step by step: exports.fit, code-frame.js) ---------- */
+.nk-code-head:is([data-nk-fit="2"], [data-nk-fit="3"], [data-nk-fit="4"]) .nk-code-language {
+	display: none;
+}
+.nk-code-head:is([data-nk-fit="2"], [data-nk-fit="3"], [data-nk-fit="4"]) > .nk-code-label > .nk-code-language:first-child + span {
+	margin-inline-start: 0;
+	padding-inline-start: 0;
+	border: 0;
+}
+.nk-code-head:is([data-nk-fit="3"], [data-nk-fit="4"]) :is(.nk-code-tools, .nk-code-label, .nk-code-title) {
+	flex-shrink: 1;
+	min-inline-size: 0;
+}
+.nk-code-head:is([data-nk-fit="3"], [data-nk-fit="4"]) .nk-code-title > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.nk-code-head[data-nk-fit="4"],
+.nk-code-head[data-nk-fit="4"] .nk-code-tablist {
+	flex-wrap: wrap;
 }
 
 /* ---------- No heading: the button in a column of its own, beside the code ---------- */
@@ -205,14 +243,9 @@
 	color: inherit;
 }
 
-@media (max-width: 30em) {
-	.nk-code-copy-text {
-		position: absolute;
-		inline-size: 1px;
-		block-size: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+@media (prefers-reduced-motion: reduce) {
+	.nk-code.nk-code button.nk-code-tab::before {
+		transition: none;
 	}
 }
 @media print {

@@ -107,10 +107,21 @@ npm install -g tiddlywiki
 ```
 
 |!Après les accents graves |!Rôle |
-|`sh` |le langage, toujours en premier, collé aux accents graves ; seul, il donne un bloc ordinaire |
+|`js` |le langage, toujours en premier, collé aux accents graves ; seul, il donne un bloc ordinaire |
 |`Linux` |le système : les mots que vous voulez. Windows, Linux et macOS montrent leur logo, « Tous systèmes » montre les 3 |
 |`title="installer.sh"` |le nom du fichier |
 |`{2,5-7}` |les lignes à mettre en valeur |
+
+Rien n’est obligatoire. Pour un nom de fichier seul, laissez une espace après les accents graves : <code>&#96;&#96;&#96; title="notes.txt"</code>.
+
+''Icônes.'' L’icône placée devant le langage donne sa famille, toute seule :
+
+|!Icône |!Famille |!Écrit après les accents graves |
+|une fenêtre de terminal |commandes à saisir |`sh`, `shell`, `console`, `shellsession` : l’en-tête dit //Terminal//. Avec un nom de fichier, ou une première ligne en `#!`, c’est un script : //Shell// |
+|une invite, `>_` |interpréteur de commandes, avec son propre langage |`bash`, `zsh`, `powershell`, `ps`, `bat`, `cmd`… |
+|des accolades, `{}` |langage interprété |`js`, `ts`, `py`, `php`, `rb`, `lua`, `sql`, `autoit`… |
+|une puce |langage compilé |`c`, `cpp`, `cs`, `java`, `go`, `rs`, `swift`, `glsl`… |
+|des chevrons, `<>` |balises, styles, données, réglages, et tout le reste |`html`, `xml`, `css`, `md`, `tex`, `json`, `yaml`, `ini`, `nginx`… |
 
 ''Onglets.'' Des blocs qui se suivent, chacun avec un système, deviennent un seul bloc, avec un onglet par système. Choisissez un système dans l’un d’eux : tous les blocs qui l’ont le montrent aussi, jusqu’au rechargement du wiki. //Panneau de contrôle → Paramètres → Components// fixe le système affiché au départ.
 

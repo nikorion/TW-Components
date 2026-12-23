@@ -46,8 +46,14 @@ var el = exports.el = function(document,tag,attributes,children) {
 
 // Drawn with a line
 var ICONS = {
-	code: "M8 7l-5 5 5 5M16 7l5 5-5 5",
-	terminal: "M4 17l6-5-6-5M12 19h8",
+	markup: "M8 7l-5 5 5 5M16 7l5 5-5 5",
+	shell: "M4 17l6-5-6-5M12 19h8",
+	// The four below: Lucide (ISC)
+	terminal: "M7 11l2-2-2-2M11 13h4M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+	script: "M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1",
+	compiled: "M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 9h6v6H9zM15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2",
+	file: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4",
+	text: "M4 6h16M4 12h16M4 18h10",
 	copy: "M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
 	done: "M4 12.5l5.5 5.5L20 7"
 };
@@ -82,24 +88,32 @@ function systemLogos(document,label) {
 	});
 }
 
-/* A system: its logos, then its name */
+/* A system: its logos, then its name, which a narrow heading hides if there is a logo */
 exports.system = function(document,label) {
-	return systemLogos(document,label).concat(label);
+	var logos = systemLogos(document,label);
+	return logos.concat(el(document,"span",{"class": logos.length ? "nk-code-name" : undefined},[label]));
 };
 
 /* ---------- Languages ---------- */
 
-var SHELL = /^(bash|sh|shell|zsh|console|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
+var SHELL = /^(bash|sh|shell|zsh|console|shellsession|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
+	// The icon of a language tells its family; for the others (tags, styles, data, settings), "markup"
+	FAMILIES = {
+		terminal: /^(sh|shell|console|shellsession)$/,
+		shell: /^(bash|zsh|fish|ksh|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
+		script: /^(javascript|js|mjs|cjs|jsx|typescript|ts|tsx|python|py|ruby|rb|php|perl|pl|lua|r|sql|pgsql|autoit|awk|makefile|applescript|vbscript|julia|matlab|groovy|elixir)$/,
+		compiled: /^(c|h|cpp|c\+\+|cc|hpp|cs|csharp|c#|java|kotlin|kt|go|golang|rust|rs|swift|glsl|objectivec|scala|dart|delphi|pascal|haskell|fortran|zig|arduino|vbnet|d|wasm|x86asm|armasm)$/
+	},
 	PLAIN = /^(|text|txt|plain|plaintext|text\/plain)$/;
 
 // For the languages whose name is not the word written after the backquotes, in capitals
 var NAMES = {
-	apache: "Apache", apacheconf: "Apache", autoit: "AutoIt", bash: "Bash", bat: "Batch", c: "C", cmd: "Batch", console: "Terminal", cpp: "C++",
+	apache: "Apache", apacheconf: "Apache", autoit: "AutoIt", bash: "Bash", bat: "Batch", c: "C", cmd: "Batch", console: "Terminal", shellsession: "Terminal", cpp: "C++",
 	"c++": "C++", cs: "C#", csharp: "C#", diff: "Diff", dos: "Batch", go: "Go", java: "Java", javascript: "JavaScript", js: "JavaScript",
 	jsx: "JSX", kotlin: "Kotlin", latex: "LaTeX", less: "Less", lua: "Lua", makefile: "Makefile", markdown: "Markdown", md: "Markdown",
 	mjs: "JavaScript", nginx: "nginx", nginxconf: "nginx", perl: "Perl", powershell: "PowerShell", ps: "PowerShell", ps1: "PowerShell",
-	pwsh: "PowerShell", py: "Python", python: "Python", r: "R", rb: "Ruby", ruby: "Ruby", rs: "Rust", rust: "Rust", sass: "Sass", sh: "Shell",
-	shell: "Shell", swift: "Swift", tex: "LaTeX", tid: "WikiText", tiddlywiki: "WikiText", toml: "TOML", ts: "TypeScript", typescript: "TypeScript",
+	pwsh: "PowerShell", py: "Python", python: "Python", r: "R", rb: "Ruby", ruby: "Ruby", rs: "Rust", rust: "Rust", sass: "Sass", sh: "Terminal",
+	shell: "Terminal", swift: "Swift", tex: "LaTeX", tid: "WikiText", tiddlywiki: "WikiText", toml: "TOML", ts: "TypeScript", typescript: "TypeScript",
 	wikitext: "WikiText", yaml: "YAML", yml: "YAML", zsh: "Zsh", "text/vnd.tiddlywiki": "WikiText", "text/x-tiddlywiki": "WikiText"
 };
 
@@ -113,11 +127,33 @@ exports.isPlain = function(language) {
 	return PLAIN.test((language || "").trim().toLowerCase());
 };
 
-function languageName(wiki,language) {
-	if(exports.isPlain(language)) {
+/* The family of the language of a block. "sh" stands for commands to type in a terminal, whatever its shell; but a
+   file, or a text that starts with #!, is a script */
+function family(wiki,block) {
+	var name = resolve(wiki,block.language);
+	if(exports.isPlain(name)) {
+		return "text";
+	}
+	if(FAMILIES.terminal.test(name) && (block.title || /^\s*#!/.test(block.code))) {
+		return "shell";
+	}
+	return Object.keys(FAMILIES).filter(function(key) {
+		return FAMILIES[key].test(name);
+	})[0] || "markup";
+}
+
+/* Its name; none for a block that tells its file or its system only */
+function languageName(wiki,block) {
+	var name = resolve(wiki,block.language);
+	if(!name) {
+		return "";
+	}
+	if(exports.isPlain(name)) {
 		return exports.text(wiki,"Text");
 	}
-	var name = resolve(wiki,language);
+	if(FAMILIES.terminal.test(name) && family(wiki,block) === "shell") {
+		return "Shell";
+	}
 	return NAMES[name] || name.replace(/^.*\/(x-)?/,"").toUpperCase();
 }
 
@@ -125,18 +161,73 @@ function languageName(wiki,language) {
 
 /* What the heading of a block says: the system unless a tab shows it, the language, the file. The system first, as
    the tabs come before the language.
-   block: {language, system, title} */
+   block: {code, language, system, title} */
 exports.label = function(document,wiki,block,options) {
+	var language = languageName(wiki,block);
 	return [
 		block.system && !(options && options.inTabs) && el(document,"span",{"class": "nk-code-system"},exports.system(document,block.system)),
-		el(document,"span",{"class": "nk-code-language"},[icon(document,SHELL.test(resolve(wiki,block.language)) ? "terminal" : "code"), languageName(wiki,block.language)]),
-		block.title && el(document,"span",{"class": "nk-code-title"},[block.title])
+		language && el(document,"span",{"class": "nk-code-language"},[icon(document,family(wiki,block)),language]),
+		block.title && el(document,"span",{"class": "nk-code-title"},[!language && icon(document,"file"),el(document,"span",{},[block.title])])
 	];
 };
 
 /* The same, in one sentence, for a screen reader */
 exports.describe = function(wiki,block) {
-	return [block.system,languageName(wiki,block.language),block.title].filter(Boolean).join(", ");
+	return [block.system,languageName(wiki,block),block.title].filter(Boolean).join(", ");
+};
+
+/* Keeps a heading on one line in a narrow place, by steps, in data-nk-fit: 0, everything; 1, the systems and the
+   copy button by their icons alone; 2, no language; 3, the file name cut short; 4, two lines, the tabs above.
+   labels: one for each tab; the step suits them all, so that a change of tab does not change it. */
+exports.fit = function(head,labels) {
+	var LAST = 4,
+		waiting = false;
+	function measure() {
+		waiting = false;
+		if(!head.clientWidth) {
+			return;
+		}
+		var hidden = labels.map(function(label) {
+				return label.hidden;
+			}),
+			step = 0;
+		head.setAttribute("data-nk-fit",step);
+		labels.forEach(function(shown) {
+			labels.forEach(function(label) {
+				label.hidden = label !== shown;
+			});
+			while(step < LAST && head.scrollWidth > head.clientWidth) {
+				step += 1;
+				head.setAttribute("data-nk-fit",step);
+			}
+		});
+		labels.forEach(function(label,index) {
+			label.hidden = hidden[index];
+		});
+		// A name that is hidden shows under the mouse
+		$tw.utils.each(head.querySelectorAll(".nk-code-name, .nk-code-copy-text, .nk-code-title > span"),function(name) {
+			if(step > (name.className ? 0 : 2)) {
+				name.parentNode.title = name.textContent;
+			} else {
+				name.parentNode.removeAttribute("title");
+			}
+		});
+	}
+	// In the next frame: an observer that changes sizes at once raises an error, that TiddlyWiki would show in red
+	function schedule() {
+		if(!waiting) {
+			waiting = true;
+			window.requestAnimationFrame(measure);
+		}
+	}
+	if(!window.ResizeObserver) {
+		head.setAttribute("data-nk-fit",LAST);
+		return;
+	}
+	new window.ResizeObserver(schedule).observe(head);
+	if(head.ownerDocument.fonts && head.ownerDocument.fonts.ready) {
+		head.ownerDocument.fonts.ready.then(schedule);
+	}
 };
 
 /* The copy button. getBlock: gives the block to copy; short: the icon alone, its name in the tooltip */
@@ -271,6 +362,36 @@ function markLines(html,marked) {
 	}).join("");
 }
 
+/* Lets a long path or address go to the next line after any of its / or \\. Otherwise the browser takes the first place
+   it knows, after "C:" or "https:", and leaves the rest of that line empty. <wbr> adds nothing to a copied text */
+function breakPaths(code) {
+	var document = code.ownerDocument,
+		walker = document.createTreeWalker(code,4 /* texts */),
+		texts = [];
+	while(walker.nextNode()) {
+		if(/[^\s\\\/]*[\\\/][^\s\\\/]+[\\\/]\S/.test(walker.currentNode.data)) {
+			texts.push(walker.currentNode);
+		}
+	}
+	texts.forEach(function(text) {
+		var parts = text.data.split(/(\S{20,})/);
+		if(parts.length === 1) {
+			return;
+		}
+		var fragment = document.createDocumentFragment();
+		parts.forEach(function(part,index) {
+			// The words of 20 characters or more are at the odd places
+			(index % 2 && (part.match(/[\\\/]/g) || []).length > 1 ? part.match(/[^\\\/]*[\\\/]+|[^\\\/]+$/g) : [part]).forEach(function(piece,rank) {
+				if(rank) {
+					fragment.appendChild(document.createElement("wbr"));
+				}
+				fragment.appendChild(document.createTextNode(piece));
+			});
+		});
+		text.parentNode.replaceChild(fragment,text);
+	});
+}
+
 /* Finishes a block once the core, or highlight.js, has made it. Tells whether highlight.js coloured it */
 exports.finish = function(pre,wiki,block) {
 	var code = pre.children[0],
@@ -286,6 +407,8 @@ exports.finish = function(pre,wiki,block) {
 	// Without wrapping, a long line scrolls: with the keyboard too
 	if(/^pre$/.test(wiki.getTiddlerText("$:/themes/tiddlywiki/vanilla/options/codewrapping",""))) {
 		code.setAttribute("tabindex","0");
+	} else {
+		breakPaths(code);
 	}
 	return coloured;
 };

@@ -62,9 +62,10 @@ exports.prototype.render = function(parent,nextSibling) {
 		root = el(document,"div",{"class": "nk-code", role: "group"});
 	if(hasHeading) {
 		root.setAttribute("aria-label",frame.describe(this.wiki,block));
-		root.appendChild(el(document,"div",{"class": "nk-code-head"},[
-			el(document,"span",{"class": "nk-code-label"},frame.label(document,this.wiki,block))
-		].concat(copy)));
+		var label = el(document,"span",{"class": "nk-code-label"},frame.label(document,this.wiki,block)),
+			head = el(document,"div",{"class": "nk-code-head"},[label].concat(copy));
+		root.appendChild(head);
+		frame.fit(head,[label]);
 		root.appendChild(body);
 	} else {
 		root.setAttribute("aria-label",frame.text(this.wiki,"Code"));
