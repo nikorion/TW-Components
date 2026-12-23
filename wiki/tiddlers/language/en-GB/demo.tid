@@ -1,0 +1,65 @@
+created: 20261223140000000
+creator: nikorion
+modified: 20261223140000000
+modifier: nikorion
+title: $:/nikorion/language/en-GB/Demo
+type: text/vnd.tiddlywiki
+
+Every component, with the code to copy. To try it, create a tiddler with the + button and paste the code: in this online page, nothing is saved. The [[page of the plugin|$:/plugins/nikorion/components]] explains each parameter.
+
+!! Callouts
+
+Ten types, each with its colour and its icon.
+
+<<sample """<<callout note "The café opens at eight.">>""">>
+
+<<sample """<<callout abstract "A wiki is a set of pages that anyone can link together.">>""">>
+
+<<sample """<<callout info "The file is 2 MB.">>""">>
+
+<<sample """<<callout tip "Press ''Ctrl+Enter'' to save.">>""">>
+
+<<sample """<<callout success "The backup is complete.">>""">>
+
+<<sample """<<callout question "Which format should you choose?">>""">>
+
+<<sample """<<callout warning "Save your work first.">>""">>
+
+<<sample """<<callout danger "This deletes the file for good.">>""">>
+
+<<sample """<<callout example "A recipe, a reading list, a travel diary.">>""">>
+
+<<sample """<<callout todo "Check the links.">>""">>
+
+!!! With or without a title
+
+<<sample """<<callout tip title:"Good to know" src:"A callout can hold [[links|Demo]], `code` and ''bold'' text.">>""">>
+
+<<sample """<<callout info showTitle:"no" src:"A callout can hold [[links|Demo]], `code` and ''bold'' text.">>""">>
+
+!!! Folded
+
+<<sample """<<callout question fold:"closed" title:"How many moons does Mars have?" src:"Two: Phobos and Deimos.">>""">>
+
+<<sample """<<callout warning fold:"open" src:"
+* A list
+* A second line
+">>""">>
+
+!! Badges
+
+<<sample """<<badge info "New">> <<badge success "Tested">> <<badge warning "Fragile">> <<badge danger "Broken">> <<badge src:"Draft">>""">>
+
+!! Card
+
+<<sample """<<card header:"OGG" title:"Audio and video" text:"A free container, often used with the Vorbis codec.">>""">>
+
+!! Examples
+
+<<sample """<<ex "It is raining cats and dogs.">> means that it rains a lot.""">>
+
+<<sample """<<ex "She @@goes@@ ~~go~~ home.">>""">>
+
+!! French spaces
+
+In a wiki in French, the stamp button of the editor also offers the non-breaking spaces and the quotation marks. To try it, choose French in the control panel, then create a tiddler.

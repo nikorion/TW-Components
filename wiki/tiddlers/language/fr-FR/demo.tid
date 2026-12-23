@@ -1,0 +1,65 @@
+created: 20261223140000000
+creator: nikorion
+modified: 20261223140000000
+modifier: nikorion
+title: $:/nikorion/language/fr-FR/Demo
+type: text/vnd.tiddlywiki
+
+Tous les composants, avec le code à copier. Pour l’essayer, créez un tiddler avec le bouton + et collez-y le code : dans cette page en ligne, rien n’est enregistré. La [[page du plugin|$:/plugins/nikorion/components]] explique chaque paramètre.
+
+!! Callouts
+
+Dix types, chacun avec sa couleur et son icône.
+
+<<sample """<<callout note "Le café ouvre à huit heures.">>""">>
+
+<<sample """<<callout abstract "Un wiki est un ensemble de pages reliées entre elles.">>""">>
+
+<<sample """<<callout info "Le fichier pèse 2 Mo.">>""">>
+
+<<sample """<<callout tip "Appuyez sur ''Ctrl+Entrée'' pour enregistrer.">>""">>
+
+<<sample """<<callout success "La sauvegarde est terminée.">>""">>
+
+<<sample """<<callout question "Quel format choisir ?">>""">>
+
+<<sample """<<callout warning "Enregistrez d’abord votre travail.">>""">>
+
+<<sample """<<callout danger "Le fichier sera supprimé pour de bon.">>""">>
+
+<<sample """<<callout example "Une recette, une liste de lecture, un carnet de voyage.">>""">>
+
+<<sample """<<callout todo "Vérifier les liens.">>""">>
+
+!!! Avec ou sans titre
+
+<<sample """<<callout tip title:"Bon à savoir" src:"Un callout accepte les [[liens|Demo]], le `code` et le ''gras''.">>""">>
+
+<<sample """<<callout info showTitle:"no" src:"Un callout accepte les [[liens|Demo]], le `code` et le ''gras''.">>""">>
+
+!!! Repliés
+
+<<sample """<<callout question fold:"closed" title:"Combien Mars a-t-elle de lunes ?" src:"Deux : Phobos et Déimos.">>""">>
+
+<<sample """<<callout warning fold:"open" src:"
+* Une liste
+* Une deuxième ligne
+">>""">>
+
+!! Badges
+
+<<sample """<<badge info "Nouveau">> <<badge success "Testé">> <<badge warning "Fragile">> <<badge danger "En panne">> <<badge src:"Brouillon">>""">>
+
+!! Fiche
+
+<<sample """<<card header:"OGG" title:"Son et vidéo" text:"Un conteneur libre, souvent utilisé avec le codec Vorbis.">>""">>
+
+!! Exemples
+
+<<sample """<<ex "Il pleut des cordes.">> veut dire qu’il pleut beaucoup.""">>
+
+<<sample """<<ex "Elle @@va@@ ~~aller~~ au marché.">>""">>
+
+!! Espaces et guillemets français
+
+Le bouton tampon de l’éditeur propose les espaces insécables et les guillemets. Pour l’essayer, créez un tiddler et ouvrez le tampon.
