@@ -112,7 +112,7 @@ npm install -g tiddlywiki
 |`title="installer.sh"` |le nom du fichier |
 |`{2,5-7}` |les lignes à mettre en valeur |
 
-Rien n’est obligatoire, et un nom de fichier seul suffit : <code>&#96;&#96;&#96;title="notes.txt"</code>. Un bloc ~PowerShell ou Batch sans système affiche Windows.
+Rien n’est obligatoire, et un nom de fichier seul suffit : <code>&#96;&#96;&#96;title="notes.txt"</code>. Un bloc ~PowerShell ou Batch sans système affiche Windows. Dans une case de tableau, un bloc n’a d’en-tête que s’il donne un nom de fichier ou plusieurs systèmes.
 
 ''Comme un widget.'' Ces mots sont des raccourcis. Les mêmes informations s’écrivent avec les attributs du widget `<$codeblock>`, dans n’importe quel ordre, et leur valeur peut être un texte, une transclusion, une macro ou un filtre :
 

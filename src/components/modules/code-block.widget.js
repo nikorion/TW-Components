@@ -6,7 +6,8 @@ module-type: widget-subclass
 <$codeblock>, with a frame around the block of the core: a heading that tells the system, the language and the file,
 and a copy button that never lies over the code. The code itself is still made by the core and by highlight.js.
 
-A block with none of these has no heading: the button stands in a column of its own.
+A block with none of these has no heading: the button stands in a column of its own. So does a block in the cell of a
+table, where a heading would double the height of the row, unless it gives the name of a file.
 
 Outside a browser, or in the simulated page that TiddlyWiki reads a text from, the block of the core alone: every
 stylesheet of type text/css goes that way, and the words of the heading would end up in the styles.
@@ -55,7 +56,8 @@ exports.prototype.render = function(parent,nextSibling) {
 	}
 	this.computeAttributes();
 	var block = this.getBlock(),
-		hasHeading = !!(block.system || block.title || !frame.isPlain(block.language)),
+		inCell = !!parent.closest("td,th"),
+		hasHeading = !!(block.title || (!inCell && (block.system || !frame.isPlain(block.language)))),
 		body = el(document,"div",{"class": "nk-code-body"}),
 		copy = frame.copyButton(document,this.wiki,function() {
 			return self.getBlock();
@@ -69,7 +71,7 @@ exports.prototype.render = function(parent,nextSibling) {
 		frame.fit(head,[label]);
 		root.appendChild(body);
 	} else {
-		root.setAttribute("aria-label",frame.text(this.wiki,"Code"));
+		root.setAttribute("aria-label",(inCell && !frame.isPlain(block.language) && frame.describe(this.wiki,block)) || frame.text(this.wiki,"Code"));
 		root.appendChild(body);
 		copy.forEach(function(node) {
 			root.appendChild(node);

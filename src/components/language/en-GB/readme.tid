@@ -112,7 +112,7 @@ npm install -g tiddlywiki
 |`title="install.sh"` |the name of the file |
 |`{2,5-7}` |the lines to mark |
 
-None is required, and a file name alone will do: <code>&#96;&#96;&#96;title="notes.txt"</code>. A block of ~PowerShell or Batch without a system shows Windows.
+None is required, and a file name alone will do: <code>&#96;&#96;&#96;title="notes.txt"</code>. A block of ~PowerShell or Batch without a system shows Windows. In the cell of a table, a block has a heading only if it gives a file name or several systems.
 
 ''As for a widget.'' These words are short forms. The same information can be written with the attributes of the `<$codeblock>` widget, in any order, and their value may be a text, a transclusion, a macro or a filter:
 
