@@ -1,22 +1,31 @@
+/* The whole callout has the colour of its kind, its title deeper than the rest (choice of the user,
+   2026-12-23). Without nk-<kind>-head and nk-<kind>-body in the palette, a part of the hue over the tiddler. */
 .nk-callout {
 	margin: 1em 0;
 	border: 1px solid var(--tpc-table-border);
-	border-inline-start: 4px solid var(--nk-components-line);
+	border-inline-start-color: var(--nk-components-line);
 	border-radius: 4px;
-	background: var(--nk-components-bg);
+	background: var(--nk-components-body, color-mix(in srgb, var(--nk-components-hue) 5%, var(--tpc-tiddler-background)));
 	color: var(--tpc-foreground);
 }
 .nk-callout-head {
 	display: flex;
 	align-items: center;
 	gap: 0.6em;
-	padding: 0.5em 0.9em;
+	padding: 0.35em 0.9em;
+	border-radius: 3px;
+	background: var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background)));
 	font-weight: 700;
+}
+/* Square corners towards the content: open, or not foldable */
+:not(details:not([open])) > .nk-callout-head:not(:last-child) {
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
 }
 .nk-callout-icon {
 	display: flex;
 	flex: none;
-	color: var(--nk-components-line);
+	color: color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-foreground));
 }
 .nk-callout-icon svg {
 	display: block;
@@ -27,7 +36,7 @@
 }
 .nk-callout-content {
 	overflow-x: auto;
-	padding: 0 0.9em 0.7em;
+	padding: 0.55em 0.9em 0.7em;
 }
 .nk-callout-content > :first-child {
 	margin-top: 0;
@@ -36,15 +45,20 @@
 	margin-bottom: 0;
 }
 
-/* Without its title: the icon stands at the start of the text, and the name of the type is kept for
-   screen readers */
+/* Without its title: the icon stands at the start of the text, on the colour of the title, and the name of the
+   type is kept for screen readers */
 .nk-callout-untitled {
 	display: flex;
 }
 .nk-callout-untitled > .nk-callout-head {
 	display: block;
 	flex: none;
-	padding: 0.6em 0 0.6em 0.9em;
+	padding: 0.6em;
+}
+.nk-callout-untitled > .nk-callout-head:not(:last-child) {
+	border-radius: 3px;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
 }
 /* the icon is laid in a line of text, level with the first line of the content */
 .nk-callout-untitled .nk-callout-icon {

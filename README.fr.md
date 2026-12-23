@@ -31,8 +31,8 @@ Une exception : les en-têtes d’un tableau peuvent prendre une des 8 teintes 
 
 Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes de la palette, dans cet ordre :
 
-1. `nk-<genre>-line` et `nk-<genre>-bg`, si la palette et le thème les fournissent (c’est le cas de Folio) ;
-2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre.
+1. les clés de la palette, si elle les a (c’est le cas de celles de Folio et de Kern) : `nk-<genre>-line` pour l’icône, `nk-<genre>-head` et `nk-<genre>-body` pour le titre et le reste d’un callout, `nk-<genre>-bg` pour un badge ;
+2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre. Les fonds d’un callout prennent alors un peu de la couleur, sur le fond de la note.
 
 Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note.
 

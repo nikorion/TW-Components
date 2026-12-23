@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.5.0'' (2026-12-23) -- Un callout a maintenant un fond entièrement coloré, en clair comme en sombre, plus soutenu derrière son titre. Dans un callout sans titre, ce ton est derrière l’icône.
 * ''0.4.0'' (2026-12-23) -- Nouveau composant : `table`, un tableau triable écrit au format CSV dans la note, et des classes pour l’aspect de n’importe quel tableau. Ils viennent du plugin Table, que celui-ci remplace. Les en-têtes peuvent prendre une des 8 teintes pâles et mates, par exemple `thead-blue`, et toutes les couleurs viennent maintenant de la palette du wiki.
 * ''0.3.0'' (2026-12-23) -- Dans un wiki en français, le bouton tampon de l’éditeur propose les espaces insécables et les guillemets.
 * ''0.2.0'' (2026-12-23) -- Nouveau composant : `ex`, un mot ou une phrase qu’on étudie, distingué du commentaire qui en parle.

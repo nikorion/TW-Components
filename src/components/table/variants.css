@@ -50,7 +50,7 @@ table.table-sides tbody tr > :last-child {
 	border-right: 1px solid var(--tpc-table-border);
 }
 
-/* Header cells: a matt tint, barely apart from the background of the note, chosen by the writer of the
+/* Header cells: a matt tint, quieter than a callout, chosen by the writer of the
    note. Not a state: it tells nothing that the text does not say. A palette may give its own tints
    (nk-thead-<hue>), otherwise they come from the colours of the callouts. */
 table:is(.thead-blue, .thead-primary) {
