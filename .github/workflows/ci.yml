@@ -22,4 +22,5 @@ jobs:
   site:
     uses: nikorion/tw-dev/.github/workflows/site.yml@main
     with:
-      deploy: ${{ github.event_name != 'pull_request' }}
+      # No GitHub Pages while the repository is private
+      deploy: ${{ github.event_name != 'pull_request' && !github.event.repository.private }}
