@@ -3,4 +3,8 @@ tags: $:/tags/ControlPanel/SettingsTab
 caption: <<components-lingo Configs/Caption>>
 type: text/vnd.tiddlywiki
 
-Coming soon.
+! <<components-lingo Settings/Code/Heading>>
+
+<label><<components-lingo Settings/Code/System>> <$edit-text tiddler="$:/config/nikorion/components/code/system" tag="input" default="" placeholder="Linux"/></label>
+
+<<components-lingo Settings/Code/SystemHint>>

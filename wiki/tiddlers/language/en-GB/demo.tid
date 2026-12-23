@@ -136,6 +136,30 @@ Select a heading to sort the table.
 |!Magenta |!`thead-magenta` |
 |Text |[[Demo]] |
 
+!! Code block
+
+Two blocks that follow one another, each with its system, make tabs. The words after the backquotes: the language, the system, the file, the lines to mark.
+
+<<sample """```sh Linux title="install.sh" {1}
+sudo apt install nodejs
+npm install -g tiddlywiki
+```
+
+```powershell Windows
+winget install OpenJS.NodeJS
+npm install -g tiddlywiki
+```""">>
+
+One block, with its language alone, then with nothing.
+
+<<sample """```js
+const tags = ["wiki", "notes"];
+```
+
+```
+A plain text
+```""">>
+
 !! French spaces
 
 In a wiki in French, the stamp button of the editor also offers the non-breaking spaces and the quotation marks. To try it, choose French in the control panel, then create a tiddler.

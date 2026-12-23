@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/readme
 type: text/vnd.tiddlywiki
 
-Five components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study; the table, sortable and written as CSV. Classes also change the look of any table.
+Six components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study; the table, sortable and written as CSV; the code block, with its language, its system and a copy button. Classes also change the look of any table.
 
 ''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. One exception: the headings of a table, whose tint you choose. All the colours come from the palette of the wiki.
 
@@ -81,6 +81,44 @@ For a word or a sentence you study, so that it stands out from your comment: in 
 
 |!Parameter |!Role |
 |`src` |the text; the quotes are optional around a single word: `<<ex word>>` |
+
+!! Code block
+
+The three backquotes of ~TiddlyWiki, with more behind them. The heading of the block tells the language, the system and the file; the button that copies the code has its own place, so it never hides the code.
+
+<$codeblock language="text" code="""```sh Linux title="install.sh" {1}
+sudo apt install nodejs
+npm install -g tiddlywiki
+```
+
+```powershell Windows
+winget install OpenJS.NodeJS
+npm install -g tiddlywiki
+```"""/>
+
+```sh Linux title="install.sh" {1}
+sudo apt install nodejs
+npm install -g tiddlywiki
+```
+
+```powershell Windows
+winget install OpenJS.NodeJS
+npm install -g tiddlywiki
+```
+
+|!After the backquotes |!Role |
+|`sh` |the language, always first, stuck to the backquotes; it alone gives an ordinary block |
+|`Linux` |the system: any words. Windows, Linux and macOS show their logo, "All systems" shows the three |
+|`title="install.sh"` |the name of the file |
+|`{2,5-7}` |the lines to mark |
+
+''Tabs.'' Blocks that follow one another, each with a system, become one block with a tab for each. Choose a system in one of them: all the blocks that have it show it too, until you reload the wiki. //Control Panel → Settings → Components// sets the system to start with.
+
+A block without a language has no heading: the button stands at its right. A block is as wide as the text around it, and wider if its code needs it.
+
+The `<$codeblock>` widget takes the same words: `code`, `language`, `system`, `title` and `lines`. The colours of the code come from the official Highlight plugin; in a shell, the programs and their options have theirs too.
+
+Without this plugin, ~TiddlyWiki does not read a block that has something after its language.
 
 !! French spaces and quotation marks
 
@@ -184,6 +222,10 @@ The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-
 Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.
 
 Its classes for the tables have the same names: here too, those of Components win. Its macro `<<table-csv>>` stays apart from `<<table>>`, which reads its rows from another block, `@@.nk-table-block`.
+
+!! With Utility
+
+The Utility plugin of Kookma also puts a button on the code blocks, over the code. If both plugins are active, the block of Components is used, for `<<code>>` too: its caption becomes the name of the file.
 
 !! Coming from the Table plugin
 

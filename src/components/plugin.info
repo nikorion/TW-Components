@@ -1,11 +1,11 @@
 {
   "title": "$:/plugins/nikorion/components",
   "name": "Components",
-  "description": "Callouts, badges, cards, examples and tables; colours from your palette",
+  "description": "Callouts, badges, cards, examples, tables and code blocks; colours from your palette",
   "author": "nikorion",
   "source": "https://github.com/nikorion/TW-Components",
   "list": "readme license history",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.4.0",
   "type": "application/json",

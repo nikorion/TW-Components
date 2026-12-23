@@ -1,0 +1,209 @@
+/* The frame of a code block: a heading (language, system, file, copy button) over the code. It takes the colours of
+   highlight.js (class hljs) when the code is coloured, for a theme may put coloured code on a dark ground of its own
+   in light mode; everything else is mixed from the text colour. */
+.nk-code {
+	margin: 1em 0;
+	/* As wide as the lines of text around it, where the theme sets their length (nk-measure), and wider only for
+	   code that needs it, like a callout */
+	inline-size: fit-content;
+	min-inline-size: min(100%, var(--nk-measure, 100%));
+	max-inline-size: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	border: 1px solid var(--tpc-pre-border);
+	border-radius: var(--nk-radius-l, 4px);
+	background-color: var(--tpc-pre-background);
+	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
+}
+.nk-code.hljs {
+	font-family: inherit;
+	font-size: inherit;
+}
+.nk-code .nk-code-body {
+	min-inline-size: 0;
+}
+.nk-code .nk-code-body > pre {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+.nk-code .nk-code-body > pre > code {
+	padding: 0.7em 0.9em;
+	background: none;
+	color: inherit;
+}
+
+/* ---------- Heading ---------- */
+.nk-code-head {
+	display: flex;
+	align-items: center;
+	gap: 0 0.9em;
+	padding-inline-start: 0.9em;
+	background-color: color-mix(in srgb, currentColor 7%, transparent);
+	font-size: 0.85em;
+	line-height: 1.4;
+}
+.nk-code-label {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	min-inline-size: 0;
+	padding: 0.35em 0;
+	gap: 0.1em 0;
+}
+.nk-code-label[hidden] {
+	display: none;
+}
+.nk-code-label > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	min-inline-size: 0;
+}
+.nk-code-label > span + span {
+	margin-inline-start: 0.75em;
+	padding-inline-start: 0.75em;
+	border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.nk-code-language {
+	font-weight: 700;
+}
+.nk-code-title {
+	overflow-wrap: anywhere;
+}
+.nk-code .nk-code-head svg,
+.nk-code-copy svg {
+	flex: none;
+	inline-size: 1.15em;
+	block-size: 1.15em;
+	margin: 0;
+}
+.nk-code svg.nk-code-icon {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.nk-code svg.nk-code-logo {
+	fill: currentColor;
+}
+
+/* ---------- Copy button and tabs: 44px high, the target of WCAG 2.5.5 ----------
+   The class nk-code twice, to weigh more than the Utility plugin of Kookma, which hides every button at this depth
+   in a tiddler (div.tc-tiddler-body > div > div > button) */
+.nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4em;
+	flex: none;
+	box-sizing: border-box;
+	min-block-size: 44px;
+	min-inline-size: 44px;
+	margin: 0;
+	padding: 0 0.8em;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	fill: currentColor;
+	font: inherit;
+	cursor: pointer;
+}
+.nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):hover {
+	background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+.nk-code.nk-code button:is(.nk-code-copy, .nk-code-tab):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+.nk-code-copy {
+	margin-inline-start: auto;
+}
+.nk-code-copy[data-nk-state] {
+	font-weight: 700;
+}
+.nk-code-copy:not([data-nk-state="done"]) > svg:nth-of-type(2),
+.nk-code-copy[data-nk-state="done"] > svg:nth-of-type(1) {
+	display: none;
+}
+.nk-code-status,
+.nk-code-bare .nk-code-copy-text {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The tab shown: a bar under its name, and bold. The bold name takes no more room than the other: its place is kept */
+.nk-code-tabs > .nk-code-head {
+	flex-wrap: wrap;
+	padding-inline-start: 0;
+}
+/* In a narrow window, the language, the file and the button go under the tabs */
+.nk-code-tools {
+	display: flex;
+	flex: 1 1 13em;
+	align-items: center;
+	min-inline-size: 0;
+}
+.nk-code-tools > .nk-code-label {
+	padding-inline-start: 0.9em;
+	border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.nk-code-tablist {
+	display: flex;
+	flex-wrap: wrap;
+	min-inline-size: 0;
+}
+.nk-code.nk-code button.nk-code-tab[aria-selected="true"] {
+	font-weight: 700;
+	background-color: color-mix(in srgb, currentColor 9%, transparent);
+	box-shadow: inset 0 -3px 0 currentColor;
+}
+
+/* ---------- No heading: the button in a column of its own, beside the code ---------- */
+.nk-code-bare {
+	display: flex;
+	align-items: flex-start;
+}
+.nk-code-bare > .nk-code-body {
+	flex: 1;
+}
+.nk-code-bare > button.nk-code-copy {
+	min-block-size: min(44px, 100%);
+}
+
+/* ---------- Marked lines ---------- */
+.nk-code mark.nk-code-line {
+	display: block;
+	margin-inline: -0.9em;
+	padding-inline: 0.9em;
+	background-color: var(--tpc-nk-code-mark, color-mix(in srgb, currentColor 8%, transparent));
+	box-shadow: inset 3px 0 0 currentColor;
+	color: inherit;
+}
+
+@media (max-width: 30em) {
+	.nk-code-copy-text {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+@media print {
+	.nk-code.nk-code button.nk-code-copy.nk-code-copy {
+		display: none;
+	}
+}

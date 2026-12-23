@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-A TiddlyWiki plugin with five components for the content of a note: callout, badge, card, example and table. All the colours come from the palette of the wiki.
+A TiddlyWiki plugin with six components for the content of a note: callout, badge, card, example, table and code block. All the colours come from the palette of the wiki.
 
 ## Overview
 
@@ -16,6 +16,7 @@ A TiddlyWiki plugin with five components for the content of a note: callout, bad
 | `card` | one subject, set apart | `<<card header:"OGG" text:"A container.">>` |
 | `ex` | a text under study, told apart from the comment about it | `<<ex "It is raining.">>` |
 | `table` | a sortable table, written as CSV (comma-separated values) in the note | `<<table class:"thead-blue">>` |
+| code block | a block of code with its language, its system, tabs for several systems, and a copy button | ` ```sh Linux ` |
 
 Classes such as `table-lines` or `thead-blue` also change the look of any table, those in WikiText included.
 
@@ -34,7 +35,9 @@ No colour is written in the stylesheets. They all come from the palette, in this
 1. the keys of the palette, if it has them (those of Folio and Kern do): `nk-<kind>-line` for the icon, `nk-<kind>-head` and `nk-<kind>-body` for the title and the rest of a callout, `nk-<kind>-bg` for a badge;
 2. otherwise the 4 `stability-*` keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background. The backgrounds of a callout then take a little of the colour, over the background of the note.
 
-The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note. A palette may also give the colour of the text on the title of a callout and on these headings: `nk-tint-tx`.
+The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note. A palette may also give the colour of the text on the title of a callout and on these headings: `nk-tint-tx`, and that of the lines of such a table: `nk-thead-<hue>-line`.
+
+A code block takes the colours of the official Highlight plugin, or of the theme. `nk-code-mark` is the background of the marked lines.
 
 The colour of each type and state reaches a contrast of at least 3:1 with the palettes of TiddlyWiki 5.4.1. The contrast of the text itself depends on the palette.
 
@@ -71,13 +74,15 @@ Each component has its own folder in `src/components/`, with its procedure and i
 
 **Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Its `kind` field names its colour: one that exists, or a new one to add to `styles/kinds.css`.
 
-**Follow TiddlyWiki**: `snippets/stamp-dropdown.tid` overrides a tiddler of the core, which has no hook for this. Compare it with the original at each new version of TiddlyWiki.
+**Code block**: its JavaScript is in `modules/`. `code-rule.js` reads the three backquotes, in place of the rule of the core; `code-block.widget.js` puts a frame around the block that the core and Highlight make; `code-tabs.widget.js` draws the tabs. Outside a browser, only the block of the core is drawn: TiddlyWiki reads its stylesheets through the same widget.
+
+**Follow TiddlyWiki**: at each new version, compare `snippets/stamp-dropdown.tid` and `modules/code-rule.js` with the originals. They replace a tiddler and a rule of the core, which has no hook for this.
 
 **Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The font of `ex` is the `--nk-heading-font` variable, if the theme sets it. The plugin needs no theme, and no theme needs the plugin.
 
 ## Credits
 
-The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work. The table and its classes come from it.
+The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work. The table and its classes come from it. The logos of the systems come from [Simple Icons](https://simpleicons.org) (CC0).
 
 Developed with assistance from Anthropic Claude for code, review and documentation.
 

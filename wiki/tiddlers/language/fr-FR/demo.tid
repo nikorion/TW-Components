@@ -136,6 +136,30 @@ Sélectionnez un en-tête pour trier le tableau.
 |!Magenta |!`thead-magenta` |
 |Texte |[[Demo]] |
 
+!! Bloc de code
+
+Deux blocs qui se suivent, chacun avec son système, forment des onglets. Après les accents graves : le langage, le système, le fichier, les lignes à mettre en valeur.
+
+<<sample """```sh Linux title="installer.sh" {1}
+sudo apt install nodejs
+npm install -g tiddlywiki
+```
+
+```powershell Windows
+winget install OpenJS.NodeJS
+npm install -g tiddlywiki
+```""">>
+
+Un bloc avec son seul langage, puis sans rien.
+
+<<sample """```js
+const tags = ["wiki", "notes"];
+```
+
+```
+Un texte brut
+```""">>
+
 !! Espaces et guillemets français
 
 Le bouton tampon de l’éditeur propose les espaces insécables et les guillemets. Pour l’essayer, créez un tiddler et ouvrez le tampon.

@@ -53,8 +53,12 @@ table.table-ground {
 	--nk-table-rows: var(--nk-table-tint, color-mix(in srgb, var(--tpc-foreground) 4%, var(--tpc-tiddler-background)));
 }
 table:is(.table-bordered, .table-lines, .table-borderless) > :is(thead, tbody, tfoot) > tr > :is(td, th) {
-	border: 0 solid var(--tpc-table-border);
+	border: 0 solid var(--nk-table-edge, var(--tpc-table-border));
 	background-clip: border-box;
+}
+table:is(.table-bordered, .table-lines) > thead > tr > :is(td, th),
+table:is(.table-bordered, .table-lines).table-ground > :is(tbody, tfoot) > tr > :is(td, th) {
+	border-color: var(--nk-thead-edge, var(--tpc-table-border));
 }
 table:is(.table-bordered, .table-lines, .table-borderless, .table-ground) > tbody > tr > td {
 	background-color: var(--nk-table-rows);
@@ -81,42 +85,61 @@ table.table-lines > thead > tr > :is(td, th) {
 	background-color: unset;
 }
 table.table-sides tbody tr > :first-child {
-	border-left: 1px solid var(--tpc-table-border);
+	border-left: 1px solid var(--nk-table-edge, var(--tpc-table-border));
 }
 table.table-sides tbody tr > :last-child {
-	border-right: 1px solid var(--tpc-table-border);
+	border-right: 1px solid var(--nk-table-edge, var(--tpc-table-border));
 }
 
 /* Header cells: a matt tint, quieter than a callout, chosen by the writer of the
    note. Not a state: it tells nothing that the text does not say. A palette may give its own tints
    (nk-thead-<hue>), otherwise they come from the colours of the callouts. */
 table:is(.thead-blue, .thead-primary) {
-	--nk-thead: var(--tpc-nk-thead-blue, color-mix(in srgb, var(--tpc-nk-info-line, var(--tpc-stability-legacy)) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-info-line, var(--tpc-stability-legacy));
+	--nk-thead: var(--tpc-nk-thead-blue, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-blue-line, var(--nk-table-edge));
 }
 table:is(.thead-cyan, .thead-info) {
-	--nk-thead: var(--tpc-nk-thead-cyan, color-mix(in srgb, var(--tpc-nk-abstract-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-stable))) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-abstract-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-stable)));
+	--nk-thead: var(--tpc-nk-thead-cyan, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-cyan-line, var(--nk-table-edge));
 }
 table:is(.thead-green, .thead-success) {
-	--nk-thead: var(--tpc-nk-thead-green, color-mix(in srgb, var(--tpc-nk-success-line, var(--tpc-stability-stable)) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-success-line, var(--tpc-stability-stable));
+	--nk-thead: var(--tpc-nk-thead-green, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-green-line, var(--nk-table-edge));
 }
 table:is(.thead-yellow, .thead-warning) {
-	--nk-thead: var(--tpc-nk-thead-yellow, color-mix(in srgb, var(--tpc-nk-warning-line, var(--tpc-stability-experimental)) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-warning-line, var(--tpc-stability-experimental));
+	--nk-thead: var(--tpc-nk-thead-yellow, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-yellow-line, var(--nk-table-edge));
 }
 table:is(.thead-red, .thead-danger) {
-	--nk-thead: var(--tpc-nk-thead-red, color-mix(in srgb, var(--tpc-nk-danger-line, var(--tpc-stability-deprecated)) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-danger-line, var(--tpc-stability-deprecated));
+	--nk-thead: var(--tpc-nk-thead-red, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-red-line, var(--nk-table-edge));
 }
 table.thead-orange {
-	--nk-thead: var(--tpc-nk-thead-orange, color-mix(in srgb, var(--tpc-nk-tip-line, color-mix(in srgb, var(--tpc-stability-experimental) 50%, var(--tpc-stability-deprecated))) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-tip-line, color-mix(in srgb, var(--tpc-stability-experimental) 50%, var(--tpc-stability-deprecated)));
+	--nk-thead: var(--tpc-nk-thead-orange, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-orange-line, var(--nk-table-edge));
 }
 table.thead-purple {
-	--nk-thead: var(--tpc-nk-thead-purple, color-mix(in srgb, var(--tpc-nk-question-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-deprecated))) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-question-line, color-mix(in srgb, var(--tpc-stability-legacy) 50%, var(--tpc-stability-deprecated)));
+	--nk-thead: var(--tpc-nk-thead-purple, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-purple-line, var(--nk-table-edge));
 }
 table.thead-magenta {
-	--nk-thead: var(--tpc-nk-thead-magenta, color-mix(in srgb, var(--tpc-nk-example-line, color-mix(in srgb, var(--tpc-stability-deprecated) 75%, var(--tpc-stability-legacy))) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-hue: var(--tpc-nk-example-line, color-mix(in srgb, var(--tpc-stability-deprecated) 75%, var(--tpc-stability-legacy)));
+	--nk-thead: var(--tpc-nk-thead-magenta, color-mix(in srgb, var(--nk-thead-hue) 12%, var(--tpc-tiddler-background)));
+	--nk-thead-edge: var(--tpc-nk-thead-magenta-line, var(--nk-table-edge));
 }
-/* The rows on a ground (table-ground, or the look of the theme) take a part of the same tint */
+/* The rows on a ground (table-ground, or the look of the theme) take a part of the same tint. So do the lines, a
+   muted reminder of it instead of the grey (request of the user, 2026-12-23); on a coloured ground, a palette
+   gives its own (nk-thead-<hue>-line: in dark mode, darker than the ground) */
 table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) {
 	--nk-table-tint: color-mix(in srgb, var(--nk-thead) 38%, var(--tpc-tiddler-background));
+	--nk-table-edge: color-mix(in srgb, var(--nk-thead-hue) 35%, var(--tpc-tiddler-background));
 }
 /* Neutral: the header of an ordinary table */
 table:is(.thead-secondary, .thead-dark, .thead-light) {

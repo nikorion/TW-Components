@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-Un plugin TiddlyWiki qui apporte cinq composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche, l’exemple et le tableau. Toutes les couleurs viennent de la palette du wiki.
+Un plugin TiddlyWiki qui apporte six composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche, l’exemple, le tableau et le bloc de code. Toutes les couleurs viennent de la palette du wiki.
 
 ## Présentation
 
@@ -16,6 +16,7 @@ Un plugin TiddlyWiki qui apporte cinq composants au contenu d’une note : le c
 | `card` | une fiche, qui met un sujet à part | `<<card header:"OGG" text:"Un conteneur.">>` |
 | `ex` | un texte qu’on étudie, distingué du commentaire qui en parle | `<<ex "Il pleut.">>` |
 | `table` | un tableau triable, écrit au format CSV (valeurs séparées par des virgules) dans la note | `<<table class:"thead-blue">>` |
+| bloc de code | un bloc de code avec son langage, son système, des onglets pour plusieurs systèmes et un bouton pour copier | ` ```sh Linux ` |
 
 Des classes comme `table-lines` ou `thead-blue` changent aussi l’aspect de n’importe quel tableau, y compris en WikiText.
 
@@ -34,7 +35,9 @@ Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes
 1. les clés de la palette, si elle les a (c’est le cas de celles de Folio et de Kern) : `nk-<genre>-line` pour l’icône, `nk-<genre>-head` et `nk-<genre>-body` pour le titre et le reste d’un callout, `nk-<genre>-bg` pour un badge ;
 2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre. Les fonds d’un callout prennent alors un peu de la couleur, sur le fond de la note.
 
-Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`.
+Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`, et celle des traits d’un tel tableau : `nk-thead-<teinte>-line`.
+
+Un bloc de code prend les couleurs du plugin officiel Highlight, ou celles du thème. `nk-code-mark` est le fond des lignes mises en valeur.
 
 La couleur de chaque type et de chaque état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
 
@@ -71,13 +74,15 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 **Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
 
-**Suivre TiddlyWiki** : `snippets/stamp-dropdown.tid` remplace un tiddler du cœur, qui n’offre pas de point d’accroche pour cela. Comparez-le avec l’original à chaque nouvelle version de TiddlyWiki.
+**Bloc de code** : son JavaScript est dans `modules/`. `code-rule.js` lit les trois accents graves, à la place de la règle du cœur ; `code-block.widget.js` met un cadre autour du bloc que font le cœur et Highlight ; `code-tabs.widget.js` dessine les onglets. Hors d’un navigateur, seul le bloc du cœur est dessiné : TiddlyWiki lit ses feuilles de style par le même widget.
+
+**Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid` et `modules/code-rule.js` avec les originaux. Ils remplacent un tiddler et une règle du cœur, qui n’offre pas de point d’accroche pour cela.
 
 **Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 
 ## Crédits
 
-Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore. Le tableau et ses classes en viennent.
+Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore. Le tableau et ses classes en viennent. Les logos des systèmes viennent de [Simple Icons](https://simpleicons.org) (CC0).
 
 Développé avec l’aide d’Anthropic Claude pour le code, la relecture et la documentation.
 
