@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/components/code/font
+tags: $:/tags/Stylesheet
+type: text/vnd.tiddlywiki
+
+\rules only transcludeinline
+/* The heading of a code block in the font of the code, as the title of a terminal */
+.nk-code-head {
+	font-family: {{$:/themes/tiddlywiki/vanilla/settings/codefontfamily}};
+}

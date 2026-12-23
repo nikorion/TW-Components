@@ -112,13 +112,23 @@ npm install -g tiddlywiki
 |`title="install.sh"` |the name of the file |
 |`{2,5-7}` |the lines to mark |
 
-None is required. For a file name alone, leave a space after the backquotes: <code>&#96;&#96;&#96; title="notes.txt"</code>.
+None is required, and a file name alone will do: <code>&#96;&#96;&#96;title="notes.txt"</code>. A block of ~PowerShell or Batch without a system shows Windows.
+
+''As for a widget.'' These words are short forms. The same information can be written with the attributes of the `<$codeblock>` widget, in any order, and their value may be a text, a transclusion, a macro or a filter:
+
+<$codeblock language="text" code="""```bash system="Linux" title={{!!file}} lines="2,5-7" color=blue"""/>
+
+''Colours.'' `color` gives the heading one of the tints of the headings of tables: `blue`, `cyan`, `green`, `yellow`, `red`, `orange`, `purple`, `magenta`. Without it, the heading is grey.
+
+```js color=purple title="total.js"
+const total = notes.length;
+```
 
 ''Icons.'' The icon before the language tells its family, by itself:
 
 |!Icon |!Family |!Written after the backquotes |
-|a terminal window |commands to type |`sh`, `shell`, `console`, `shellsession`: the heading says //Terminal//. With a file name, or a first line in `#!`, it is a script: //Shell// |
-|a prompt, `>_` |shell with its own language |`bash`, `zsh`, `powershell`, `ps`, `bat`, `cmd`… |
+|a terminal window |commands to type |`sh`, `shell` and `console`, whose heading says //Terminal//; `bash`, `zsh`, `powershell`, `ps`, `bat`, `cmd`… |
+|a prompt, `>_` |script of a shell |the same languages, when the block has a file name, or starts with `#!` or `@echo off` |
 |braces, `{}` |interpreted language |`js`, `ts`, `py`, `php`, `rb`, `lua`, `sql`, `autoit`… |
 |a chip |compiled language |`c`, `cpp`, `cs`, `java`, `go`, `rs`, `swift`, `glsl`… |
 |angle brackets, `<>` |tags, styles, data, settings, and any other |`html`, `xml`, `css`, `md`, `tex`, `json`, `yaml`, `ini`, `nginx`… |
@@ -127,7 +137,7 @@ None is required. For a file name alone, leave a space after the backquotes: <co
 
 A block without a language has no heading: the button stands at its right. A block is as wide as the text around it, and wider if its code needs it.
 
-The `<$codeblock>` widget takes the same words: `code`, `language`, `system`, `title` and `lines`. The colours of the code come from the official Highlight plugin; in a shell, the programs and their options have theirs too.
+The `<$codeblock>` widget takes the same words: `code`, `language`, `system`, `title`, `lines` and `color`. The colours of the code come from the official Highlight plugin; in a shell, the programs and their options have theirs too.
 
 Without this plugin, ~TiddlyWiki does not read a block that has something after its language.
 

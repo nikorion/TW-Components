@@ -62,6 +62,7 @@ CodeTabsWidget.prototype.render = function(parent,nextSibling) {
 		root = el(document,"div",{"class": "nk-code nk-code-tabs", role: "group", "aria-label": frame.text(this.wiki,"Code")},[head]),
 		coloured = false;
 	this.blocks = blocks;
+	this.root = root;
 	this.tabs = blocks.map(function(block,index) {
 		var tab = el(document,"button",{"class": "nk-code-tab tc-btn-invisible", type: "button", role: "tab", id: id + "-tab-" + index, "aria-controls": id + "-panel-" + index},
 				frame.system(document,block.system)),
@@ -147,6 +148,7 @@ CodeTabsWidget.prototype.findShown = function() {
 
 CodeTabsWidget.prototype.show = function(shown) {
 	this.shown = shown;
+	frame.colour(this.root,this.blocks[shown]);
 	this.tabs.forEach(function(item,index) {
 		var selected = index === shown;
 		item.tab.setAttribute("aria-selected",selected ? "true" : "false");
@@ -166,7 +168,11 @@ CodeTabsWidget.prototype.choose = function(index) {
 };
 
 CodeTabsWidget.prototype.refresh = function(changedTiddlers) {
-	if(changedTiddlers["$:/language"]) {
+	// An attribute of a block may be a transclusion, a macro or a filter
+	var changed = this.tabs && this.children.some(function(child) {
+		return $tw.utils.count(child.computeAttributes()) > 0;
+	});
+	if(changed || changedTiddlers["$:/language"]) {
 		this.refreshSelf();
 		return true;
 	}

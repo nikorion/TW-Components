@@ -94,13 +94,23 @@ exports.system = function(document,label) {
 	return logos.concat(el(document,"span",{"class": logos.length ? "nk-code-name" : undefined},[label]));
 };
 
+/* ---------- Colour ---------- */
+
+/* Gives a frame the colour of its block, one of those of the headings of tables (thead-blue...); none, the grey */
+exports.colour = function(root,block) {
+	if(/^(blue|cyan|green|yellow|red|orange|purple|magenta)$/.test(block.color)) {
+		root.setAttribute("data-nk-color",block.color);
+	} else {
+		root.removeAttribute("data-nk-color");
+	}
+};
+
 /* ---------- Languages ---------- */
 
 var SHELL = /^(bash|sh|shell|zsh|console|shellsession|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
 	// The icon of a language tells its family; for the others (tags, styles, data, settings), "markup"
 	FAMILIES = {
-		terminal: /^(sh|shell|console|shellsession)$/,
-		shell: /^(bash|zsh|fish|ksh|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
+		terminal: /^(sh|shell|console|shellsession|bash|zsh|fish|ksh|powershell|ps|ps1|pwsh|dos|bat|cmd)$/,
 		script: /^(javascript|js|mjs|cjs|jsx|typescript|ts|tsx|python|py|ruby|rb|php|perl|pl|lua|r|sql|pgsql|autoit|awk|makefile|applescript|vbscript|julia|matlab|groovy|elixir)$/,
 		compiled: /^(c|h|cpp|c\+\+|cc|hpp|cs|csharp|c#|java|kotlin|kt|go|golang|rust|rs|swift|glsl|objectivec|scala|dart|delphi|pascal|haskell|fortran|zig|arduino|vbnet|d|wasm|x86asm|armasm)$/
 	},
@@ -127,14 +137,24 @@ exports.isPlain = function(language) {
 	return PLAIN.test((language || "").trim().toLowerCase());
 };
 
-/* The family of the language of a block. "sh" stands for commands to type in a terminal, whatever its shell; but a
-   file, or a text that starts with #!, is a script */
+/* The code of a shell is commands to type in a terminal, unless the block gives a file name, or starts as a script does */
+var SCRIPT = /^\s*(?:#!|#requires\b|@echo off|param\s*\()/i,
+	ANY_SHELL = /^(sh|shell|console|shellsession)$/,
+	// Not pwsh: PowerShell 7 runs on every system
+	WINDOWS = /^(powershell|ps|ps1|dos|bat|cmd)$/;
+
+/* The system of a block: the one it tells, else the only one its language is for */
+function systemOf(wiki,block) {
+	return block.system || (WINDOWS.test(resolve(wiki,block.language)) ? "Windows" : "");
+}
+
+/* The family of the language of a block */
 function family(wiki,block) {
 	var name = resolve(wiki,block.language);
 	if(exports.isPlain(name)) {
 		return "text";
 	}
-	if(FAMILIES.terminal.test(name) && (block.title || /^\s*#!/.test(block.code))) {
+	if(FAMILIES.terminal.test(name) && (block.title || SCRIPT.test(block.code))) {
 		return "shell";
 	}
 	return Object.keys(FAMILIES).filter(function(key) {
@@ -151,7 +171,7 @@ function languageName(wiki,block) {
 	if(exports.isPlain(name)) {
 		return exports.text(wiki,"Text");
 	}
-	if(FAMILIES.terminal.test(name) && family(wiki,block) === "shell") {
+	if(ANY_SHELL.test(name) && family(wiki,block) === "shell") {
 		return "Shell";
 	}
 	return NAMES[name] || name.replace(/^.*\/(x-)?/,"").toUpperCase();
@@ -163,9 +183,10 @@ function languageName(wiki,block) {
    the tabs come before the language.
    block: {code, language, system, title} */
 exports.label = function(document,wiki,block,options) {
-	var language = languageName(wiki,block);
+	var language = languageName(wiki,block),
+		system = !(options && options.inTabs) && systemOf(wiki,block);
 	return [
-		block.system && !(options && options.inTabs) && el(document,"span",{"class": "nk-code-system"},exports.system(document,block.system)),
+		system && el(document,"span",{"class": "nk-code-system"},exports.system(document,system)),
 		language && el(document,"span",{"class": "nk-code-language"},[icon(document,family(wiki,block)),language]),
 		block.title && el(document,"span",{"class": "nk-code-title"},[!language && icon(document,"file"),el(document,"span",{},[block.title])])
 	];
@@ -173,7 +194,7 @@ exports.label = function(document,wiki,block,options) {
 
 /* The same, in one sentence, for a screen reader */
 exports.describe = function(wiki,block) {
-	return [block.system,languageName(wiki,block),block.title].filter(Boolean).join(", ");
+	return [systemOf(wiki,block),languageName(wiki,block),block.title].filter(Boolean).join(", ");
 };
 
 /* Keeps a heading on one line in a narrow place, by steps, in data-nk-fit: 0, everything; 1, the systems and the

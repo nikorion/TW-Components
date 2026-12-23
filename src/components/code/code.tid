@@ -7,6 +7,6 @@ The block itself is in modules/code-*.js. This definition only prevails over the
 which adds a copy button too, laid over the code: of two definitions of a widget, the last one in the order of the
 titles is used. Its "caption" becomes the file name.
 -->
-\widget $codeblock(code, language, system, title, lines, caption)
-<$genesis $type="$codeblock" $remappable="no" code=<<code>> language=<<language>> system=<<system>> title={{{ [<title>!is[blank]] :else[<caption>] }}} lines=<<lines>>/>
+\widget $codeblock(code, language, system, title, lines, color, caption)
+<$genesis $type="$codeblock" $remappable="no" code=<<code>> language=<<language>> system=<<system>> title={{{ [<title>!is[blank]] :else[<caption>] }}} lines=<<lines>> color=<<color>>/>
 \end

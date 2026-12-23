@@ -1,8 +1,10 @@
 /* The frame of a code block: a heading (system, language, file, copy button) over the code. It takes the colours of
    highlight.js (class hljs) when the code is coloured, for a theme may put coloured code on a dark ground of its own
    in light mode; everything else is mixed from the text colour, unless the palette gives its own tones (nk-code-ground,
-   -head, -head-tx, -tab, -hover, -sheen: Folio). */
+   -head, -head-tx, -edge, -tab, -hover, -sheen, and one tone for each colour: Folio). */
 .nk-code {
+	--nk-code-head: var(--tpc-nk-code-head, color-mix(in srgb, currentColor 7%, transparent));
+	--nk-code-head-tx: var(--tpc-nk-code-head-tx, currentColor);
 	position: relative;
 	margin: 1em 0;
 	/* As wide as the lines of text around it, where the theme sets their length (nk-measure), and wider only for
@@ -14,7 +16,36 @@
 	overflow: hidden;
 	border-radius: var(--nk-radius-l, 4px);
 	background-color: var(--tpc-nk-code-ground, var(--tpc-pre-background));
-	box-shadow: 0 1px 4px var(--tpc-nk-control-shade, transparent);
+	/* An edge in the tone of the heading, as the frame of a window, where the palette asks for it (its share, in %) */
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--nk-code-head) var(--tpc-nk-code-edge, 0%), transparent), 0 1px 4px var(--tpc-nk-control-shade, transparent);
+}
+/* The colours, for the heading only. Without a tone in the palette: a deep one, that carries a white text */
+.nk-code[data-nk-color="blue"] {
+	--nk-code-head: var(--tpc-nk-code-blue, #1a3b63);
+}
+.nk-code[data-nk-color="cyan"] {
+	--nk-code-head: var(--tpc-nk-code-cyan, #144a47);
+}
+.nk-code[data-nk-color="green"] {
+	--nk-code-head: var(--tpc-nk-code-green, #33490b);
+}
+.nk-code[data-nk-color="yellow"] {
+	--nk-code-head: var(--tpc-nk-code-yellow, #574407);
+}
+.nk-code[data-nk-color="red"] {
+	--nk-code-head: var(--tpc-nk-code-red, #6d201b);
+}
+.nk-code[data-nk-color="orange"] {
+	--nk-code-head: var(--tpc-nk-code-orange, #6b3012);
+}
+.nk-code[data-nk-color="purple"] {
+	--nk-code-head: var(--tpc-nk-code-purple, #3f2b68);
+}
+.nk-code[data-nk-color="magenta"] {
+	--nk-code-head: var(--tpc-nk-code-magenta, #64234a);
+}
+.nk-code[data-nk-color] {
+	--nk-code-head-tx: var(--tpc-nk-code-head-tx, #fff);
 }
 /* A light edge at the top, for a little relief, over the ground of the heading or of the code. No border around */
 .nk-code::after {
@@ -57,9 +88,9 @@
 	inline-size: 0;
 	min-inline-size: 100%;
 	padding-inline-start: 0.9em;
-	background-color: var(--tpc-nk-code-head, color-mix(in srgb, currentColor 7%, transparent));
-	color: var(--tpc-nk-code-head-tx, inherit);
-	font-size: 0.85em;
+	background-color: var(--nk-code-head);
+	color: var(--nk-code-head-tx);
+	font-size: 0.8em;
 	font-weight: 500;
 	line-height: 1.4;
 	white-space: nowrap;

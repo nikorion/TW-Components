@@ -34,7 +34,8 @@ exports.prototype.getBlock = function() {
 		language: this.getAttribute("language",""),
 		system: this.getAttribute("system","").trim(),
 		title: this.getAttribute("title","").trim(),
-		lines: this.getAttribute("lines","")
+		lines: this.getAttribute("lines",""),
+		color: this.getAttribute("color","").trim().toLowerCase()
 	};
 };
 
@@ -74,6 +75,7 @@ exports.prototype.render = function(parent,nextSibling) {
 			root.appendChild(node);
 		});
 	}
+	frame.colour(root,block);
 	var coloured = this.renderCode(body);
 	root.setAttribute("class","nk-code" + (hasHeading ? "" : " nk-code-bare") + (coloured ? " hljs" : ""));
 	// The widget stands for the frame, no longer for the block inside
