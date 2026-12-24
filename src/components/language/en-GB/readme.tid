@@ -283,6 +283,14 @@ In the tabs made by `<<tabs>>`, a link beside the selected tab opens the tiddler
 
 The idea comes from [[Link to Tabs|https://wikilabs.github.io/editions/link-to-tabs/]], by Mario Pietsch. If you have that plugin, remove it: both do the same thing.
 
+!! Email link
+
+`<<mailto "name@example.com" "Write to us">>` makes a link that opens a new message. Without the second parameter, `title`, the link shows the address.
+
+!! Page buttons
+
+While the sidebar is closed, its buttons (new tiddler, control panel…) show at the top right, with the advanced search. To do without them: control panel, Settings tab, Components.
+
 !! With Shiraz
 
 Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.

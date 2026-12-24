@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.13.0'' (2026-12-24) -- While the sidebar is closed, the buttons of the page show at the top right; a setting turns this off. `mailto` makes a link to an email address.
 * ''0.12.0'' (2026-12-24) -- A link beside the selected tab opens the tiddler that the tab shows.
 * ''0.11.1'' (2026-12-24) -- A tiddler shown as code has a single copy button: the one of TiddlyWiki, above the block, is hidden.
 * ''0.11.0'' (2026-12-24) -- A card can hold a picture: `img`, with `alt` to describe it. In the editor, a button changes the case of the selected text, and the stamp button has a badge and a card.

@@ -4,3 +4,5 @@ Configs/Caption: Components
 Settings/Code/Heading: Code blocks
 Settings/Code/System: System shown first:
 Settings/Code/SystemHint: For a block with one tab for each system. A click on a tab changes the system of all the blocks until you reload the wiki. Empty: the first tab.
+Settings/Topbar/Heading: Page buttons
+Settings/Topbar/PageControls: Show them at the top right while the sidebar is closed

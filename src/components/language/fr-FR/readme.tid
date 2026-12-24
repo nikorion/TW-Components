@@ -283,6 +283,14 @@ Dans les onglets créés par `<<tabs>>`, un lien à côté de l’onglet sélect
 
 L’idée vient de [[Link to Tabs|https://wikilabs.github.io/editions/link-to-tabs/]], de Mario Pietsch. Si vous avez ce plugin, retirez-le : les deux font la même chose.
 
+!! Lien vers une adresse électronique
+
+`<<mailto "nom@exemple.fr" "Écrivez-nous">>` crée un lien qui ouvre un nouveau message. Sans le second paramètre, `title`, le lien affiche l’adresse.
+
+!! Boutons de la page
+
+Quand la barre latérale est fermée, ses boutons (nouveau tiddler, panneau de contrôle…) s’affichent en haut à droite, avec la recherche avancée. Pour s’en passer : panneau de contrôle, onglet Paramétrage, Components.
+
 !! Avec Shiraz
 
 Shiraz définit aussi `callout`, `badge` et `card`. Si les deux plugins sont actifs, ceux de Components sont utilisés. Les appels écrits pour Shiraz marchent encore, mais `width`, `class`, `subtitle` et `footer` sont ignorés.

@@ -4,3 +4,5 @@ Configs/Caption: Components
 Settings/Code/Heading: Blocs de code
 Settings/Code/System: Système affiché en premier :
 Settings/Code/SystemHint: Pour un bloc qui a un onglet par système. Un clic sur un onglet change le système de tous les blocs, jusqu’au rechargement du wiki. Vide : le premier onglet.
+Settings/Topbar/Heading: Boutons de la page
+Settings/Topbar/PageControls: Les afficher en haut à droite quand la barre latérale est fermée

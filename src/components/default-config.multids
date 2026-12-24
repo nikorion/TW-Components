@@ -1,3 +1,4 @@
 title: $:/config/nikorion/components/
 
 code/system:
+topbar/page-controls: yes

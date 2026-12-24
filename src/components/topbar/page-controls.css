@@ -1,0 +1,5 @@
+/* The buttons lie over the notes: a ground, so that the text does not show through */
+.tc-topbar-right:has(.nk-topbar-controls) {
+	background-color: var(--tpc-page-background);
+	border-radius: 1.5em;
+}

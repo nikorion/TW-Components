@@ -1,0 +1,21 @@
+title: $:/plugins/nikorion/components/topbar/page-controls
+tags: $:/tags/TopRightBar
+list-before:
+type: text/vnd.tiddlywiki
+
+<!--
+While the sidebar is closed, the buttons of the page at the top right: those that the sidebar shows, in the same order,
+then the advanced search, for the search box is closed too.
+-->
+\whitespace trim
+<%if [[$:/config/nikorion/components/topbar/page-controls]get[text]!match[no]] %>
+<%if [[$:/state/sidebar]get[text]match[no]] %>
+<span class="nk-topbar-controls">
+<$list filter="[all[shadows+tiddlers]tag[$:/tags/PageControls]!has[draft.of]] :filter[addprefix[$:/config/PageControlButtons/Visibility/]get[text]else[show]!match[hide]] $:/core/ui/Buttons/advanced-search" variable="listItem">
+<$let tv-config-toolbar-class={{{ [enlist<tv-config-toolbar-class>] [<listItem>encodeuricomponent[]addprefix[tc-btn-]] +[join[ ]] }}}>
+<$transclude $tiddler=<<listItem>> $mode="inline"/>
+</$let>
+</$list>
+</span>
+<%endif%>
+<%endif%>
