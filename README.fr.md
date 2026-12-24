@@ -24,7 +24,15 @@ Le readme du plugin décrit tous les paramètres, tous les types et toutes les c
 
 Une adresse de Wikipédia seule entre crochets, `[[https://fr.wikipedia.org/wiki/Alphabet_latin]]`, affiche le nom de l’article.
 
-Dans un wiki en français, le plugin ajoute aussi les espaces insécables et les guillemets français au bouton tampon de l’éditeur.
+`<<mailto "nom@exemple.fr" "Écrivez-nous">>` crée un lien vers une adresse électronique.
+
+Deux classes disposent le contenu d’une note : `columns` met une liste sur 3 colonnes au plus, et `side-by-side` place des tableaux ou des sections côte à côte tant qu’ils tiennent.
+
+## Dans l’interface
+
+- **Onglets** : un lien à côté de l’onglet sélectionné ouvre le tiddler que l’onglet affiche. Il est là pour tous les onglets, y compris ceux de la barre latérale et du panneau de contrôle.
+- **Boutons de la page** : quand la barre latérale est fermée, ses boutons s’affichent en haut à droite, avec la recherche avancée. Un réglage permet de s’en passer.
+- **Éditeur** : un bouton change la casse du texte sélectionné, et le bouton tampon propose un badge et une fiche. Dans un wiki en français, il propose aussi les espaces insécables et les guillemets français.
 
 ## La règle sur la couleur
 
@@ -78,13 +86,13 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 **Bloc de code** : son JavaScript est dans `modules/`. `code-rule.js` lit les trois accents graves, à la place de la règle du cœur ; `code-block.widget.js` met un cadre autour du bloc que font le cœur et Highlight ; `code-tabs.widget.js` dessine les onglets. Hors d’un navigateur, seul le bloc du cœur est dessiné : TiddlyWiki lit ses feuilles de style par le même widget.
 
-**Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid` et `modules/code-rule.js` avec les originaux. Ils remplacent un tiddler et une règle du cœur, qui n’offre pas de point d’accroche pour cela.
+**Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
 
 **Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 
 ## Crédits
 
-Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore. Le tableau et ses classes en viennent. Les logos des systèmes viennent de [Simple Icons](https://simpleicons.org) (CC0).
+Les icônes viennent de [Lucide](https://lucide.dev). Les paramètres suivent ceux de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani, pour que les appels existants marchent encore. Le tableau et ses classes en viennent. `mailto` et les boutons de la page viennent de [Tweaks](https://github.com/kookma/TW-Tweaks), du même auteur. L’idée du lien à côté d’un onglet vient de [Link to Tabs](https://wikilabs.github.io/editions/link-to-tabs/), de Mario Pietsch. Les logos des systèmes viennent de [Simple Icons](https://simpleicons.org) (CC0).
 
 Développé avec l’aide d’Anthropic Claude pour le code, la relecture et la documentation.
 

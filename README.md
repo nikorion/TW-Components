@@ -24,7 +24,15 @@ The plugin’s readme lists every parameter, type and class.
 
 An address of Wikipedia alone between brackets, `[[https://en.wikipedia.org/wiki/Latin_alphabet]]`, shows the name of the article.
 
-In a wiki in French, the plugin also adds the non-breaking spaces and the quotation marks « » to the stamp button of the editor.
+`<<mailto "name@example.com" "Write to us">>` makes a link to an email address.
+
+Two classes place things in a note: `columns` puts a list in up to 3 columns, and `side-by-side` sets tables or sections next to each other as long as they fit.
+
+## In the interface
+
+- **Tabs**: a link beside the selected tab opens the tiddler that the tab shows. It is there for every set of tabs, those of the sidebar and of the control panel included.
+- **Page buttons**: while the sidebar is closed, its buttons show at the top right, with the advanced search. A setting turns this off.
+- **Editor**: a button changes the case of the selected text, and the stamp button offers a badge and a card. In a wiki in French, it also offers the non-breaking spaces and the quotation marks « ».
 
 ## The rule on colour
 
@@ -78,13 +86,13 @@ Each component has its own folder in `src/components/`, with its procedure and i
 
 **Code block**: its JavaScript is in `modules/`. `code-rule.js` reads the three backquotes, in place of the rule of the core; `code-block.widget.js` puts a frame around the block that the core and Highlight make; `code-tabs.widget.js` draws the tabs. Outside a browser, only the block of the core is drawn: TiddlyWiki reads its stylesheets through the same widget.
 
-**Follow TiddlyWiki**: at each new version, compare `snippets/stamp-dropdown.tid` and `modules/code-rule.js` with the originals. They replace a tiddler and a rule of the core, which has no hook for this.
+**Follow TiddlyWiki**: at each new version, compare `snippets/stamp-dropdown.tid`, `modules/code-rule.js` and `tabs/tab-link.tid` with the originals. They replace a tiddler, a rule and a macro (`tabs-tab`) of the core, which has no hook for this.
 
 **Restyle a component from a theme**: target its `nk-*` classes and the `data-nk-kind` attribute. The font of `ex` is the `--nk-heading-font` variable, if the theme sets it. The plugin needs no theme, and no theme needs the plugin.
 
 ## Credits
 
-The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work. The table and its classes come from it. The logos of the systems come from [Simple Icons](https://simpleicons.org) (CC0).
+The icons come from [Lucide](https://lucide.dev). The parameters follow those of [Shiraz](https://github.com/kookma/TW-Shiraz) by Mohammad Rahmani, so that existing calls still work. The table and its classes come from it. `mailto` and the page buttons come from [Tweaks](https://github.com/kookma/TW-Tweaks), by the same author. The idea of the link beside a tab comes from [Link to Tabs](https://wikilabs.github.io/editions/link-to-tabs/), by Mario Pietsch. The logos of the systems come from [Simple Icons](https://simpleicons.org) (CC0).
 
 Developed with assistance from Anthropic Claude for code, review and documentation.
 
