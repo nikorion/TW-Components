@@ -3,7 +3,10 @@
 .tc-tiddler-preview-preview p.nk-table-block {
 	display: none;
 }
+/* A sort button reads as a heading, not as a link */
 table thead .nk-table-header th button {
+	color: inherit;
+	font-weight: inherit;
 	text-transform: capitalize;
 }
 button.nk-table-sort-svg > svg {
