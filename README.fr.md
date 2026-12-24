@@ -78,6 +78,8 @@ pnpm build    # dist/TW-Components-Plugin.json et docs/ (wiki de démo)
 
 La commande `pnpm build` seule a besoin de la variable `TIDDLYWIKI_PLUGIN_PATH` : faites-la pointer sur `../tw-dev/.state/TW-Components/plugins`, créé par `pnpm dev`.
 
+Le wiki de dev prend le thème Folio dans les sources locales de [TW-Themes](https://github.com/nikorion/TW-Themes). La démo ne le contient pas : elle charge le thème publié à son ouverture (`demo/online-theme.tid`), et s’ouvre avec Vanilla si elle n’y parvient pas.
+
 ## Structure
 
 Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/kinds.css` contient la seule chose qu’ils partagent : les couleurs.
