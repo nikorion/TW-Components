@@ -64,7 +64,7 @@ La couleur de chaque type et de chaque état atteint un contraste d’au moins 3
 
 Le plugin nécessite TiddlyWiki 5.4.0 ou plus récent.
 
-Il remplace le plugin Table (`TW-Table`) : `<<table>>` et les classes gardent leurs noms.
+Il remplace l’ancien plugin Table (`$:/plugins/nikorion/table`), qui n’est plus publié : `<<table>>` et les classes gardent leurs noms.
 
 ## Développement
 
