@@ -6,4 +6,6 @@ Editor/Case/lower: minuscules
 Editor/Case/upper: MAJUSCULES
 Editor/Case/title: Majuscule À Chaque Mot
 Snippets/Badge: Badge
+Snippets/Callout: Callout
 Snippets/Card: Fiche
+Snippets/Table: Tableau

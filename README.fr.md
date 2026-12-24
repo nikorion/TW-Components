@@ -32,7 +32,7 @@ Deux classes disposent le contenu d’une note : `columns` met une liste sur 3 
 
 - **Onglets** : un lien à côté de l’onglet sélectionné ouvre le tiddler que l’onglet affiche. Il est là pour tous les onglets, y compris ceux de la barre latérale et du panneau de contrôle.
 - **Boutons de la page** : quand la barre latérale est fermée, ses boutons s’affichent en haut à droite, avec la recherche avancée. Un réglage permet de s’en passer.
-- **Éditeur** : un bouton change la casse du texte sélectionné, et le bouton tampon propose un badge et une fiche. Dans un wiki en français, il propose aussi les espaces insécables et les guillemets français.
+- **Éditeur** : un bouton change la casse du texte sélectionné, et le bouton tampon propose un callout, un badge, une fiche et un tableau. Dans un wiki en français, il propose aussi les espaces insécables et les guillemets français.
 
 ## La règle sur la couleur
 

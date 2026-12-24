@@ -32,7 +32,7 @@ Two classes place things in a note: `columns` puts a list in up to 3 columns, an
 
 - **Tabs**: a link beside the selected tab opens the tiddler that the tab shows. It is there for every set of tabs, those of the sidebar and of the control panel included.
 - **Page buttons**: while the sidebar is closed, its buttons show at the top right, with the advanced search. A setting turns this off.
-- **Editor**: a button changes the case of the selected text, and the stamp button offers a badge and a card. In a wiki in French, it also offers the non-breaking spaces and the quotation marks « ».
+- **Editor**: a button changes the case of the selected text, and the stamp button offers a callout, a badge, a card and a table. In a wiki in French, it also offers the non-breaking spaces and the quotation marks « ».
 
 ## The rule on colour
 

@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/components/snippets/callout
+tags: $:/tags/TextEditor/Snippet
+caption: <<components-lingo Snippets/Callout>>
+code-body: yes
+type: text/vnd.tiddlywiki
+
+<<callout type:"info" title:"" src:"">>

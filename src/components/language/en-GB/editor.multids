@@ -6,4 +6,6 @@ Editor/Case/lower: lower case
 Editor/Case/upper: UPPER CASE
 Editor/Case/title: Title Case
 Snippets/Badge: Badge
+Snippets/Callout: Callout
 Snippets/Card: Card
+Snippets/Table: Table

@@ -1,0 +1,13 @@
+title: $:/plugins/nikorion/components/snippets/table
+tags: $:/tags/TextEditor/Snippet
+caption: <<components-lingo Snippets/Table>>
+code-body: yes
+type: text/vnd.tiddlywiki
+
+@@.nk-table-block
+A,B
+1,2
+3,4
+@@
+
+<<table class:"thead-blue">>

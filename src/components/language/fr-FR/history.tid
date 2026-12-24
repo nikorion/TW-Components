@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.14.0'' (2026-12-25) -- Le bouton tampon de l’éditeur propose aussi un callout et un tableau, avec son bloc de lignes.
 * ''0.13.0'' (2026-12-24) -- Quand la barre latérale est fermée, les boutons de la page s’affichent en haut à droite ; un réglage permet de s’en passer. `mailto` crée un lien vers une adresse électronique.
 * ''0.12.0'' (2026-12-24) -- Un lien, à côté de l’onglet sélectionné, ouvre le tiddler que l’onglet affiche.
 * ''0.11.1'' (2026-12-24) -- Un tiddler affiché en code n’a plus qu’un bouton pour copier : celui de TiddlyWiki, au-dessus du bloc, est masqué.
