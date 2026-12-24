@@ -277,6 +277,12 @@ The tint of the headings is yours to choose: it has no meaning. If it matters to
 
 The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-info` cyan, `thead-success` green, `thead-warning` yellow and `thead-danger` red. `thead-secondary`, `thead-dark` and `thead-light` give the headings of an ordinary table.
 
+!! Tabs
+
+In the tabs made by `<<tabs>>`, a link beside the selected tab opens the tiddler that the tab shows. There is nothing to write: it is there for every set of tabs, those of the sidebar and of the control panel included.
+
+The idea comes from [[Link to Tabs|https://wikilabs.github.io/editions/link-to-tabs/]], by Mario Pietsch. If you have that plugin, remove it: both do the same thing.
+
 !! With Shiraz
 
 Shiraz also defines `callout`, `badge` and `card`. If both plugins are active, those of Components are used. Calls written for Shiraz still work, but `width`, `class`, `subtitle` and `footer` are ignored.

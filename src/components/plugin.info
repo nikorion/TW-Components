@@ -5,7 +5,7 @@
   "author": "nikorion",
   "source": "https://github.com/nikorion/TW-Components",
   "list": "readme license history",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.4.0",
   "type": "application/json",

@@ -1,0 +1,38 @@
+/* The link to the tiddler of a tab: beside the selected tab only. A theme may show it on every tab */
+.nk-tab-link {
+	display: none;
+	margin-inline: 0.2em;
+	font-size: 0.8em;
+	opacity: 0.8;
+}
+.tc-tab-selected + .nk-tab-link {
+	display: inline-block;
+}
+.nk-tab-link:is(:hover, :focus-within) {
+	opacity: 1;
+}
+.nk-tab-link > a {
+	color: var(--tpc-muted-foreground);
+}
+.nk-tab-link svg {
+	inline-size: 1.2em;
+	block-size: 1.2em;
+	fill: currentColor;
+}
+/* A column of tabs: over the start of its tab, for the names are set against the end, without a line of its own */
+.tc-vertical > .nk-tab-link {
+	float: inline-start;
+	position: relative;
+	inset-block-start: -1.9em;
+	block-size: 0;
+}
+/* The results of a search show their links one per line */
+.tc-search-results .nk-tab-link > a {
+	display: inline;
+	padding: 0;
+}
+@media print {
+	.nk-tab-link.nk-tab-link {
+		display: none;
+	}
+}

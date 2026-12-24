@@ -1,0 +1,28 @@
+title: $:/plugins/nikorion/components/tabs/tab-link
+tags: $:/tags/Global
+type: text/vnd.tiddlywiki
+
+<!--
+Replaces the definition of the core ($:/core/macros/tabs), called for each tab of <<tabs>>: after the button, a link to
+the tiddler shown by the tab. The tabs of a plugin in the control panel have short names ("readme"): the link goes to
+the tiddler of the plugin.
+The class wltc-link-to-tab is the one of the Link to Tabs plugin of Mario Pietsch, which the themes Folio and Kern style.
+-->
+\procedure tabs-tab()
+\whitespace trim
+<$let save-currentTiddler=<<currentTiddler>>>
+<$tiddler tiddler=<<currentTab>>>
+<<tabs-button>>
+<$let
+	nk-target={{{ [<save-currentTiddler>has[plugin-type]addsuffix[/]addsuffix<currentTab>is[shadow]] :else[<currentTab>] }}}
+	nk-label={{{ [function[components-lingo-text],[Tabs/Open]] }}}
+>
+<span class="nk-tab-link wltc-link-to-tab">
+<$link to=<<nk-target>> overrideClass="" tooltip=<<nk-label>> aria-label=<<nk-label>>>
+{{$:/core/images/link}}
+</$link>
+</span>
+</$let>
+</$tiddler>
+</$let>
+\end
