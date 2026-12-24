@@ -67,6 +67,23 @@ Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas d
 
 Pour mettre des fiches côte à côte, écrivez-les entre `<div class="card-group">` et `</div>`.
 
+!! Colonnes et côte à côte
+
+```
+<div class="columns">
+
+* Une longue liste
+* d’éléments courts
+
+</div>
+```
+
+|!Classe |!Pour |!Quand la note est étroite |
+|`columns` |une longue liste : trois colonnes au plus |moins de colonnes |
+|`side-by-side` |des tableaux, ou des sections chacune dans son `<div>` |l’un sous l’autre |
+
+Laissez une ligne vide après la balise ouvrante. Ne mettez pas de tableau dans `columns` : une colonne ne s’élargit pas, elle couperait donc un tableau large. Avec `side-by-side`, donnez son titre au tableau en légende, `|Mon titre|c`, pour que les deux restent ensemble.
+
 !! Exemple
 
 ```

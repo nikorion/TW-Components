@@ -1,5 +1,6 @@
-/* Three class names of Bootstrap that notes still use, kept so that these notes need no rewriting. Nothing
-   else of Bootstrap comes here: buttons, colours and borders belong to the theme. */
+/* Where things go in a note. text-center, card-group and w-* are names of Bootstrap that notes still use, kept
+   so that these notes need no rewriting. Nothing else of Bootstrap comes here: buttons, colours and borders
+   belong to the theme. */
 
 /* A heading, a passage or the cells of a table: !!.text-center Title */
 .text-center {
@@ -19,6 +20,46 @@
 	min-inline-size: 0;
 	margin: 0;
 }
+
+/* A list in columns: <div class="columns">, a blank line, the list, </div>. Three at most, fewer when the note is
+   narrow. For a list, not for tables: a column does not widen, so it would cut a wide table. */
+.columns {
+	columns: 3 15em;
+	max-inline-size: 90em; /* on a very wide screen, the columns stay close enough to read as one list */
+	column-gap: 2.5em;
+	column-rule: 1px solid var(--tpc-table-border);
+	margin-block: 1em;
+}
+.columns > :first-child { margin-block-start: 0; }
+.columns > :last-child { margin-block-end: 0; }
+.columns :is(li:not(:has(li)), dt, table, figure, blockquote, pre, .nk-callout, .nk-card) { break-inside: avoid; }
+/* A heading stays with what follows it. Firefox accepts break-after: avoid and ignores it (tested in version
+   162), so the heading itself books the height of two lines, given back by the negative margin. Not h1 and h2:
+   the theme Kern draws a line in their ::after. */
+.columns :is(h1, h2, h3, h4, h5, h6, dt) { break-inside: avoid; break-after: avoid; }
+.columns :is(h3, h4, h5, h6, dt)::after {
+	content: "";
+	display: block;
+	block-size: 3.5rem;
+	margin-block-end: -3.5rem;
+}
+
+/* Tables, or whole sections each in its own <div>, side by side as long as they fit, one under another when they
+   do not: each keeps the width it needs, so nothing is cut. */
+.side-by-side {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: flex-start;
+	gap: 1.5em 2em;
+	margin-block: 1em;
+}
+.side-by-side > * {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	margin: 0;
+}
+.side-by-side > div > :first-child { margin-block-start: 0; }
+.side-by-side > div > :last-child { margin-block-end: 0; }
 
 /* Width of a table, in part of the note */
 table.w-25 { width: 25%; }

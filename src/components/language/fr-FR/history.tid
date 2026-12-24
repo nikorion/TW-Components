@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.10.0'' (2026-12-24) -- Deux classes pour disposer le contenu d’une note : `columns`, une liste sur trois colonnes au plus, et `side-by-side`, des tableaux ou des sections côte à côte tant qu’ils tiennent.
 * ''0.9.1'' (2026-12-24) -- Les en-têtes de `<<table>>`, qui trient le tableau, ont la couleur et la graisse d’un en-tête même sans Shiraz.
 * ''0.9.0'' (2026-12-24) -- Trois noms de classe de Bootstrap marchent sans lui : `text-center`, `card-group` (fiches côte à côte) et, sur un tableau, `w-25`, `w-50`, `w-75` et `w-100`.
 * ''0.8.0'' (2026-12-23) -- Une adresse de Wikipédia seule entre crochets, `[[https://fr.wikipedia.org/wiki/Alphabet_latin]]`, affiche le nom de l’article.

@@ -67,6 +67,23 @@ All three are optional. A card tells no state, so it has no colour.
 
 To put cards side by side, write them between `<div class="card-group">` and `</div>`.
 
+!! Columns and side by side
+
+```
+<div class="columns">
+
+* A long list
+* of short items
+
+</div>
+```
+
+|!Class |!For |!When the note is narrow |
+|`columns` |a long list: three columns at most |fewer columns |
+|`side-by-side` |tables, or sections each in its own `<div>` |one under another |
+
+Leave a blank line after the opening tag. Do not put a table in `columns`: a column does not widen, so it would cut a wide table. With `side-by-side`, give a table its title as a caption, `|My title|c`, so that both stay together.
+
 !! Example
 
 ```
