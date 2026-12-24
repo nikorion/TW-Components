@@ -62,10 +62,16 @@ Les autres palettes donnent des teintes proches, tirées de leurs propres couleu
 |`header` |le bandeau du haut |
 |`title` |un titre, au-dessus du texte |
 |`text` |le texte, ou le titre d’un tiddler à afficher |
+|`img` |une image, sous le bandeau : le titre de son tiddler, ou son adresse |
+|`alt` |ce que montre l’image, pour qui ne la voit pas |
 
-Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
+Tous sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
 
 Pour mettre des fiches côte à côte, écrivez-les entre `<div class="card-group">` et `</div>`.
+
+!! Changer la casse
+
+Dans l’éditeur, le bouton « Aa » met le texte sélectionné en minuscules, en majuscules, ou avec une majuscule à chaque mot.
 
 !! Colonnes et côte à côte
 

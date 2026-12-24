@@ -62,10 +62,16 @@ Other palettes give close hues, taken from their own colours.
 |`header` |the band at the top |
 |`title` |a title, above the text |
 |`text` |the text, or the title of a tiddler to show |
+|`img` |a picture, under the heading: the title of its tiddler, or its address |
+|`alt` |what the picture shows, for who does not see it |
 
-All three are optional. A card tells no state, so it has no colour.
+All are optional. A card tells no state, so it has no colour.
 
 To put cards side by side, write them between `<div class="card-group">` and `</div>`.
+
+!! Change the case
+
+In the editor, the “Aa” button puts the selected text in lower case, in upper case, or with a capital at each word.
 
 !! Columns and side by side
 

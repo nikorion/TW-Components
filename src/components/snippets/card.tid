@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/components/snippets/card
+tags: $:/tags/TextEditor/Snippet
+caption: <<components-lingo Snippets/Card>>
+code-body: yes
+type: text/vnd.tiddlywiki
+
+<<card img:"" header:"" title:"" text:"">>

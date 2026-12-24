@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/components/language/fr-FR/
+
+Editor/Case/Caption: changer la casse
+Editor/Case/Hint: Changer la casse du texte sélectionné
+Editor/Case/lower: minuscules
+Editor/Case/upper: MAJUSCULES
+Editor/Case/title: Majuscule À Chaque Mot
+Snippets/Badge: Badge
+Snippets/Card: Fiche

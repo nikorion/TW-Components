@@ -1,0 +1,23 @@
+title: $:/plugins/nikorion/components/editor/case-dropdown
+type: text/vnd.tiddlywiki
+
+<!--
+The core has no text operation for the case. So the selection goes through a temporary tiddler: the editor
+writes it there, and the next action, which reads its text only when its turn comes, puts it back changed.
+-->
+\whitespace trim
+\procedure nk-case-actions()
+<$action-sendmessage $message="tm-edit-text-operation" $param="save-selection" tiddler=<<nk-case-temp>>/>
+<$list filter="[<nk-case>match[lower]]" variable="_"><$action-sendmessage $message="tm-edit-text-operation" $param="replace-selection" text={{{ [<nk-case-temp>get[text]lowercase[]] }}}/></$list>
+<$list filter="[<nk-case>match[upper]]" variable="_"><$action-sendmessage $message="tm-edit-text-operation" $param="replace-selection" text={{{ [<nk-case-temp>get[text]uppercase[]] }}}/></$list>
+<$list filter="[<nk-case>match[title]]" variable="_"><$action-sendmessage $message="tm-edit-text-operation" $param="replace-selection" text={{{ [<nk-case-temp>get[text]lowercase[]titlecase[]] }}}/></$list>
+<$action-deletetiddler $tiddler=<<nk-case-temp>>/>
+<$action-deletetiddler $tiddler=<<dropdown-state>>/>
+\end
+<$let nk-case-temp=<<qualify "$:/temp/nikorion/components/case">>>
+<$list filter="lower upper title" variable="nk-case">
+<$button tag="a" actions=<<nk-case-actions>>>
+<$transclude $variable="components-lingo" title={{{ [<nk-case>addprefix[Editor/Case/]] }}}/>
+</$button>
+</$list>
+</$let>

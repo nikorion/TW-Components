@@ -1,0 +1,7 @@
+title: $:/plugins/nikorion/components/snippets/badge
+tags: $:/tags/TextEditor/Snippet
+caption: <<components-lingo Snippets/Badge>>
+code-body: yes
+type: text/vnd.tiddlywiki
+
+<<badge type:"info" src:"">>

@@ -18,6 +18,16 @@
 	background: var(--tpc-table-header-background);
 	font-weight: 700;
 }
+/* The picture keeps its own size when it is small, and never goes past the card. The two tag names
+   are there to win over the rounded corners and the shadow that a theme may give to every image. */
+div.nk-card > img.nk-card-img {
+	display: block;
+	max-inline-size: 100%;
+	block-size: auto;
+	margin-inline: auto;
+	border-radius: 0;
+	box-shadow: none;
+}
 .nk-card-title {
 	padding: 0.6em 0.9em 0;
 	font-size: 1.15em;

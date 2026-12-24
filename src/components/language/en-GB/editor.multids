@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/components/language/en-GB/
+
+Editor/Case/Caption: change case
+Editor/Case/Hint: Change the case of the selected text
+Editor/Case/lower: lower case
+Editor/Case/upper: UPPER CASE
+Editor/Case/title: Title Case
+Snippets/Badge: Badge
+Snippets/Card: Card

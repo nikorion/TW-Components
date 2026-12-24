@@ -4,12 +4,14 @@ type: text/vnd.tiddlywiki
 
 <!--
 A card: one subject, set apart in a frame. It tells no state, so it has no type and no colour.
-The names of its parameters are those of the card of Shiraz, so that its calls still work.
+The names of its parameters are those of the card of Shiraz, so that its calls still work. img is the title of
+a picture tiddler or an address, as for the image widget; alt describes it for who does not see it.
 -->
-\procedure card(header:"", title:"", text:"")
+\procedure card(header:"", title:"", text:"", img:"", alt:"")
 \whitespace trim
 <div class="nk-card">
 <%if [<header>!is[blank]] %><div class="nk-card-header"><$transclude $variable="header" $mode="inline"/></div><%endif%>
+<%if [<img>!is[blank]] %><$image source=<<img>> alt=<<alt>> class="nk-card-img"/><%endif%>
 <%if [<title>!is[blank]] %><div class="nk-card-title"><$transclude $variable="title" $mode="inline"/></div><%endif%>
 <%if [<text>!is[blank]] %>
 <div class="nk-card-content">

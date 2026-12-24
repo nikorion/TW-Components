@@ -1,0 +1,9 @@
+title: $:/plugins/nikorion/components/editor/case
+tags: $:/tags/EditorToolbar
+caption: <<components-lingo Editor/Case/Caption>>
+description: <<components-lingo Editor/Case/Hint>>
+icon: $:/plugins/nikorion/components/editor/case-icon
+condition: [<targetTiddler>type[]] [<targetTiddler>get[type]prefix[text/]] +[first[]]
+dropdown: $:/plugins/nikorion/components/editor/case-dropdown
+list-after: $:/core/ui/EditorToolbar/mono-line
+type: text/vnd.tiddlywiki
