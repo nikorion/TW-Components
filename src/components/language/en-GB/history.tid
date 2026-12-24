@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.9.0'' (2026-12-24) -- Three class names of Bootstrap work without it: `text-center`, `card-group` (cards side by side) and, on a table, `w-25`, `w-50`, `w-75` and `w-100`.
 * ''0.8.0'' (2026-12-23) -- An address of Wikipedia alone between brackets, `[[https://en.wikipedia.org/wiki/Latin_alphabet]]`, shows the name of the article.
 * ''0.7.0'' (2026-12-23) -- New component: the code block. It tells the system, the language and the file, marks lines, and puts blocks for several systems in tabs. The copy button no longer hides the code. Its first line takes the attributes of the widget too, and `color` gives the heading and the bar of the marked lines one of 8 tints. An icon tells the family of the language. In a narrow place, the heading keeps its icons and leaves out names. A long path goes to the next line after a slash. A card that holds a table or code is as wide as they need. The lines of a table with coloured headings take a pale tone of their colour.
 * ''0.6.0'' (2026-12-23) -- Classes for the grid of a table: `table-bordered`, `table-lines`, `table-borderless` and `table-ground`, alone or together. A callout has no frame any more: a thick line at its start and its colour set it off. It is as wide as the text around it, and wider if it holds a table or code.

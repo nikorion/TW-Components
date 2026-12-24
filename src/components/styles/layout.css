@@ -1,0 +1,27 @@
+/* Three class names of Bootstrap that notes still use, kept so that these notes need no rewriting. Nothing
+   else of Bootstrap comes here: buttons, colours and borders belong to the theme. */
+
+/* A heading, a passage or the cells of a table: !!.text-center Title */
+.text-center {
+	text-align: center !important;
+}
+
+/* Cards side by side, of the same width, one under another when the place is short:
+   <div class="card-group"> around calls to <<card>> */
+.card-group {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 1em;
+	margin: 1em 0;
+}
+.card-group > .nk-card {
+	flex: 1 1 14em;
+	min-inline-size: 0;
+	margin: 0;
+}
+
+/* Width of a table, in part of the note */
+table.w-25 { width: 25%; }
+table.w-50 { width: 50%; }
+table.w-75 { width: 75%; }
+table.w-100 { width: 100%; }

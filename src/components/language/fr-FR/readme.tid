@@ -63,7 +63,9 @@ Les autres palettes donnent des teintes proches, tirées de leurs propres couleu
 |`title` |un titre, au-dessus du texte |
 |`text` |le texte, ou le titre d’un tiddler à afficher |
 
-Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
+Les trois sont facultatifs. Une fiche ne dit aucun état : elle n’a donc pas de couleur.
+
+Pour mettre des fiches côte à côte, écrivez-les entre `<div class="card-group">` et `</div>`.
 
 !! Exemple
 
@@ -235,6 +237,8 @@ Sans classe pour la grille, un tableau a l’aspect prévu par le thème : des 
 |!Classe |!Effet |
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |une teinte pâle et mate sur les en-têtes |
 |`table-center` |centre le tableau |
+|`w-25`, `w-50`, `w-75`, `w-100` |largeur du tableau, en part de la note |
+|`text-center` |centre le texte des cases ; marche aussi sur un titre, `!!.text-center Titre` |
 |`table-tight` |texte plus petit |
 |`table-caption-top` |place la légende au-dessus du tableau |
 |`table-bordered` |un trait autour de chaque case |

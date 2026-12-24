@@ -65,6 +65,8 @@ Other palettes give close hues, taken from their own colours.
 
 All three are optional. A card tells no state, so it has no colour.
 
+To put cards side by side, write them between `<div class="card-group">` and `</div>`.
+
 !! Example
 
 ```
@@ -235,6 +237,8 @@ Without a class for the grid, a table has the look of the theme: lines with Vani
 |!Class |!Effect |
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |a pale, matt tint on the headings |
 |`table-center` |centres the table |
+|`w-25`, `w-50`, `w-75`, `w-100` |width of the table, in part of the note |
+|`text-center` |centres the text of the cells; also works on a heading, `!!.text-center Title` |
 |`table-tight` |smaller text |
 |`table-caption-top` |puts the caption above the table |
 |`table-bordered` |a line around every cell |
