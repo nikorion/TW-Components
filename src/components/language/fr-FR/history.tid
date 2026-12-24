@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.11.1'' (2026-12-24) -- Un tiddler affiché en code n’a plus qu’un bouton pour copier : celui de TiddlyWiki, au-dessus du bloc, est masqué.
 * ''0.11.0'' (2026-12-24) -- Une fiche peut porter une image : `img`, avec `alt` pour la décrire. Dans l’éditeur, un bouton change la casse du texte sélectionné, et le bouton tampon propose un badge et une fiche.
 * ''0.10.0'' (2026-12-24) -- Deux classes pour disposer le contenu d’une note : `columns`, une liste sur trois colonnes au plus, et `side-by-side`, des tableaux ou des sections côte à côte tant qu’ils tiennent.
 * ''0.9.1'' (2026-12-24) -- Les en-têtes de `<<table>>`, qui trient le tableau, ont la couleur et la graisse d’un en-tête même sans Shiraz.

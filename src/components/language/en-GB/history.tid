@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.11.1'' (2026-12-24) -- A tiddler shown as code has a single copy button: the one of TiddlyWiki, above the block, is hidden.
 * ''0.11.0'' (2026-12-24) -- A card can hold a picture: `img`, with `alt` to describe it. In the editor, a button changes the case of the selected text, and the stamp button has a badge and a card.
 * ''0.10.0'' (2026-12-24) -- Two classes to place things in a note: `columns`, a list in up to three columns, and `side-by-side`, tables or sections next to each other as long as they fit.
 * ''0.9.1'' (2026-12-24) -- The headings of `<<table>>`, which sort the table, have the colour and the weight of a heading without Shiraz too.

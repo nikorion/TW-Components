@@ -301,3 +301,7 @@
 		display: none;
 	}
 }
+/* A tiddler shown as code (system tiddlers): the core puts its own copy button above the block, which has one already */
+.tc-tiddler-body > div:has(+ .nk-code):has(> div:only-child > .tc-btn-invisible:only-child) {
+	display: none;
+}
