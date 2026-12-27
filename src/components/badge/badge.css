@@ -1,3 +1,5 @@
+/* A badge with a state has the ground, the text and the icon of the title of a callout; without these keys in the
+   palette, a line of the colour of the state around it */
 .nk-badge {
 	display: inline-flex;
 	align-items: center;
@@ -5,7 +7,7 @@
 	padding: 0.1em 0.5em;
 	border: 1px solid var(--tpc-muted-foreground);
 	border-radius: 4px;
-	background: var(--nk-components-bg);
+	background: var(--tpc-tiddler-background);
 	color: var(--tpc-foreground);
 	font-size: 0.875em;
 	font-weight: 600;
@@ -13,12 +15,14 @@
 	vertical-align: middle;
 }
 .nk-badge:not([data-nk-kind="none"]) {
-	border-color: var(--nk-components-line);
+	border-color: var(--nk-components-head, var(--nk-components-line));
+	background: var(--nk-components-head, var(--tpc-tiddler-background));
+	color: var(--tpc-nk-tint-tx, var(--tpc-foreground));
 }
 .nk-badge > svg {
 	flex: none;
 	width: 1.1em;
 	height: 1.1em;
 	fill: none;
-	color: var(--nk-components-line);
+	color: var(--nk-components-icon, var(--nk-components-line));
 }

@@ -39,7 +39,7 @@
 .nk-callout-icon {
 	display: flex;
 	flex: none;
-	color: color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground)));
+	color: var(--nk-components-icon, color-mix(in srgb, var(--nk-components-line) 60%, var(--tpc-nk-tint-tx, var(--tpc-foreground))));
 }
 .nk-callout-icon svg {
 	display: block;
