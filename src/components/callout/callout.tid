@@ -17,13 +17,27 @@ The first three parameters keep the order of the callout of Shiraz, so that its 
 <span class="nk-callout-label"><$text text=<<nk-title>>/></span>
 \end
 
+<!--
+A callout that starts closed draws its content when it is first opened, then keeps it: a large table hidden in it
+was refreshed at each keystroke anywhere in the wiki. The click (or Enter, Space) leaves a mark, a temporary
+tiddler; two callouts of a tiddler with the same title and length share it, which only draws one early. Outside a
+browser (static pages, exports) the content is always there.
+-->
+\function nk-callout-mark() [<qualify "$:/temp/nikorion/components/callout">] [<title>] [<src>length[]] +[join[/]]
+\procedure nk-callout-draw() <$action-setfield $tiddler=<<nk-callout-mark>> $field="text" $value="yes" $timestamp="no"/>
+
 \procedure nk-callout-frame()
 \whitespace trim
-<%if [<fold>match[open]] [<fold>match[closed]] %>
-<$genesis $type="details" class="nk-callout" data-nk-kind=<<nk-components-kind>> $names="[<fold>match[open]]" $values="[<fold>match[open]]">
+<%if [<fold>match[open]] %>
+<details class="nk-callout" data-nk-kind=<<nk-components-kind>> open="open">
 <summary class="nk-callout-head"><<nk-callout-head>></summary>
 <div class="nk-callout-content"><<nk-callout-body>></div>
-</$genesis>
+</details>
+<%elseif [<fold>match[closed]] %>
+<details class="nk-callout" data-nk-kind=<<nk-components-kind>>>
+<$eventcatcher tag="summary" class="nk-callout-head" stopPropagation="never" $click=<<nk-callout-draw>>><<nk-callout-head>></$eventcatcher>
+<div class="nk-callout-content"><%if [{$:/info/browser}!match[yes]] [<nk-callout-mark>get[text]] %><<nk-callout-body>><%endif%></div>
+</details>
 <%elseif [<showTitle>match[no]] %>
 <div class="nk-callout nk-callout-untitled" role="note" data-nk-kind=<<nk-components-kind>>>
 <div class="nk-callout-head"><<nk-callout-head>></div>
