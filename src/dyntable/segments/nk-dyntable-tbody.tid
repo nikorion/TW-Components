@@ -10,6 +10,18 @@ type: text/vnd.tiddlywiki
 \function tableFilter()   "[subfilter<inputFilter>]:sort:$(sortKeyType)$:$(sortFlag)$[$(sortKey)$]" :map[substitute[]]
 \function tableFilter_with_pagination(thisTableFilter)    [subfilter<thisTableFilter>first<high>] -[subfilter<thisTableFilter>first<low>]
 
+<!-- The body template of a column: picked by name (its `nk-dyntable-column-list` names the column), else by
+  filter (its `nk-dyntable-column-filter`, evaluated with currentColumn, returns something: how another plugin
+  claims the columns it knows, by their data rather than their name), else the default one. -->
+\function nk-dyntable-body-by-name(currentColumn) [all[tiddlers+shadows]tag[$:/tags/nk-dyntable/BodyTemplate]!is[draft]contains:nk-dyntable-column-list<currentColumn>limit[1]]
+\function nk-dyntable-body-by-filter(currentColumn) [all[tiddlers+shadows]tag[$:/tags/nk-dyntable/BodyTemplate]!is[draft]has[nk-dyntable-column-filter]] :filter[subfilter{!!nk-dyntable-column-filter}] +[limit[1]]
+\function nk-dyntable-body-template(currentColumn)
+[function[nk-dyntable-body-by-name],<currentColumn>]
+:else[function[nk-dyntable-body-by-filter],<currentColumn>]
+:else[[$:/plugins/nikorion/dyntable/templates/body/default]]
+\end
+\function nk-dyntable-this-template() [function[nk-dyntable-body-template],<currentTiddler>]
+
 \procedure generate-table-body-rows()
 <$let getType={{{ [<dataType>match[field]then[get]else[getindex]] }}}
       sortTemplate=<<nk-dyntable-sort-template>>
@@ -44,9 +56,10 @@ type: text/vnd.tiddlywiki
 </td>
 \end display-expanded-record
 
-<!-- A body template is picked by name (its `nk-dyntable-column-list` names the column), else by filter (its
-  `nk-dyntable-column-filter`, evaluated with currentColumn, returns something: how another plugin claims the
-  columns it knows, by their data rather than their name), else the default one.
+<!-- The template of each column comes from `columnTemplates`, a JSON object worked out once for the table: looked up
+  in every cell, it was a good part of the time a table takes to refresh, at each keystroke anywhere in the wiki.
+  No `counter` on the list of the columns: TiddlyWiki would make again every cell after the one that changes, and
+  the field being typed in would lose the cursor.
 
   Row classes: each tiddler tagged $:/tags/nk-dyntable/RowClassFilter holds a filter, evaluated with
   currentRecord, whose results are added to the row's classes — all of them, not the first one, unlike
@@ -56,13 +69,7 @@ type: text/vnd.tiddlywiki
 \function nk-dyntable-row-class() [all[shadows+tiddlers]tag[$:/tags/nk-dyntable/RowClassFilter]!is[draft]get[text]] :map:flat[subfilter<currentTiddler>] +[!is[blank]each:value[]join[ ]]
 <tr class=<<nk-dyntable-row-class>> >
 <$list filter=<<columnFilter>> variable=currentColumn>
-<$set name="bodyLookup"
-  filter="[all[tiddlers+shadows]tag[$:/tags/nk-dyntable/BodyTemplate]!is[draft]contains:nk-dyntable-column-list<currentColumn>]
-          +[limit[1]get[title]]"
-  value=<<bodyLookup>>
-  emptyValue={{{ [all[tiddlers+shadows]tag[$:/tags/nk-dyntable/BodyTemplate]!is[draft]has[nk-dyntable-column-filter]] :filter[subfilter{!!nk-dyntable-column-filter}] +[limit[1]] :else[[$:/plugins/nikorion/dyntable/templates/body/default]] }}}>
-<$transclude tiddler=<<bodyLookup>> field="text" mode="inline"/>
-</$set>
+<$transclude tiddler={{{ [<columnTemplates>jsonget<currentColumn>] }}} field="text" mode="inline"/>
 </$list>
 </tr>
 <!-- reveal expanded record-->
@@ -80,6 +87,7 @@ type: text/vnd.tiddlywiki
 	  page-number=      {{{ [<raw-page>compare:number:gt<page-count>then<page-count>else<raw-page>] }}}
 	  low=              {{{ [<page-number>subtract[1]multiply<entries-per-page>] }}}  
 	  high=             {{{ [<page-number>multiply<entries-per-page>]            }}}
+	  columnTemplates=  {{{ [subfilter<columnFilter>] :reduce[<accumulator>!is[blank]else[{}]jsonset<currentTiddler>,<nk-dyntable-this-template>] }}}
 >	 
 <<generate-table-body-rows>>
 </$let>
