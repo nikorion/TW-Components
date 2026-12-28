@@ -1,0 +1,44 @@
+title: $:/plugins/nikorion/components/language/
+
+# The quotation marks of ex in the languages of TiddlyWiki that have no translation of this plugin.
+# A language that is not here takes those of English: “ ”.
+ca-ES/Ex/Open: «
+ca-ES/Ex/Close: »
+cs-CZ/Ex/Open: „
+cs-CZ/Ex/Close: “
+de-AT/Ex/Open: „
+de-AT/Ex/Close: “
+de-CH/Ex/Open: «
+de-CH/Ex/Close: »
+de-DE/Ex/Open: „
+de-DE/Ex/Close: “
+el-GR/Ex/Open: «
+el-GR/Ex/Close: »
+es-ES/Ex/Open: «
+es-ES/Ex/Close: »
+fa-IR/Ex/Open: «
+fa-IR/Ex/Close: »
+it-IT/Ex/Open: «
+it-IT/Ex/Close: »
+ja-JP/Ex/Open: 「
+ja-JP/Ex/Close: 」
+mk-MK/Ex/Open: „
+mk-MK/Ex/Close: “
+pl-PL/Ex/Open: „
+pl-PL/Ex/Close: ”
+pt-PT/Ex/Open: «
+pt-PT/Ex/Close: »
+ru-RU/Ex/Open: «
+ru-RU/Ex/Close: »
+sk-SK/Ex/Open: „
+sk-SK/Ex/Close: “
+sl-SI/Ex/Open: „
+sl-SI/Ex/Close: “
+sv-SE/Ex/Open: ”
+sv-SE/Ex/Close: ”
+zh-HK/Ex/Open: 「
+zh-HK/Ex/Close: 」
+zh-Hant/Ex/Open: 「
+zh-Hant/Ex/Close: 」
+zh-TW/Ex/Open: 「
+zh-TW/Ex/Close: 」

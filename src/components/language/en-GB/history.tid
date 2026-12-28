@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.16.0'' (2026-12-29) -- `ex` takes the quotation marks of the language of the wiki in 20 more languages, German or Spanish for example; they were those of English everywhere but in French. The class `table-rounded-5`, too round, is gone.
 * ''0.15.0'' (2026-12-28) -- `thead-dark` and `thead-light` have a look of their own: the darkest and the lightest ground, in light and in dark mode. They looked like the headings of any table.
 * ''0.14.1'' (2026-12-27) -- A closed callout draws its content only when it is first opened: a long table in it no longer slows down typing. The search of the browser does not find that text until then. Badges take the colours of the title of a callout.
 * ''0.14.0'' (2026-12-25) -- The stamp button of the editor also has a callout and a table, with its block of rows.

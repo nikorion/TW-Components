@@ -181,13 +181,12 @@ table[class*="thead-"] > thead > tr > :is(td, th) svg[fill="none"] {
 }
 
 /* Rounded outer corners. On a table with collapsed borders, only a cell with a background shows them:
-   combine with thead-* and table-borderless. Sizes of Bootstrap: rounded-1 to rounded-5. */
+   combine with thead-* and table-borderless. Sizes of Bootstrap: rounded-1 to rounded-4. */
 table.table-rounded-0 { --nk-table-radius: 0; }
 table.table-rounded-1 { --nk-table-radius: 0.25rem; }
 table:is(.table-rounded, .table-rounded-2) { --nk-table-radius: 0.375rem; }
 table.table-rounded-3 { --nk-table-radius: 0.5rem; }
 table.table-rounded-4 { --nk-table-radius: 1rem; }
-table.table-rounded-5 { --nk-table-radius: 2rem; }
 table[class*="table-rounded"] thead tr:first-child > :first-child { border-top-left-radius: var(--nk-table-radius); }
 table[class*="table-rounded"] thead tr:first-child > :last-child { border-top-right-radius: var(--nk-table-radius); }
 table[class*="table-rounded"]:has(tfoot tr) tfoot tr:last-child > :first-child,

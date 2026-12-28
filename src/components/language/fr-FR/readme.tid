@@ -271,7 +271,7 @@ Sans classe pour la grille, un tableau a l’aspect prévu par le thème : des 
 |`table-sides` |un trait fin à gauche et à droite ; à employer avec `table-lines` ou `table-borderless` |
 |`table-striped-row`, `table-striped-col` |teinte une ligne, ou une colonne, sur deux |
 |`table-hover`, `table-hover-yellow`, `table-hover-cyan` |teinte la ligne sous la souris |
-|`table-rounded`, `table-rounded-0` à `-5` |arrondit les coins ; à employer avec `table-borderless` et une classe `thead-` |
+|`table-rounded`, `table-rounded-0` à `-4` |arrondit les coins ; à employer avec `table-borderless` et une classe `thead-` |
 
 La teinte des en-têtes est à votre choix : elle n’a pas de sens. Si elle compte pour le lecteur, dites-le aussi dans le texte.
 
