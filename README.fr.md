@@ -45,7 +45,7 @@ Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes
 1. les clés de la palette, si elle les a (c’est le cas de celles de Bristol, de Folio et de Kern) : `nk-<genre>-head` pour le titre d’un callout et pour un badge, `nk-<genre>-body` pour le reste d’un callout, `nk-<genre>-line` pour le filet à son début, `nk-<genre>-icon` pour l’icône ;
 2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre. Les fonds d’un callout prennent alors un peu de la couleur, sur le fond de la note.
 
-Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`, et celle des traits d’un tel tableau : `nk-thead-<teinte>-line`.
+Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`, et celle des traits d’un tel tableau : `nk-thead-<teinte>-line`. `nk-thead-dark` et `nk-thead-light` sont les fonds des deux classes neutres ; sans elles, le fond de la note tire vers le noir ou le blanc.
 
 Un bloc de code prend les couleurs du plugin officiel Highlight, ou celles du thème. `nk-code-mark` est le fond des lignes mises en valeur.
 

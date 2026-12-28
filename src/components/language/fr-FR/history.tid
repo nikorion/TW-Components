@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.15.0'' (2026-12-28) -- `thead-dark` et `thead-light` ont leur propre aspect : le fond le plus sombre et le fond le plus clair, en mode clair comme en mode sombre. Ils ressemblaient aux en-têtes de n’importe quel tableau.
 * ''0.14.1'' (2026-12-27) -- Un callout fermé ne dessine son contenu qu’à sa première ouverture : un long tableau placé dedans ne ralentit plus la frappe. D’ici là, la recherche du navigateur ne trouve pas ce texte. Les badges prennent les couleurs du titre d’un callout.
 * ''0.14.0'' (2026-12-25) -- Le bouton tampon de l’éditeur propose aussi un callout et un tableau, avec son bloc de lignes.
 * ''0.13.0'' (2026-12-24) -- Quand la barre latérale est fermée, les boutons de la page s’affichent en haut à droite ; un réglage permet de s’en passer. `mailto` crée un lien vers une adresse électronique.

@@ -142,20 +142,33 @@ table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) {
 	--nk-table-edge: color-mix(in srgb, var(--nk-thead-hue) 35%, var(--tpc-tiddler-background));
 }
 /* Neutral: the header of an ordinary table */
-table:is(.thead-secondary, .thead-dark, .thead-light) {
+table.thead-secondary {
 	--nk-thead: var(--tpc-table-header-background);
 	--nk-thead-tx: var(--tpc-foreground);
+}
+/* The darkest and the lightest of the two, in both modes (choice of the user, 2026-12-28, on a board): the ground of the
+   tiddler towards black, or towards white, so thead-light has none on a white paper. A palette may give its own greys. */
+table.thead-dark {
+	--nk-thead: var(--tpc-nk-thead-dark, color-mix(in srgb, #000 20%, var(--tpc-tiddler-background)));
+	--nk-thead-tx: var(--tpc-foreground);
+}
+table.thead-light {
+	--nk-thead: var(--tpc-nk-thead-light, color-mix(in srgb, #fff 18%, var(--tpc-tiddler-background)));
 }
 table[class*="thead-"] > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
 	background-color: var(--nk-thead, var(--tpc-table-header-background));
 	color: var(--nk-thead-tx, var(--tpc-nk-tint-tx, var(--tpc-foreground)));
 }
-/* Their links and icons keep the colours of the note: Shiraz writes them in white */
+/* Their links and icons keep the colours of the note: Shiraz writes them in white. On the dark and the light one, too grey
+   for these colours to stay legible, the colour of the text; a theme that colours these links reads --nk-thead-link */
+table:is(.thead-dark, .thead-light) > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
+	--nk-thead-link: currentColor;
+}
 table[class*="thead-"] th a.tc-tiddlylink {
-	color: var(--tpc-tiddler-link-foreground);
+	color: var(--nk-thead-link, var(--tpc-tiddler-link-foreground));
 }
 table[class*="thead-"] th a.tc-tiddlylink-external {
-	color: var(--tpc-external-link-foreground);
+	color: var(--nk-thead-link, var(--tpc-external-link-foreground));
 }
 table[class*="thead-"] th button.tc-tiddlylink {
 	color: inherit;

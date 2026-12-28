@@ -275,7 +275,7 @@ Without a class for the grid, a table has the look of the theme: lines with Vani
 
 The tint of the headings is yours to choose: it has no meaning. If it matters to the reader, say so in the text too.
 
-The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-info` cyan, `thead-success` green, `thead-warning` yellow and `thead-danger` red. `thead-secondary`, `thead-dark` and `thead-light` give the headings of an ordinary table.
+The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-info` cyan, `thead-success` green, `thead-warning` yellow and `thead-danger` red. `thead-secondary` gives the headings of an ordinary table. `thead-dark` gives them the darkest ground, `thead-light` the lightest: none on a light paper, a lighter grey in dark mode.
 
 !! Tabs
 

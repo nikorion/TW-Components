@@ -345,6 +345,11 @@ function paintCommands(html) {
 	return output;
 }
 
+/* The same for another plugin that shows the code: the editor */
+exports.paintShell = function(html,language) {
+	return SHELL.test(language) && !/^(dos|bat|cmd)$/.test(language) ? paintCommands(html) : html;
+};
+
 /* "2,5-7" gives {2: true, 5: true, 6: true, 7: true} */
 function parseLines(text) {
 	var lines = {};
