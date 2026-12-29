@@ -275,7 +275,7 @@ Sans classe pour la grille, un tableau a l’aspect prévu par le thème : des 
 
 La teinte des en-têtes est à votre choix : elle n’a pas de sens. Si elle compte pour le lecteur, dites-le aussi dans le texte.
 
-Les noms de Shiraz et de Bootstrap marchent aussi : `thead-primary` est bleu, `thead-info` cyan, `thead-success` vert, `thead-warning` jaune et `thead-danger` rouge. `thead-secondary` donne les en-têtes d’un tableau ordinaire. `thead-dark` rend tout le tableau noir, `thead-light` tout le tableau blanc, en mode clair comme en mode sombre.
+Les noms de Shiraz et de Bootstrap marchent aussi : `thead-primary` est bleu, `thead-info` cyan, `thead-success` vert, `thead-warning` jaune et `thead-danger` rouge. `thead-secondary` donne les en-têtes d’un tableau ordinaire. `thead-strong` renforce un tableau ordinaire, sans couleur : plus foncé en mode clair, plus clair en mode sombre.
 
 !! Onglets
 
