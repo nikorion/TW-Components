@@ -4,11 +4,13 @@
 	margin: 1em 0;
 	/* as wide as the lines of text around it, where the theme sets their length (nk-measure) */
 	max-inline-size: var(--nk-measure, none);
+	/* a theme changes the shape here only: the corners of the title follow (a line of 0 needs its unit, 0px) */
+	--nk-callout-radius: 4px;
+	--nk-callout-line: 4px;
+	--nk-callout-radius-start: max(0px, calc(var(--nk-callout-radius) - var(--nk-callout-line)));
 	border: 0;
-	border-inline-start: 4px solid var(--nk-components-line);
-	border-radius: 4px;
-	border-start-start-radius: 2px;
-	border-end-start-radius: 2px;
+	border-inline-start: var(--nk-callout-line) solid var(--nk-components-line);
+	border-radius: var(--nk-callout-radius);
 	/* drawn in the high contrast mode of Windows only, which removes the colours */
 	outline: 1px solid transparent;
 	outline-offset: -1px;
@@ -26,14 +28,18 @@
 	align-items: center;
 	gap: 0.6em;
 	padding: 0.35em 0.9em;
-	border-start-end-radius: 4px;
-	border-end-end-radius: 4px;
+	/* on the side of the line, the corner left inside it: without a line, that of the callout */
+	border-start-start-radius: var(--nk-callout-radius-start);
+	border-end-start-radius: var(--nk-callout-radius-start);
+	border-start-end-radius: var(--nk-callout-radius);
+	border-end-end-radius: var(--nk-callout-radius);
 	background: var(--nk-components-head, color-mix(in srgb, var(--nk-components-hue) 15%, var(--tpc-tiddler-background)));
 	color: var(--tpc-nk-tint-tx, inherit);
 	font-weight: 700;
 }
 /* Square corners towards the content: open, or not foldable */
 :not(details:not([open])) > .nk-callout-head:not(:last-child) {
+	border-end-start-radius: 0;
 	border-end-end-radius: 0;
 }
 .nk-callout-icon {
@@ -69,8 +75,9 @@
 	flex: none;
 	padding: 0.6em;
 }
-.nk-callout-untitled > .nk-callout-head:not(:last-child) {
-	border-radius: 0;
+.nk-callout.nk-callout-untitled > .nk-callout-head:not(:last-child) {
+	border-end-start-radius: var(--nk-callout-radius-start);
+	border-start-end-radius: 0;
 }
 /* the icon is laid in a line of text, level with the first line of the content */
 .nk-callout-untitled .nk-callout-icon {

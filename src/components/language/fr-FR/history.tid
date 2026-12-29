@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.18.1'' (2026-12-29) -- Les quatre coins d’un callout ont le même arrondi : ceux de gauche étaient presque droits.
 * ''0.18.0'' (2026-12-29) -- Nouvelle classe `thead-strong` : un tableau ordinaire, sans couleur, mais plus marqué, plus foncé en mode clair et plus clair en mode sombre. Elle remplace `thead-dark` et `thead-light`, supprimées : un tableau qui les emploie redevient ordinaire.
 * ''0.17.0'' (2026-12-29) -- `thead-dark` et `thead-light` rendent tout le tableau noir ou blanc, en mode clair comme en mode sombre ; elles ne changeaient que les en-têtes. Dans un tableau coloré, les en-têtes ressortent davantage, et le total prend aussi la couleur. Avec un thème qui dessine une icône après les liens, comme Bristol, Folio et Kern, l’icône est prise dans le texte sélectionné ; elle n’est pas copiée.
 * ''0.16.0'' (2026-12-29) -- `ex` prend les guillemets de la langue du wiki dans 20 langues de plus, l’allemand ou l’espagnol par exemple ; c’étaient ceux de l’anglais partout sauf en français. La classe `table-rounded-5`, trop arrondie, est supprimée.
