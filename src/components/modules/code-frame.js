@@ -395,7 +395,7 @@ function breakPaths(code) {
 		walker = document.createTreeWalker(code,4 /* texts */),
 		texts = [];
 	while(walker.nextNode()) {
-		if(/[^\s\\\/]*[\\\/][^\s\\\/]+[\\\/]\S/.test(walker.currentNode.data)) {
+		if(/[^\s\\/]*[\\/][^\s\\/]+[\\/]\S/.test(walker.currentNode.data)) {
 			texts.push(walker.currentNode);
 		}
 	}
@@ -407,7 +407,7 @@ function breakPaths(code) {
 		var fragment = document.createDocumentFragment();
 		parts.forEach(function(part,index) {
 			// The words of 20 characters or more are at the odd places
-			(index % 2 && (part.match(/[\\\/]/g) || []).length > 1 ? part.match(/[^\\\/]*[\\\/]+|[^\\\/]+$/g) : [part]).forEach(function(piece,rank) {
+			(index % 2 && (part.match(/[\\/]/g) || []).length > 1 ? part.match(/[^\\/]*[\\/]+|[^\\/]+$/g) : [part]).forEach(function(piece,rank) {
 				if(rank) {
 					fragment.appendChild(document.createElement("wbr"));
 				}

@@ -33,7 +33,7 @@ function getArticleName(url) {
 	}
 	try {
 		return decode(match[1]) + (match[2] ? " § " + decode(match[2]) : "");
-	} catch(e) {
+	} catch(_e) {
 		return undefined;
 	}
 }

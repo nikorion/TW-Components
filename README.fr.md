@@ -72,6 +72,7 @@ Clonez [tw-dev](https://github.com/nikorion/tw-dev) à côté de ce dépôt : l
 
 ```sh
 pnpm install
+pnpm lint     # contrôle les modules JavaScript
 pnpm dev      # wiki de dev avec rechargement à chaud ; l'URL s'affiche au démarrage
 pnpm build    # dist/TW-Components-Plugin.json et docs/ (wiki de démo)
 ```
