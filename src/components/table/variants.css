@@ -155,7 +155,8 @@ table.thead-secondary {
 }
 /* The ordinary table, whole, with no tint, but stronger: darker in light mode, lighter in dark mode (choice of the user,
    2026-12-29). A palette may give its own greys. Without them, more of the text in the ground of the note. The text has
-   the colour that goes with the ground (--nk-table-ink): so do the links, and a theme can read it. The rows keep their
+   the colour that goes with the ground (--nk-table-ink), and a theme can read it. The links of the rows and of the total
+   keep their own colour (request of the user, 2026-12-29). The rows keep their
    ground with table-bordered, table-lines and table-borderless, or nothing would tell this table from the others. */
 table.thead-strong {
 	--nk-table-ink: var(--tpc-nk-thead-strong-tx, var(--tpc-foreground));
@@ -163,7 +164,6 @@ table.thead-strong {
 	--nk-table-rows: var(--tpc-nk-thead-strong-row, color-mix(in srgb, var(--tpc-foreground) 10%, var(--tpc-tiddler-background)));
 	--nk-table-foot: var(--tpc-nk-thead-strong-foot, color-mix(in srgb, var(--tpc-foreground) 14%, var(--tpc-tiddler-background)));
 	--nk-thead-tx: var(--nk-table-ink);
-	--nk-thead-link: currentColor;
 	--nk-table-edge: color-mix(in srgb, var(--nk-table-ink) 25%, var(--nk-table-rows));
 	--nk-thead-edge: var(--nk-table-edge);
 }
@@ -174,16 +174,12 @@ table.thead-strong > :is(tbody, tfoot) > tr > td {
 table.thead-strong > tfoot > tr > td {
 	background-color: var(--nk-table-foot);
 }
-html table.thead-strong > :is(tbody, tfoot) > tr > td a:is(.tc-tiddlylink, .tc-tiddlylink-external):is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
-	color: var(--nk-thead-link);
-}
 :where(table.thead-strong > :is(tbody, tfoot) > tr > td) svg:where(:not([fill="none"])) {
 	fill: currentColor;
 }
 /* What brings its own ground into a cell takes back the colours of the note */
 table.thead-strong td :is(.nk-callout, .nk-card, pre, table:not(.thead-strong)) {
 	--nk-table-ink: initial;
-	--nk-thead-link: initial;
 	color: var(--tpc-foreground);
 }
 table[class*="thead-"] > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {

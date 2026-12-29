@@ -89,7 +89,7 @@ Each component has its own folder in `src/components/`, with its procedure and i
 
 **Code block**: its JavaScript is in `modules/`. `code-rule.js` reads the three backquotes, in place of the rule of the core; `code-block.widget.js` puts a frame around the block that the core and Highlight make; `code-tabs.widget.js` draws the tabs. Outside a browser, only the block of the core is drawn: TiddlyWiki reads its stylesheets through the same widget.
 
-**Selected links**: `modules/selected-links.js` gives the class `nk-link-selected` to each link whose end is in the selected text. A theme can then colour its icon, which the browsers leave out of the selection.
+**Selected links**: `modules/selected-links.js` gives the class `nk-link-selected` to each link whose end is in the selected text. A theme can then colour its icon, which the browsers leave out of the selection. It also gives `nk-code-selected-start` and `nk-code-selected-end` to each inline code whose start or end is selected, for the room a theme leaves in its frame.
 
 **Follow TiddlyWiki**: at each new version, compare `snippets/stamp-dropdown.tid`, `modules/code-rule.js` and `tabs/tab-link.tid` with the originals. They replace a tiddler, a rule and a macro (`tabs-tab`) of the core, which has no hook for this.
 

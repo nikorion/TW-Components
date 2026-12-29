@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.18.2'' (2026-12-29) -- `thead-strong` tables: the links of the rows and of the total keep their colour. A theme can also colour the room it leaves in the frame of a selected code.
 * ''0.18.1'' (2026-12-29) -- The four corners of a callout are rounded alike: those on the left were nearly square.
 * ''0.18.0'' (2026-12-29) -- New class `thead-strong`: an ordinary table, with no colour, but stronger, darker in light mode and lighter in dark mode. It replaces `thead-dark` and `thead-light`, removed: a table that uses them is an ordinary one again.
 * ''0.17.0'' (2026-12-29) -- `thead-dark` and `thead-light` make the whole table black or white, in light and in dark mode; they changed the headings only. In a coloured table, the headings stand out more, and the total takes the colour too. With a theme that draws an icon after the links, like Bristol, Folio and Kern, the icon is in the selected text too; it is not copied.

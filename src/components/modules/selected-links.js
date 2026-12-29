@@ -3,11 +3,14 @@ title: $:/plugins/nikorion/components/modules/selected-links.js
 type: application/javascript
 module-type: startup
 
-Marks the links whose end is within the text selected with the mouse or the keyboard: class nk-link-selected
+Marks what the browsers leave out of the text selected with the mouse or the keyboard:
+- the links whose end is selected: class nk-link-selected
+- the inline codes whose start or end is selected: classes nk-code-selected-start and nk-code-selected-end
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
-the icon is still no part of what is copied. Without this module, the hole stays, and nothing else.
+the icon is still no part of what is copied. The same goes for the room a theme leaves in the frame of a code.
+Without this module, the holes stay, and nothing else.
 
 \*/
 
@@ -20,42 +23,52 @@ exports.platforms = ["browser"];
 exports.after = ["render"];
 exports.synchronous = true;
 
-const CLASS = "nk-link-selected", LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external";
+const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > code",
+	// Class, elements, which end of them must be selected
+	MARKS = [
+		["nk-link-selected",LINKS,"end"],
+		["nk-code-selected-start",CODES,"start"],
+		["nk-code-selected-end",CODES,"end"]
+	];
 
-/* The links that end within a range */
-function linksIn(range) {
+/* The elements with an end within a range. Not those of an editor, which redraws its own */
+function elementsIn(range,selector,end) {
 	const node = range.commonAncestorContainer,
 		root = node.nodeType === 1 ? node : node.parentElement;
 	if(!root) {
 		return [];
 	}
-	// The selection may lie within one link, up to its end
-	const around = root.closest(LINKS),
-		links = Array.from(root.querySelectorAll(LINKS));
+	// The selection may lie within one element, up to its end
+	const around = root.closest(selector),
+		elements = Array.from(root.querySelectorAll(selector));
 	if(around) {
-		links.push(around);
+		elements.push(around);
 	}
-	return links.filter((link) => range.comparePoint(link,link.childNodes.length) === 0);
+	return elements.filter((element) => !element.isContentEditable && range.comparePoint(element,end === "start" ? 0 : element.childNodes.length) === 0);
 }
 
 exports.startup = function() {
-	let marked = new Set(), waiting = false;
+	const marked = MARKS.map(() => new Set());
+	let waiting = false;
 	const update = function() {
 		waiting = false;
-		const selection = document.getSelection(), found = new Set();
-		if(selection && !selection.isCollapsed) {
-			// Firefox may have several ranges
-			for(let i = 0; i < selection.rangeCount; i++) {
-				linksIn(selection.getRangeAt(i)).forEach((link) => found.add(link));
+		const selection = document.getSelection();
+		MARKS.forEach(([name,selector,end],index) => {
+			const found = new Set();
+			if(selection && !selection.isCollapsed) {
+				// Firefox may have several ranges
+				for(let i = 0; i < selection.rangeCount; i++) {
+					elementsIn(selection.getRangeAt(i),selector,end).forEach((element) => found.add(element));
+				}
 			}
-		}
-		marked.forEach((link) => found.has(link) || link.classList.remove(CLASS));
-		found.forEach((link) => link.classList.add(CLASS));
-		marked = found;
+			marked[index].forEach((element) => found.has(element) || element.classList.remove(name));
+			found.forEach((element) => element.classList.add(name));
+			marked[index] = found;
+		});
 	};
 	document.addEventListener("selectionchange",function() {
 		// Typing moves the cursor, which is a selection too: nothing to do then
-		if(waiting || (!marked.size && document.getSelection().isCollapsed)) {
+		if(waiting || (!marked.some((set) => set.size) && document.getSelection().isCollapsed)) {
 			return;
 		}
 		waiting = true;
