@@ -45,7 +45,7 @@ No colour is written in the stylesheets. They all come from the palette, in this
 1. the keys of the palette, if it has them (those of Bristol, Folio and Kern do): `nk-<kind>-head` for the title of a callout and for a badge, `nk-<kind>-body` for the rest of a callout, `nk-<kind>-line` for the line at its start, `nk-<kind>-icon` for the icon;
 2. otherwise the 4 `stability-*` keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background. The backgrounds of a callout then take a little of the colour, over the background of the note.
 
-The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note. A palette may also give the colour of the text on the title of a callout and on these headings: `nk-tint-tx`, and that of the lines of such a table: `nk-thead-<hue>-line`. `nk-thead-dark` and `nk-thead-light` are the grounds of the two neutral classes; without them, the background of the note goes towards black or white.
+The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note. A palette may also give the colour of the text on the title of a callout and on these headings: `nk-tint-tx`, and that of the lines of such a table: `nk-thead-<hue>-line`. `nk-thead-dark` and `nk-thead-light` are the grounds of the headings of the black table and of the white one; with `-row`, `-foot` and `-tx` after the name, those of the rows and of the total, and the text. Without them, the table has a black and a white of its own.
 
 A code block takes the colours of the official Highlight plugin, or of the theme. `nk-code-mark` is the background of the marked lines.
 
@@ -87,6 +87,8 @@ Each component has its own folder in `src/components/`, with its procedure and i
 **Add a type of callout**: create a tiddler in `callout/types/`, with the icon as its text, and its name in the `callout.multids` file of each language. Its `kind` field names its colour: one that exists, or a new one to add to `styles/kinds.css`.
 
 **Code block**: its JavaScript is in `modules/`. `code-rule.js` reads the three backquotes, in place of the rule of the core; `code-block.widget.js` puts a frame around the block that the core and Highlight make; `code-tabs.widget.js` draws the tabs. Outside a browser, only the block of the core is drawn: TiddlyWiki reads its stylesheets through the same widget.
+
+**Selected links**: `modules/selected-links.js` gives the class `nk-link-selected` to each link whose end is in the selected text. A theme can then colour its icon, which the browsers leave out of the selection.
 
 **Follow TiddlyWiki**: at each new version, compare `snippets/stamp-dropdown.tid`, `modules/code-rule.js` and `tabs/tab-link.tid` with the originals. They replace a tiddler, a rule and a macro (`tabs-tab`) of the core, which has no hook for this.
 

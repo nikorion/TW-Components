@@ -45,7 +45,7 @@ Aucune couleur n’est écrite dans les feuilles de style. Elles viennent toutes
 1. les clés de la palette, si elle les a (c’est le cas de celles de Bristol, de Folio et de Kern) : `nk-<genre>-head` pour le titre d’un callout et pour un badge, `nk-<genre>-body` pour le reste d’un callout, `nk-<genre>-line` pour le filet à son début, `nk-<genre>-icon` pour l’icône ;
 2. sinon, les 4 clés `stability-*` de TiddlyWiki, seules ou par deux, mélangées à la couleur du texte. Sans ce mélange, certaines se voient mal sur un fond sombre. Les fonds d’un callout prennent alors un peu de la couleur, sur le fond de la note.
 
-Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`, et celle des traits d’un tel tableau : `nk-thead-<teinte>-line`. `nk-thead-dark` et `nk-thead-light` sont les fonds des deux classes neutres ; sans elles, le fond de la note tire vers le noir ou le blanc.
+Les teintes des en-têtes suivent le même ordre : `nk-thead-<teinte>`, si la palette la fournit, sinon un peu des couleurs ci-dessus sur le fond de la note. Une palette peut aussi donner la couleur du texte sur le titre d’un callout et sur ces en-têtes : `nk-tint-tx`, et celle des traits d’un tel tableau : `nk-thead-<teinte>-line`. `nk-thead-dark` et `nk-thead-light` sont les fonds des en-têtes du tableau noir et du tableau blanc ; avec `-row`, `-foot` et `-tx` après le nom, ceux des lignes et du total, et le texte. Sans elles, le tableau a son propre noir et son propre blanc.
 
 Un bloc de code prend les couleurs du plugin officiel Highlight, ou celles du thème. `nk-code-mark` est le fond des lignes mises en valeur.
 
@@ -87,6 +87,8 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 **Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
 
 **Bloc de code** : son JavaScript est dans `modules/`. `code-rule.js` lit les trois accents graves, à la place de la règle du cœur ; `code-block.widget.js` met un cadre autour du bloc que font le cœur et Highlight ; `code-tabs.widget.js` dessine les onglets. Hors d’un navigateur, seul le bloc du cœur est dessiné : TiddlyWiki lit ses feuilles de style par le même widget.
+
+**Liens sélectionnés** : `modules/selected-links.js` donne la classe `nk-link-selected` à chaque lien dont la fin est dans le texte sélectionné. Un thème peut alors colorer son icône, que les navigateurs laissent hors de la sélection.
 
 **Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
 

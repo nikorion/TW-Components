@@ -20,7 +20,7 @@ table.table-caption-top caption {
 table.table-striped-row tr:nth-child(even) td,
 table.table-striped-col tbody tr td:nth-child(odd) {
 	background-color: var(--nk-table-rows, transparent);
-	--nk-row-tint: color-mix(in srgb, var(--tpc-foreground) 5%, transparent);
+	--nk-row-tint: color-mix(in srgb, var(--nk-table-ink, var(--tpc-foreground)) 5%, transparent);
 	background-image: linear-gradient(var(--nk-row-tint), var(--nk-row-tint));
 }
 table:is(.table-hover, .table-hover-yellow, .table-hover-cyan) tbody tr:hover {
@@ -28,7 +28,7 @@ table:is(.table-hover, .table-hover-yellow, .table-hover-cyan) tbody tr:hover {
 	color: inherit;
 }
 table:is(.table-hover, .table-hover-yellow, .table-hover-cyan) tbody tr:hover > td {
-	--nk-row-tint: color-mix(in srgb, var(--tpc-foreground) 10%, transparent);
+	--nk-row-tint: color-mix(in srgb, var(--nk-table-ink, var(--tpc-foreground)) 10%, transparent);
 	background-image: linear-gradient(var(--nk-row-tint), var(--nk-row-tint));
 }
 table.table-hover-yellow tbody tr:hover > td {
@@ -140,28 +140,67 @@ table.thead-magenta {
 table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) {
 	--nk-table-tint: color-mix(in srgb, var(--nk-thead) 38%, var(--tpc-tiddler-background));
 	--nk-table-edge: color-mix(in srgb, var(--nk-thead-hue) 35%, var(--tpc-tiddler-background));
+	--nk-thead-strong: color-mix(in srgb, var(--nk-thead-hue) 10%, var(--nk-thead));
+}
+/* The header stands out most, a landmark to read the columns by, then the total, which has the plain tint (choice of
+   the user, 2026-12-29, on a board). The hue is deeper than the tint in light mode and lighter in dark mode, where a
+   lighter colour looks brighter: the same mix serves both. */
+table[class*="thead-"]:not(.thead-secondary, .thead-dark, .thead-light) > tfoot > tr > td {
+	background-color: var(--nk-thead);
 }
 /* Neutral: the header of an ordinary table */
 table.thead-secondary {
 	--nk-thead: var(--tpc-table-header-background);
 	--nk-thead-tx: var(--tpc-foreground);
 }
-/* The darkest and the lightest of the two, in both modes (choice of the user, 2026-12-28, on a board): the ground of the
-   tiddler towards black, or towards white, so thead-light has none on a white paper. A palette may give its own greys. */
+/* A black table and a white one, whole, in light and in dark mode (choice of the user, 2026-12-29, on a board; only their
+   header before). A palette may give its own black and white. The text has the colour that goes with the ground
+   (--nk-table-ink): so do the links, and a theme can read it. The rows keep their ground with table-bordered,
+   table-lines and table-borderless, or their text would not stay legible. */
 table.thead-dark {
-	--nk-thead: var(--tpc-nk-thead-dark, color-mix(in srgb, #000 20%, var(--tpc-tiddler-background)));
-	--nk-thead-tx: var(--tpc-foreground);
+	--nk-table-ink: var(--tpc-nk-thead-dark-tx, #fff);
+	--nk-thead: var(--tpc-nk-thead-dark, #151515);
+	--nk-table-rows: var(--tpc-nk-thead-dark-row, #262626);
+	--nk-table-foot: var(--tpc-nk-thead-dark-foot, #3a3a3a);
 }
 table.thead-light {
-	--nk-thead: var(--tpc-nk-thead-light, color-mix(in srgb, #fff 18%, var(--tpc-tiddler-background)));
+	--nk-table-ink: var(--tpc-nk-thead-light-tx, #262626);
+	--nk-thead: var(--tpc-nk-thead-light, #e7e7e7);
+	--nk-table-rows: var(--tpc-nk-thead-light-row, #fff);
+	--nk-table-foot: var(--tpc-nk-thead-light-foot, #f4f4f4);
+}
+table:is(.thead-dark, .thead-light) {
+	--nk-thead-tx: var(--nk-table-ink);
+	--nk-thead-link: currentColor;
+	--nk-table-edge: color-mix(in srgb, var(--nk-table-ink) 25%, var(--nk-table-rows));
+	--nk-thead-edge: var(--nk-table-edge);
+}
+table:is(.thead-dark, .thead-light) > :is(tbody, tfoot) > tr > td {
+	background-color: var(--nk-table-rows);
+	color: var(--nk-table-ink);
+}
+table:is(.thead-dark, .thead-light) > tfoot > tr > td {
+	background-color: var(--nk-table-foot);
+}
+html table:is(.thead-dark, .thead-light) > :is(tbody, tfoot) > tr > td a:is(.tc-tiddlylink, .tc-tiddlylink-external):is(:link, :visited, :hover, :not([href])):not(.tc-btn-invisible) {
+	color: var(--nk-thead-link);
+}
+:where(table:is(.thead-dark, .thead-light) > :is(tbody, tfoot) > tr > td) svg:where(:not([fill="none"])) {
+	fill: currentColor;
+}
+/* What brings its own ground into a cell takes back the colours of the note */
+table:is(.thead-dark, .thead-light) td :is(.nk-callout, .nk-card, pre, table:not(.thead-dark, .thead-light)) {
+	--nk-table-ink: initial;
+	--nk-thead-link: initial;
+	color: var(--tpc-foreground);
 }
 table[class*="thead-"] > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
-	background-color: var(--nk-thead, var(--tpc-table-header-background));
+	background-color: var(--nk-thead-strong, var(--nk-thead, var(--tpc-table-header-background)));
 	color: var(--nk-thead-tx, var(--tpc-nk-tint-tx, var(--tpc-foreground)));
 }
-/* Their links and icons keep the colours of the note: Shiraz writes them in white. On the dark and the light one, too grey
-   for these colours to stay legible, the colour of the text; a theme that colours these links reads --nk-thead-link */
-table:is(.thead-dark, .thead-light) > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
+/* Their links have the colour of the text: on these grounds, those of the note would not stay legible. A theme that
+   colours these links reads --nk-thead-link */
+table[class*="thead-"] > :is(thead, tbody, tfoot) > tr > :is(thead > tr > td, th) {
 	--nk-thead-link: currentColor;
 }
 table[class*="thead-"] th a.tc-tiddlylink {

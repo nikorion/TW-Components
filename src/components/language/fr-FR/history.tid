@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.17.0'' (2026-12-29) -- `thead-dark` et `thead-light` rendent tout le tableau noir ou blanc, en mode clair comme en mode sombre ; elles ne changeaient que les en-têtes. Dans un tableau coloré, les en-têtes ressortent davantage, et le total prend aussi la couleur. Avec un thème qui dessine une icône après les liens, comme Bristol, Folio et Kern, l’icône est prise dans le texte sélectionné ; elle n’est pas copiée.
 * ''0.16.0'' (2026-12-29) -- `ex` prend les guillemets de la langue du wiki dans 20 langues de plus, l’allemand ou l’espagnol par exemple ; c’étaient ceux de l’anglais partout sauf en français. La classe `table-rounded-5`, trop arrondie, est supprimée.
 * ''0.15.0'' (2026-12-28) -- `thead-dark` et `thead-light` ont leur propre aspect : le fond le plus sombre et le fond le plus clair, en mode clair comme en mode sombre. Ils ressemblaient aux en-têtes de n’importe quel tableau.
 * ''0.14.1'' (2026-12-27) -- Un callout fermé ne dessine son contenu qu’à sa première ouverture : un long tableau placé dedans ne ralentit plus la frappe. D’ici là, la recherche du navigateur ne trouve pas ce texte. Les badges prennent les couleurs du titre d’un callout.
