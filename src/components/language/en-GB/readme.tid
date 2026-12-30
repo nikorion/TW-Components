@@ -277,6 +277,10 @@ The tint of the headings is yours to choose: it has no meaning. If it matters to
 
 The names of Shiraz and Bootstrap work as well: `thead-primary` is blue, `thead-info` cyan, `thead-success` green, `thead-warning` yellow and `thead-danger` red. `thead-secondary` gives the headings of an ordinary table. `thead-strong` makes an ordinary table stronger, with no colour: darker in light mode, lighter in dark mode.
 
+!!! Where the text of a cell is cut
+
+In every table, a date or a name with a digit stays on one line: `2026-12-30`, `backup-2026.log`. Beyond 40 characters, it can be cut. A path or an address can be cut after each of its slashes. Ordinary compound words can still be cut after their hyphen.
+
 !! Tabs
 
 In the tabs made by `<<tabs>>`, a link beside the selected tab opens the tiddler that the tab shows. There is nothing to write: it is there for every set of tabs, those of the sidebar and of the control panel included.

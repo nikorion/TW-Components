@@ -3,6 +3,11 @@
    here: they come from the palette. Selectors start with "table" to win over the copies of these classes
    in Shiraz and TW-Dynamic-Table, whatever the order of the stylesheets. */
 
+/* A date, or a name with a digit, never cut at its hyphens (modules/table-breaks.js) */
+.nk-nobreak {
+	white-space: nowrap;
+}
+
 table.table-tight {
 	font-size: 0.8em;
 }

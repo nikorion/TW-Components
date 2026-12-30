@@ -89,6 +89,8 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 **Bloc de code** : son JavaScript est dans `modules/`. `code-rule.js` lit les trois accents graves, à la place de la règle du cœur ; `code-block.widget.js` met un cadre autour du bloc que font le cœur et Highlight ; `code-tabs.widget.js` dessine les onglets. Hors d’un navigateur, seul le bloc du cœur est dessiné : TiddlyWiki lit ses feuilles de style par le même widget.
 
+**Retours à la ligne dans les tableaux** : `modules/table-breaks.js` étend le widget de texte. Dans une case, il entoure chaque date ou nom avec un chiffre d’un élément `nk-nobreak`, et place un `<wbr>` après les barres obliques d’un chemin. TiddlyWiki 5.5.0 apporte un point d’extension pour cela, `th-rendering-text`.
+
 **Liens sélectionnés** : `modules/selected-links.js` donne la classe `nk-link-selected` à chaque lien dont la fin est dans le texte sélectionné. Un thème peut alors colorer son icône, que les navigateurs laissent hors de la sélection. Il donne aussi `nk-code-selected-start` et `nk-code-selected-end` à chaque code en ligne dont le début ou la fin est sélectionné, pour l’espace qu’un thème laisse dans son cadre.
 
 **Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
