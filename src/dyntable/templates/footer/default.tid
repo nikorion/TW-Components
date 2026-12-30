@@ -14,7 +14,7 @@ type: text/vnd.tiddlywiki
 					tipName={{{ [function[dyntable-lingo-value],[Tables/FooterName/],<val>] }}}
       tipDesc={{{ [function[dyntable-lingo-value],[Tables/FooterDesc/],<val>] }}} >
 				<%if [<label>!match<val>] %>
-					<span class="nk-dyntable-footer-label"><$text text=<<label>>/><<dyntable-lingo "Tables/Footer/LabelSuffix">><span class="nk-dyntable-footer-tip"><strong><$text text=<<tipName>>/></strong><br><$text text=<<tipDesc>>/></span></span>
+					<span class="nk-dyntable-footer-label" tabindex="0"><$text text=<<label>>/><<dyntable-lingo "Tables/Footer/LabelSuffix">><span class="nk-dyntable-footer-tip"><strong><$text text=<<tipName>>/></strong><br><$text text=<<tipDesc>>/></span></span>
 				<%else%>
 					<$transclude tiddler=<<stateTableFooter>> index=<<idx>> mode="inline" />
 				<%endif%>

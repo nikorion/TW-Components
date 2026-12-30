@@ -50,7 +50,7 @@ Le caption ne change que l’affichage : le lien ouvre toujours l’enregistrem
 |`min` |Min. |plus petite valeur |
 |`max` |Max. |plus grande valeur |
 
-Les libellés s’affichent en serif gras suivis de deux-points (précédés d’une espace insécable en français). Survoler un libellé affiche une infobulle avec le nom complet, puis à la ligne une brève description du calcul.
+Les libellés s’affichent en serif gras suivis de deux-points (précédés d’une espace insécable en français). Survoler ou toucher un libellé affiche une infobulle avec le nom complet, puis à la ligne une brève description du calcul.
 
 <<<
 `<<dyntable filter:"[tag[Demo Task]]" fields:"title priority" footer:"sum average:1 max">>`

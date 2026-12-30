@@ -22,6 +22,10 @@ type: text/vnd.tiddlywiki
 		<$text text=<<column-label>>/>
 	</$button>
 <%endif%>
+<%if [<column-hint>!is[blank]] %>
+<span class="nk-dyntable-hint" tabindex="0">{{$:/core/images/info-button}}</span><span class="nk-dyntable-hint-text"><$text text=<<column-hint>>/></span>
+<%endif%>
 </th>
 <!-- the caption is the localised column label (column-label, procedures/nk-dyntable-helper);
-  sorting still keys on the raw field/index name (currentColumn); its tooltip is the column hint, if any -->
+  sorting still keys on the raw field/index name (currentColumn); its tooltip is the column hint, if any,
+  which a button of its own gives on a touch screen (styles/nk-dyntable.css): touching the heading sorts -->

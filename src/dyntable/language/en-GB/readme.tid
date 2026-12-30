@@ -50,7 +50,7 @@ The caption only changes what is shown: the link still opens the record, the col
 |`min` |Min. |smallest value |
 |`max` |Max. |largest value |
 
-Labels are shown in bold serif followed by a colon (non-breaking space before it in French). Hovering a label shows a tooltip with the full name, then a short description of the calculation on a new line.
+Labels are shown in bold serif followed by a colon (non-breaking space before it in French). Hovering, touching or focusing a label shows a tooltip with the full name, then a short description of the calculation on a new line.
 
 <<<
 `<<dyntable filter:"[tag[Demo Task]]" fields:"title priority" footer:"sum average:1 max">>`

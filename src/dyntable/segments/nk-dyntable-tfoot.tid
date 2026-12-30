@@ -20,7 +20,7 @@ type: text/vnd.tiddlywiki
 <tr>
 <$list filter="[function[visible-columns]]" variable=currentColumn>
 <%if [function[visible-columns]first[]match<currentColumn>] %>
-<td colspan=<<lead>>><span class="nk-dyntable-footer-label"><$text text=<<label>>/><<dyntable-lingo "Tables/Footer/LabelSuffix">><span class="nk-dyntable-footer-tip"><strong><$text text=<<tipName>>/></strong><br><$text text=<<tipDesc>>/></span></span></td>
+<td colspan=<<lead>>><span class="nk-dyntable-footer-label" tabindex="0"><$text text=<<label>>/><<dyntable-lingo "Tables/Footer/LabelSuffix">><span class="nk-dyntable-footer-tip"><strong><$text text=<<tipName>>/></strong><br><$text text=<<tipDesc>>/></span></span></td>
 <%elseif [enlist<leadCols>match<currentColumn>] %>
 <%else%>
 <td>
