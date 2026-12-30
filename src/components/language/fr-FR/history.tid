@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''0.19.0'' (2026-12-30) -- Le réglage du système affiché en premier est supprimé : un bloc de code à onglets s’ouvre sur le premier. Un clic sur un onglet change toujours tous les blocs, jusqu’au rechargement du wiki.
 * ''0.18.2'' (2026-12-29) -- Tableaux `thead-strong` : les liens des lignes et du total gardent leur couleur. Un thème peut aussi colorer l’espace qu’il laisse dans le cadre d’un code sélectionné.
 * ''0.18.1'' (2026-12-29) -- Les quatre coins d’un callout ont le même arrondi : ceux de gauche étaient presque droits.
 * ''0.18.0'' (2026-12-29) -- Nouvelle classe `thead-strong` : un tableau ordinaire, sans couleur, mais plus marqué, plus foncé en mode clair et plus clair en mode sombre. Elle remplace `thead-dark` et `thead-light`, supprimées : un tableau qui les emploie redevient ordinaire.

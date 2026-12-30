@@ -158,7 +158,7 @@ const total = notes.length;
 |a chip |compiled language |`c`, `cpp`, `cs`, `java`, `go`, `rs`, `swift`, `glsl`… |
 |angle brackets, `<>` |tags, styles, data, settings, and any other |`html`, `xml`, `css`, `md`, `tex`, `json`, `yaml`, `ini`, `nginx`… |
 
-''Tabs.'' Blocks that follow one another, each with a system, become one block with a tab for each. Choose a system in one of them: all the blocks that have it show it too, until you reload the wiki. //Control Panel → Settings → Components// sets the system to start with.
+''Tabs.'' Blocks that follow one another, each with a system, become one block with a tab for each. Choose a system in one of them: all the blocks that have it show it too, until you reload the wiki. It starts with the first tab.
 
 A block without a language has no heading: the button stands at its right. A block is as wide as the text around it, and wider if its code needs it.
 

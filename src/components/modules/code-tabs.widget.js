@@ -5,7 +5,7 @@ module-type: widget
 
 <$codetabs>, made by the rule of the code blocks (code-rule.js) for blocks that follow one another, each with a system:
 one frame, a tab for each system. A system chosen in one block is shown by all the blocks that have it, and stays
-the choice until another one; the setting of the plugin gives the one to start with.
+the choice until another one or the reload of the wiki; the first tab to start with.
 
 Tabs of the WAI-ARIA pattern: arrows, Home and End; the tab shown is the only one in the Tab order.
 
@@ -17,8 +17,7 @@ var Widget = require("$:/core/modules/widgets/widget.js").widget,
 	frame = require("$:/plugins/nikorion/components/modules/code-frame.js");
 
 // The systems chosen, the last one first, in the list field
-var CHOICE = "$:/state/nikorion/components/code-systems",
-	DEFAULT = "$:/config/nikorion/components/code/system";
+var CHOICE = "$:/state/nikorion/components/code-systems";
 
 var CodeTabsWidget = function(parseTreeNode,options) {
 	this.initialise(parseTreeNode,options);
@@ -111,7 +110,7 @@ CodeTabsWidget.prototype.render = function(parent,nextSibling) {
 	this.domNodes.push(root);
 };
 
-/* The block to show: the last system chosen that this block has, else the one of the settings, else the first */
+/* The block to show: the last system chosen that this block has, else the first */
 CodeTabsWidget.prototype.findShown = function() {
 	var key = function(text) {
 			return (text || "").trim().toLowerCase();
@@ -120,7 +119,6 @@ CodeTabsWidget.prototype.findShown = function() {
 			return key(block.system);
 		}),
 		choices = this.wiki.getTiddlerList(CHOICE).map(key),
-		preferred = key(this.wiki.getTiddlerText(DEFAULT,"")),
 		i, index;
 	for(i = 0; i < choices.length; i++) {
 		if(systems[this.shown] === choices[i]) {
@@ -129,18 +127,6 @@ CodeTabsWidget.prototype.findShown = function() {
 		index = systems.indexOf(choices[i]);
 		if(index !== -1) {
 			return index;
-		}
-	}
-	if(preferred) {
-		index = systems.indexOf(preferred);
-		if(index !== -1) {
-			return index;
-		}
-		// "Linux" also finds "Linux and macOS"
-		for(i = 0; i < systems.length; i++) {
-			if(systems[i].indexOf(preferred) !== -1) {
-				return i;
-			}
 		}
 	}
 	return 0;
@@ -176,7 +162,7 @@ CodeTabsWidget.prototype.refresh = function(changedTiddlers) {
 		this.refreshSelf();
 		return true;
 	}
-	if(this.tabs && (changedTiddlers[CHOICE] || changedTiddlers[DEFAULT])) {
+	if(this.tabs && changedTiddlers[CHOICE]) {
 		this.show(this.findShown());
 	}
 	return this.tabs ? false : this.refreshChildren(changedTiddlers);

@@ -158,7 +158,7 @@ const total = notes.length;
 |une puce |langage compilé |`c`, `cpp`, `cs`, `java`, `go`, `rs`, `swift`, `glsl`… |
 |des chevrons, `<>` |balises, styles, données, réglages, et tout le reste |`html`, `xml`, `css`, `md`, `tex`, `json`, `yaml`, `ini`, `nginx`… |
 
-''Onglets.'' Des blocs qui se suivent, chacun avec un système, deviennent un seul bloc, avec un onglet par système. Choisissez un système dans l’un d’eux : tous les blocs qui l’ont le montrent aussi, jusqu’au rechargement du wiki. //Panneau de contrôle → Paramètres → Components// fixe le système affiché au départ.
+''Onglets.'' Des blocs qui se suivent, chacun avec un système, deviennent un seul bloc, avec un onglet par système. Choisissez un système dans l’un d’eux : tous les blocs qui l’ont le montrent aussi, jusqu’au rechargement du wiki. Au départ, c’est le premier onglet qui s’affiche.
 
 Un bloc sans langage n’a pas d’en-tête : le bouton se place à sa droite. Un bloc a la largeur du texte qui l’entoure, et s’élargit si son code en a besoin.
 
