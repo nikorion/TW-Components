@@ -157,9 +157,8 @@ button.nk-dyntable-sort-svg > svg { text-shadow: none; fill:#000000; height:10px
 	width:5.5rem;
 	white-space: nowrap;
 }
-/* nk-size column: a number with its unit, aligned on the right to compare sizes at a glance */
+/* nk-size column: a number with its unit, which is not the same in every row: on the left, as every value with a unit */
 .nk-dyntable-size{
-	text-align: right;
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
 }

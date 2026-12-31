@@ -82,9 +82,9 @@ L’éditeur utilisé en mode édition/déplié (simple zone de texte ou éditeu
 
 ! Styliser le tableau (`class=`)
 
-Une colonne qui ne contient que des nombres, avec ou sans unité, ou des dates est à droite avec son titre ; les autres sont à gauche. Une cellule vide, un tiret ou un point d’interrogation ne comptent pas.
+Une colonne qui ne contient que des nombres est à droite avec son titre ; les autres, dates et valeurs avec unité comprises, sont à gauche : écrivez l’unité dans le titre quand toute la colonne a la même. Une cellule vide, un tiret ou un point d’interrogation ne comptent pas.
 
-`class=` de `<<dyntable>>` accepte n’importe quelle classe CSS : les variantes de tableau ci-dessous, une classe du thème ou d’un autre plugin, ou une classe de votre propre feuille de style. [[TW-Components|https://github.com/nikorion/TW-Components]] en apporte deux utiles à un tableau : `text-center` centre les cellules (sauf les colonnes de nombres ou de dates), `w-50` ou `w-100` règle la largeur du tableau.
+`class=` de `<<dyntable>>` accepte n’importe quelle classe CSS : les variantes de tableau ci-dessous, une classe du thème ou d’un autre plugin, ou une classe de votre propre feuille de style. [[TW-Components|https://github.com/nikorion/TW-Components]] en apporte deux utiles à un tableau : `text-center` centre les cellules (sauf les colonnes de nombres), `w-50` ou `w-100` règle la largeur du tableau.
 
 Des variantes spécifiques aux tableaux sont livrées directement dans ce plugin (aucune dépendance), portées depuis `styles/tables.css` de Shiraz :
 

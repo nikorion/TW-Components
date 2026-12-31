@@ -9,7 +9,7 @@ type: text/vnd.tiddlywiki
 .nk-dyntable-container thead th:not(.nk-dyntable-svg) {
 	text-align: inherit;
 }
-/* The columns of numbers and dates, at the end: classes given by procedures/nk-dyntable-align, one per column, counted
+/* The columns of numbers, at the end: classes given by procedures/nk-dyntable-align, one per column, counted
    from the last one. A field being edited follows its column. */
 <$list filter="[range[1,40]]" variable="n">
 .nk-dyntable-container > table.nk-dyntable-end-<$text text=<<n>>/> > :is(thead, tbody, tfoot) > tr:not(.nk-dyntable-page-footer, .nk-dyntable-delete-confirm) > :is(th, td):not(.nk-dyntable-expanded-record):nth-last-child(<$text text=<<n>>/>) { text-align: end; }
