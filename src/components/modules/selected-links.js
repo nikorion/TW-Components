@@ -36,6 +36,26 @@ const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > 
 		["nk-mark-selected-end",HIGHLIGHTS,"end"]
 	];
 
+/* Whether a range holds the first or the last letter of an element. Its letters, not its edges: a selection made with the
+   mouse stops within the element, at the edge of its text, which is not the edge of the element */
+function holdsEnd(range,element,end) {
+	const walker = document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+	let text = null;
+	while(walker.nextNode()) {
+		if(walker.currentNode.length) {
+			text = walker.currentNode;
+			if(end === "start") {
+				break;
+			}
+		}
+	}
+	if(!text) {
+		return range.comparePoint(element,end === "start" ? 0 : element.childNodes.length) === 0;
+	}
+	const from = end === "start" ? 0 : text.length - 1;
+	return range.comparePoint(text,from) === 0 && range.comparePoint(text,from + 1) === 0;
+}
+
 /* The elements with an end within a range. Not those of an editor, which redraws its own */
 function elementsIn(range,selector,end) {
 	const node = range.commonAncestorContainer,
@@ -49,7 +69,7 @@ function elementsIn(range,selector,end) {
 	if(around) {
 		elements.push(around);
 	}
-	return elements.filter((element) => !element.isContentEditable && range.comparePoint(element,end === "start" ? 0 : element.childNodes.length) === 0);
+	return elements.filter((element) => !element.isContentEditable && holdsEnd(range,element,end));
 }
 
 exports.startup = function() {
