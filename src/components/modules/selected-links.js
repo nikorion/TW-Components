@@ -6,10 +6,12 @@ module-type: startup
 Marks what the browsers leave out of the text selected with the mouse or the keyboard:
 - the links whose end is selected: class nk-link-selected
 - the inline codes whose start or end is selected: classes nk-code-selected-start and nk-code-selected-end
+- the highlighted passages, the same way: classes nk-mark-selected-start and nk-mark-selected-end
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
-the icon is still no part of what is copied. The same goes for the room a theme leaves in the frame of a code.
+the icon is still no part of what is copied. The same goes for the room a theme leaves in the frame of a code or at the
+ends of a highlighted passage.
 Without this module, the holes stay, and nothing else.
 
 \*/
@@ -24,11 +26,14 @@ exports.after = ["render"];
 exports.synchronous = true;
 
 const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > code",
+	HIGHLIGHTS = "mark:not(.nk-code-line), .tc-inline-style",
 	// Class, elements, which end of them must be selected
 	MARKS = [
 		["nk-link-selected",LINKS,"end"],
 		["nk-code-selected-start",CODES,"start"],
-		["nk-code-selected-end",CODES,"end"]
+		["nk-code-selected-end",CODES,"end"],
+		["nk-mark-selected-start",HIGHLIGHTS,"start"],
+		["nk-mark-selected-end",HIGHLIGHTS,"end"]
 	];
 
 /* The elements with an end within a range. Not those of an editor, which redraws its own */
