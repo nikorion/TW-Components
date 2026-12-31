@@ -2,6 +2,17 @@ tags: $:/tags/Global
 title: $:/plugins/nikorion/components/table/table
 type: text/vnd.tiddlywiki
 
+<!-- Which columns stand on the right, heading and cells: those that hold only numbers, with or without a unit, or dates.
+  Empty cells, a dash or a question mark do not count. Formulas keep the side their format gives. TW-Dynamic-Table has
+  a copy of the two expressions (procedures/nk-dyntable-align). -->
+\procedure nk-table-figure() ^(?:[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?[$\u20ac\u00a3\u00a5]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:\s?[^\d\s.,:;/\-][^\d\s]{0,7}[23]?)?|\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{1,2}[:h]\d{2}(?::\d{2})?)?|\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|\d{1,2}(?:er|st|nd|rd|th)? [^\d\s]{3,10} \d{4}|[^\d\s]{3,10} \d{1,2}(?:st|nd|rd|th)?, \d{4})$
+\procedure nk-table-no-value() ^\s*[-\u2013\u2014?]?\s*$
+\function nk-table-column-format(col) [enlist:raw<format>nth<col>else[text]]
+\function nk-table-column-values(col) [subfilter<allRows>butfirst<header_row>] :map[<currentTiddler>splitregexp<delimiter>!is[blank]trim[]nth<col>] :filter[!regexp<nk-table-no-value>]
+\function nk-table-is-end-column(col) [function[nk-table-column-values],<col>limit[1]regexp<nk-table-figure>then[yes]] :filter[function[nk-table-column-values],<col>!regexp<nk-table-figure>count[]match[0]] :filter[function[nk-table-column-format],<col>!match[katex]!match[katex-inline]!match[equation]]
+\function nk-table-end-columns() [subfilter<allRows>first[]splitregexp<delimiter>!is[blank]count[]] :map:flat[range<currentTiddler>] :filter[function[nk-table-is-end-column],<currentTiddler>] +[join[ ]]
+\function nk-table-cell-class(col) [enlist<endColumns>match<col>then[nk-table-end]]
+
 \procedure table( tiddler:"", delimiter:",", sortType:"alphanumeric", format:"", caption:"", class:"", header:"yes", stateTiddler:"", id:"", dclass:"nk-table-block" )
 \whitespace trim
 \import [all[tiddlers+shadows]prefix[$:/plugins/nikorion/components/table/formats/]!is[draft]]
@@ -21,6 +32,7 @@ type: text/vnd.tiddlywiki
       dblock = {{{ [<dblock0>splitregexp<dataBlockEndDelimiter>butlast[1]] }}}
       allRows = "[<dblock>splitregexp[\n]!is[blank]]"
       header_row ={{{ [<header>match[yes]then[1]else[0]] }}} >
+<$let endColumns=<<nk-table-end-columns>> >
 
 			<!-- create table -->
 			<table class=<<class>> >
@@ -36,7 +48,7 @@ type: text/vnd.tiddlywiki
 					<thead>
 						<$list filter="[subfilter<allRows>first[]]" variable=row >
 							<tr class="nk-table-header">
-								<$list filter="[<row>splitregexp<delimiter>!is[blank]trim[]]" variable=currentColumn>
+								<$list filter="[<row>splitregexp<delimiter>!is[blank]trim[]]" variable=currentColumn counter=pos>
 									<$transclude $tiddler="$:/plugins/nikorion/components/table/header-template" />
 								</$list>
 						</tr>
@@ -52,7 +64,7 @@ type: text/vnd.tiddlywiki
 						<$list filter=<<mainFilter>> variable=row><!-- parse all other rows -->
 							<tr>
 							<$list filter="[<row>splitregexp<delimiter>!is[blank]trim[]]" variable=entry counter=pos>
-								<td><$transclude $variable={{{ [enlist:raw<format>nth<pos>else[text]] }}} /></td><!-- get the right format procedure name to format output -->
+								<td class={{{ [function[nk-table-cell-class],<pos>] }}}><$transclude $variable={{{ [enlist:raw<format>nth<pos>else[text]] }}} /></td><!-- get the right format procedure name to format output -->
 							</$list>
 							</tr>
 						</$list><!-- end of parse all other rows -->
@@ -60,6 +72,7 @@ type: text/vnd.tiddlywiki
 				</tbody>
 			</table>
 
+</$let><!-- endColumns-->
 </$let><!-- dblock0-->
 </$let><!--     src-->
 \end table

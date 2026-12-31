@@ -3,6 +3,15 @@
 .tc-tiddler-preview-preview p.nk-table-block {
 	display: none;
 }
+/* A heading stands on the same side as its cells, never in the middle (request of the user, 2026-12-30): at the start,
+   or as the class of the table says (text-center); at the end over a column of numbers or dates */
+table thead .nk-table-header th {
+	text-align: inherit;
+}
+table :is(th, td).nk-table-end,
+table thead .nk-table-header th.nk-table-end {
+	text-align: end;
+}
 /* A sort button reads as a heading, not as a link */
 table thead .nk-table-header th button {
 	color: inherit;

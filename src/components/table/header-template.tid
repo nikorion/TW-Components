@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/table/header-template
 type: text/vnd.tiddlywiki
 
-<th>
+<th class={{{ [function[nk-table-cell-class],<pos>] }}}>
 <%if [<tempTableSort>getindex[sortIndex]match<currentColumn>] %><!--if table is sorted based on current column -->
 	<%if [<tempTableSort>getindex[hasnegate]match[false]] %><!--set negate for sort-->
 		<$button setTitle=<<tempTableSort>> setIndex="hasnegate" setTo="true" class="nk-table-sort-svg tc-btn-invisible tc-tiddlylink" >

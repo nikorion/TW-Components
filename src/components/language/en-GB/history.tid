@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''0.21.0'' (2026-12-31) -- `<<table>>`: a heading stands on the same side as its column, no longer in the middle. A column that holds only numbers, with or without a unit, or dates is on the right; the others are on the left.
 * ''0.20.0'' (2026-12-30) -- In a table, a date or a name with a digit, `2026-12-30` or `backup-2026.log`, is no longer cut at its hyphens. A path or an address may be cut after each of its slashes. What you copy does not change. Reload the wiki after the update.
 * ''0.19.0'' (2026-12-30) -- The setting of the system shown first is gone: a code block with tabs opens on its first one. A click on a tab still changes all the blocks, until you reload the wiki.
 * ''0.18.2'' (2026-12-29) -- `thead-strong` tables: the links of the rows and of the total keep their colour. A theme can also colour the room it leaves in the frame of a selected code.

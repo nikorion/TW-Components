@@ -225,6 +225,8 @@ Les lignes s’écrivent dans la note au format CSV : une ligne du tableau par 
 |`stateTiddler` |`01` |un nom différent pour chaque tableau d’une même note, pour les trier séparément |
 |`dclass` |`nk-table-block` |une autre classe pour le bloc |
 
+Une colonne qui ne contient que des nombres, avec ou sans unité, ou des dates est à droite avec son titre ; les autres sont à gauche. Une case vide, un tiret ou un point d’interrogation ne comptent pas.
+
 !!! Formats des colonnes
 
 |!Format |!Affiche |
@@ -261,7 +263,7 @@ Sans classe pour la grille, un tableau a l’aspect prévu par le thème : des 
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |une teinte pâle et mate sur les en-têtes |
 |`table-center` |centre le tableau |
 |`w-25`, `w-50`, `w-75`, `w-100` |largeur du tableau, en part de la note |
-|`text-center` |centre le texte des cases ; marche aussi sur un titre, `!!.text-center Titre` |
+|`text-center` |centre le texte des cases, sauf dans les colonnes de nombres ou de dates de `<<table>>` ; marche aussi sur un titre, `!!.text-center Titre` |
 |`table-tight` |texte plus petit |
 |`table-caption-top` |place la légende au-dessus du tableau |
 |`table-bordered` |un trait autour de chaque case |
