@@ -16,7 +16,7 @@ type: text/vnd.tiddlywiki
       label={{{ [function[dyntable-lingo-value],[Tables/Footer/],<key>else<calc>] }}}
       labelCol={{{ [function[visible-columns]!prefix[nk-]first[]] }}}
       lead={{{ [function[visible-columns]allbefore<labelCol>count[]add[1]] }}}
-      leadCols={{{ [function[visible-columns]allbefore<labelCol>] [<labelCol>] }}}><!-- the label spans the leading action columns (nk-checkbox…) up to the first data column -->
+      leadCols={{{ [function[visible-columns]allbefore:include<labelCol>format:titlelist[]join[ ]] }}}><!-- the label spans the leading action columns (nk-checkbox…) up to the first data column -->
 <tr>
 <$list filter="[function[visible-columns]]" variable=currentColumn>
 <%if [function[visible-columns]first[]match<currentColumn>] %>

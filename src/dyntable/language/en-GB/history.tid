@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/dyntable/language/en-GB/history
 type: text/vnd.tiddlywiki
 
-* ''1.1.0'' (2026-12-31) -- A heading stands on the same side as its column, no longer in the middle. A column that holds only numbers, with or without a unit, or dates is on the right; the others are on the left, tags and colours too.
+* ''1.1.0'' (2026-12-31) -- A heading stands on the same side as its column, no longer in the middle. A column that holds only numbers, with or without a unit, or dates is on the right; the others are on the left, tags and colours too. The totals of the footer stand under their column again when the table starts with several columns of icons.
 * ''1.0.3'' (2026-12-30) -- On a touch screen, a column with a hint has a button beside its heading: touch it to read the hint. The label of a footer row shows its explanation when touched, or reached with the keyboard.
 * ''1.0.2'' (2026-12-27) -- Tables refresh faster: the template of each column is looked up once for the table, no longer in every cell.
 * ''1.0.1'' (2026-12-24) -- The lines between rows, `table-lines` and `table-sides` follow the border colour of the palette (TiddlyWiki 5.4 or later); they were a fixed light grey, too bright on a dark palette.
