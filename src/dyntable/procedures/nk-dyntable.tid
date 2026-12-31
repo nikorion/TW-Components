@@ -31,7 +31,7 @@ type: text/vnd.tiddlywiki
 >
 
 <div data-bs-theme=<<nk-dyntable-color-scheme>> class="nk-dyntable-container" style="max-width:100%;">
-	<table class=<<class>> style="caption-side:top">
+	<table class=<<nk-dyntable-table-class>> style="caption-side:top">
 		<!-- reveal caption and edit button -------------------->
 		<caption style="text-align:left;">
 			<%if [<editButton>match[yes]] %>

@@ -82,7 +82,9 @@ The record editor used in expanded/edit mode (simple text box vs. the main Tiddl
 
 ! Styling the table (`class=`)
 
-`class=` on `<<dyntable>>` takes any CSS class: the table variants below, a class of the theme or of another plugin, or one from your own stylesheet. [[TW-Components|https://github.com/nikorion/TW-Components]] brings two that suit a table: `text-center` centres the cells, `w-50` or `w-100` sets the width of the table.
+A column that holds only numbers, with or without a unit, or dates is on the right with its heading; the others are on the left. An empty cell, a dash or a question mark does not count.
+
+`class=` on `<<dyntable>>` takes any CSS class: the table variants below, a class of the theme or of another plugin, or one from your own stylesheet. [[TW-Components|https://github.com/nikorion/TW-Components]] brings two that suit a table: `text-center` centres the cells (but not the columns of numbers or dates), `w-50` or `w-100` sets the width of the table.
 
 Table-specific variants ship built into this plugin (no dependency), ported from Shiraz's `styles/tables.css`:
 

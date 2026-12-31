@@ -1,0 +1,23 @@
+tags: $:/tags/nk-dyntable/Procedure
+title: $:/plugins/nikorion/dyntable/procedures/nk-dyntable-align
+type: text/vnd.tiddlywiki
+
+<!-- Which columns stand on the right, heading and cells: those that hold only numbers, with or without a unit, or dates,
+  and the computed ones that sort as numbers (nk-size). Empty cells, a dash or a question mark do not count. The title, the tags
+  and the columns set apart from the footer calculations (nk-dyntable-no-calc: codes, not quantities) stay on the left.
+
+  The answer is a list of classes for the table itself, nk-dyntable-end-1 for its last column, nk-dyntable-end-2 for
+  the one before (styles/align): worked out once, not in every cell, and a class that changes while a value is being
+  typed remakes no cell, so that the field keeps the cursor. A variable around the table would remake them all.
+  Counted from the end, for the label of a footer row spans the first columns.
+
+  TW-Components has a copy of the two expressions (table/table). -->
+\procedure nk-dyntable-figure() ^(?:[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?[$\u20ac\u00a3\u00a5]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:\s?[^\d\s.,:;/\-][^\d\s]{0,7}[23]?)?|\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{1,2}[:h]\d{2}(?::\d{2})?)?|\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|\d{1,2}(?:er|st|nd|rd|th)? [^\d\s]{3,10} \d{4}|[^\d\s]{3,10} \d{1,2}(?:st|nd|rd|th)?, \d{4})$
+\procedure nk-dyntable-no-value() ^\s*[-\u2013\u2014?]?\s*$
+\function nk-dyntable-align-values(records,currentColumn) [<dataType>match[field]then<records>enlist-input:raw[]get<currentColumn>!regexp<nk-dyntable-no-value>] [<dataType>match[index]then<records>enlist-input:raw[]getindex<currentColumn>!regexp<nk-dyntable-no-value>]
+\function nk-dyntable-computed-number(currentColumn) [function[nk-dyntable-column-template]get[nk-dyntable-sort-type]match[number]]
+\function nk-dyntable-stored-figures(records,currentColumn) [function[nk-dyntable-align-values],<records>,<currentColumn>limit[1]regexp<nk-dyntable-figure>then[yes]] :filter[function[nk-dyntable-align-values],<records>,<currentColumn>!regexp<nk-dyntable-figure>count[]match[0]] :filter[<currentColumn>!match[title]!match[tags]] :filter[function[nk-dyntable-no-calc]count[]match[0]]
+\function nk-dyntable-is-end-column(records,currentColumn) [function[nk-dyntable-computed-number],<currentColumn>] :else[function[nk-dyntable-stored-figures],<records>,<currentColumn>]
+\function nk-dyntable-end-class(column) [function[visible-columns]allafter:include<column>count[]addprefix[nk-dyntable-end-]]
+\function nk-dyntable-end-columns(records) [function[visible-columns]] :filter[function[nk-dyntable-is-end-column],<records>,<currentTiddler>] :map[function[nk-dyntable-end-class],<currentTiddler>]
+\function nk-dyntable-table-class() [subfilter<inputFilter>format:titlelist[]join[ ]] :map:flat[function[nk-dyntable-end-columns],<currentTiddler>] =[<class>!is[blank]] +[join[ ]]
