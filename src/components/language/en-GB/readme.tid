@@ -225,7 +225,7 @@ The rows are written in the note as CSV, one row per line and commas between the
 |`stateTiddler` |`01` |a different name for each table of the same note, so that they sort apart |
 |`dclass` |`nk-table-block` |another class for the block |
 
-A column that holds only numbers, with or without a unit, or dates is on the right with its heading; the others are on the left. An empty cell, a dash or a question mark does not count.
+A column that holds only numbers is on the right with its heading; the others, dates and values with a unit included, are on the left: write the unit in the heading when it is the same for the whole column. An empty cell, a dash or a question mark does not count.
 
 !!! Formats of the columns
 
@@ -263,7 +263,7 @@ Without a class for the grid, a table has the look of the theme: lines with Vani
 |`thead-red`, `-orange`, `-yellow`, `-green`, `-cyan`, `-blue`, `-purple`, `-magenta` |a pale, matt tint on the headings |
 |`table-center` |centres the table |
 |`w-25`, `w-50`, `w-75`, `w-100` |width of the table, in part of the note |
-|`text-center` |centres the text of the cells, except in the columns of numbers or dates of `<<table>>`; also works on a heading, `!!.text-center Title` |
+|`text-center` |centres the text of the cells, except in the columns of numbers of `<<table>>`; also works on a heading, `!!.text-center Title` |
 |`table-tight` |smaller text |
 |`table-caption-top` |puts the caption above the table |
 |`table-bordered` |a line around every cell |

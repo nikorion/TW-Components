@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
-* ''0.21.0'' (2026-12-31) -- `<<table>>` : un titre est du même côté que sa colonne, et non plus au milieu. Une colonne qui ne contient que des nombres, avec ou sans unité, ou des dates est à droite ; les autres sont à gauche.
+* ''0.21.0'' (2026-12-31) -- `<<table>>` : un titre est du même côté que sa colonne, et non plus au milieu. Une colonne qui ne contient que des nombres est à droite ; les autres sont à gauche.
 * ''0.20.0'' (2026-12-30) -- Dans un tableau, une date ou un nom avec un chiffre, `2026-12-30` ou `backup-2026.log`, n’est plus coupé à ses tirets. Un chemin ou une adresse peut se couper après chaque barre oblique. Le texte copié ne change pas. Rechargez le wiki après la mise à jour.
 * ''0.19.0'' (2026-12-30) -- Le réglage du système affiché en premier est supprimé : un bloc de code à onglets s’ouvre sur le premier. Un clic sur un onglet change toujours tous les blocs, jusqu’au rechargement du wiki.
 * ''0.18.2'' (2026-12-29) -- Tableaux `thead-strong` : les liens des lignes et du total gardent leur couleur. Un thème peut aussi colorer l’espace qu’il laisse dans le cadre d’un code sélectionné.

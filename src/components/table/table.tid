@@ -2,14 +2,14 @@ tags: $:/tags/Global
 title: $:/plugins/nikorion/components/table/table
 type: text/vnd.tiddlywiki
 
-<!-- Which columns stand on the right, heading and cells: those that hold only numbers, with or without a unit, or dates.
-  Empty cells, a dash or a question mark do not count. Formulas keep the side their format gives. TW-Dynamic-Table has
+<!-- Which columns stand on the right, heading and cells: those that hold only bare numbers. A unit, which belongs in
+  the heading, or a date keeps a column on the left (choice of the user, 2026-12-31). Empty cells, a dash or a question mark do not count. Dates and formulas keep the side their format gives. TW-Dynamic-Table has
   a copy of the two expressions (procedures/nk-dyntable-align). -->
-\procedure nk-table-figure() ^(?:[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?[$\u20ac\u00a3\u00a5]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:\s?[^\d\s.,:;/\-][^\d\s]{0,7}[23]?)?|\d{4}-\d{2}(?:-\d{2})?(?:[T ]\d{1,2}[:h]\d{2}(?::\d{2})?)?|\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|\d{1,2}(?:er|st|nd|rd|th)? [^\d\s]{3,10} \d{4}|[^\d\s]{3,10} \d{1,2}(?:st|nd|rd|th)?, \d{4})$
+\procedure nk-table-figure() ^(?!\d{17}$)[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:e[+\-]?\d+)?$
 \procedure nk-table-no-value() ^\s*[-\u2013\u2014?]?\s*$
 \function nk-table-column-format(col) [enlist:raw<format>nth<col>else[text]]
 \function nk-table-column-values(col) [subfilter<allRows>butfirst<header_row>] :map[<currentTiddler>splitregexp<delimiter>!is[blank]trim[]nth<col>] :filter[!regexp<nk-table-no-value>]
-\function nk-table-is-end-column(col) [function[nk-table-column-values],<col>limit[1]regexp<nk-table-figure>then[yes]] :filter[function[nk-table-column-values],<col>!regexp<nk-table-figure>count[]match[0]] :filter[function[nk-table-column-format],<col>!match[katex]!match[katex-inline]!match[equation]]
+\function nk-table-is-end-column(col) [function[nk-table-column-values],<col>limit[1]regexp<nk-table-figure>then[yes]] :filter[function[nk-table-column-values],<col>!regexp<nk-table-figure>count[]match[0]] :filter[function[nk-table-column-format],<col>!match[date]!match[shortdate]!match[longdate]!match[katex]!match[katex-inline]!match[equation]]
 \function nk-table-end-columns() [subfilter<allRows>first[]splitregexp<delimiter>!is[blank]count[]] :map:flat[range<currentTiddler>] :filter[function[nk-table-is-end-column],<currentTiddler>] +[join[ ]]
 \function nk-table-cell-class(col) [enlist<endColumns>match<col>then[nk-table-end]]
 
