@@ -7,6 +7,9 @@ Marks what the browsers leave out of the text selected with the mouse or the key
 - the links whose end is selected: class nk-link-selected
 - the inline codes whose start or end is selected: classes nk-code-selected-start and nk-code-selected-end
 - the highlighted passages, the same way: classes nk-mark-selected-start and nk-mark-selected-end
+- the inline codes cut by the selection and written on one line: class nk-code-cut, with the place of the selected part in
+  --nk-cut-from and --nk-cut-width. Firefox colours the height of the letters only, less than the text around: a theme can
+  paint that part itself
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
@@ -83,7 +86,48 @@ function isWhole(selection,element) {
 	return false;
 }
 
+/* The part of a code that is selected, in pixels from its edge: null if the code is whole, untouched or on several lines */
+function cutOf(range,element) {
+	const start = holdsEnd(range,element,"start"),
+		end = holdsEnd(range,element,"end");
+	if((start && end) || !range.intersectsNode(element) || element.getClientRects().length !== 1) {
+		return null;
+	}
+	const part = document.createRange();
+	part.selectNodeContents(element);
+	if(part.comparePoint(range.startContainer,range.startOffset) === 0) {
+		part.setStart(range.startContainer,range.startOffset);
+	}
+	if(part.comparePoint(range.endContainer,range.endOffset) === 0) {
+		part.setEnd(range.endContainer,range.endOffset);
+	}
+	const box = element.getBoundingClientRect(),
+		selected = part.getBoundingClientRect(),
+		// The room in the frame goes with the end that is selected
+		from = start ? 0 : selected.left - box.left,
+		to = end ? box.width : selected.right - box.left;
+	return part.collapsed || to <= from ? null : {from: from, width: to - from};
+}
+
+/* The codes cut by the selection, with their selected part */
+function cutCodes(selection) {
+	const cuts = new Map();
+	for(let i = 0; i < selection.rangeCount; i++) {
+		const range = selection.getRangeAt(i);
+		// Only a code that holds an end of the selection can be cut
+		[range.startContainer,range.endContainer].forEach((node) => {
+			const element = (node.nodeType === 1 ? node : node.parentElement).closest(CODES),
+				cut = element && !element.isContentEditable && cutOf(range,element);
+			if(cut) {
+				cuts.set(element,cut);
+			}
+		});
+	}
+	return cuts;
+}
+
 exports.startup = function() {
+	let cut = new Map();
 	const marked = MARKS.map(() => new Set());
 	let waiting = false;
 	const update = function() {
@@ -110,10 +154,31 @@ exports.startup = function() {
 			found.forEach((element) => element.classList.add(name));
 			marked[index] = found;
 		});
+		const cuts = selection && !selection.isCollapsed ? cutCodes(selection) : new Map();
+		cut.forEach((part,element) => {
+			if(!cuts.has(element)) {
+				element.classList.remove("nk-code-cut");
+				element.style.removeProperty("--nk-cut-from");
+				element.style.removeProperty("--nk-cut-width");
+			}
+		});
+		cuts.forEach((part,element) => {
+			element.classList.add("nk-code-cut");
+			element.style.setProperty("--nk-cut-from",part.from + "px");
+			element.style.setProperty("--nk-cut-width",part.width + "px");
+		});
+		cut = cuts;
 	};
+	// A narrower window may send the end of a code to the next line
+	window.addEventListener("resize",function() {
+		if(cut.size && !waiting) {
+			waiting = true;
+			window.requestAnimationFrame(update);
+		}
+	});
 	document.addEventListener("selectionchange",function() {
 		// Typing moves the cursor, which is a selection too: nothing to do then
-		if(waiting || (!marked.some((set) => set.size) && document.getSelection().isCollapsed)) {
+		if(waiting || (!cut.size && !marked.some((set) => set.size) && document.getSelection().isCollapsed)) {
 			return;
 		}
 		waiting = true;

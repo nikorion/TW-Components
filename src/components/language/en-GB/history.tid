@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/en-GB/history
 type: text/vnd.tiddlywiki
 
-* ''0.21.2'' (2027-01-01) -- A selection that stops within a highlighted passage no longer leaves its colour at the start of the next line. Reload the wiki after the update.
+* ''0.21.2'' (2027-01-01) -- A selection that stops within a highlighted passage no longer leaves its colour at the start of the next line. With a theme that paints it, a selection that stops within a code is as tall as the text around it in Firefox. Reload the wiki after the update.
 * ''0.21.1'' (2027-01-01) -- A theme can colour the room it leaves at the ends of a selected highlighted passage. Reload the wiki after the update.
 * ''0.21.0'' (2026-12-31) -- `<<table>>`: a heading stands on the same side as its column, no longer in the middle. A column that holds only numbers is on the right; the others are on the left.
 * ''0.20.0'' (2026-12-30) -- In a table, a date or a name with a digit, `2026-12-30` or `backup-2026.log`, is no longer cut at its hyphens. A path or an address may be cut after each of its slashes. What you copy does not change. Reload the wiki after the update.
