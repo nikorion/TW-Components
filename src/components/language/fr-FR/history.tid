@@ -1,7 +1,7 @@
 title: $:/plugins/nikorion/components/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
-* ''0.21.2'' (2027-01-01) -- Une sélection qui s’arrête au milieu d’un passage surligné ne laisse plus sa couleur au début de la ligne suivante. Avec un thème qui la dessine, une sélection qui s’arrête au milieu d’un code est aussi haute que le texte voisin dans Firefox, et un thème peut combler les trous autour d’une touche, d’un exposant ou d’un indice. Rechargez le wiki après la mise à jour.
+* ''0.21.2'' (2027-01-01) -- Une sélection qui s’arrête au milieu d’un passage surligné ne laisse plus sa couleur au début de la ligne suivante. Avec un thème qui la dessine, une sélection qui s’arrête au milieu d’un code est aussi haute que le texte voisin dans Firefox, et un thème peut combler les trous autour d’une touche, d’un mot en gras, d’un exposant ou d’un indice. Rechargez le wiki après la mise à jour.
 * ''0.21.1'' (2027-01-01) -- Un thème peut colorer l’espace qu’il laisse aux deux bouts d’un passage surligné, quand celui-ci est sélectionné. Rechargez le wiki après la mise à jour.
 * ''0.21.0'' (2026-12-31) -- `<<table>>` : un titre est du même côté que sa colonne, et non plus au milieu. Une colonne qui ne contient que des nombres est à droite ; les autres sont à gauche.
 * ''0.20.0'' (2026-12-30) -- Dans un tableau, une date ou un nom avec un chiffre, `2026-12-30` ou `backup-2026.log`, n’est plus coupé à ses tirets. Un chemin ou une adresse peut se couper après chaque barre oblique. Le texte copié ne change pas. Rechargez le wiki après la mise à jour.

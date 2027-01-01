@@ -14,6 +14,8 @@ Marks what the browsers leave out of the text selected with the mouse or the key
   paint that part itself
 - the bold, underlined, struck, raised and lowered words and the keys, selected from end to end: class nk-selected. The
   browsers colour the letters of a key only, and Firefox leaves gaps around small, raised or lowered letters
+- the keys, and in Firefox the links, the codes, the bold, raised and lowered words: --nk-above and --nk-below, the room between their letters (the
+  inside of the frame for a key) and the box of the text on the same line, negative where they go past it. Firefox rounds the height of each font to the pixels of the screen, so no fixed size is right everywhere
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
@@ -35,6 +37,10 @@ exports.synchronous = true;
 const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > code",
 	HIGHLIGHTS = "mark:not(.nk-code-line), .tc-inline-style",
 	WORDS = "strong, b, u, ins, s, strike, del, sup, sub, kbd",
+	OTHER_HEIGHTS = "strong, b, sup, sub, kbd, code, small, a",
+	BLOCKS = "p, li, dd, dt, td, th, blockquote, figcaption, summary, div, h1, h2, h3, h4, h5, h6",
+	ROOMS = ["--nk-above","--nk-below"],
+	UNEVEN = typeof CSS !== "undefined" && CSS.supports("-moz-appearance","none") ? "strong, b, sup, sub, kbd, " + CODES + ", " + LINKS : "kbd",
 	// Class, elements, which end of them must be selected
 	MARKS = [
 		["nk-link-selected",LINKS,"end"],
@@ -174,6 +180,34 @@ function rimsOf(range,element) {
 	return layers.length ? [layers.join(", "),(right - left) + "px",(lines[lines.length - 1].bottom - origin.top) + "px",(left - origin.left) + "px"] : null;
 }
 
+/* The room above and below a word, up to the height of the text on the same line: null without such a text */
+function roomsOf(element) {
+	const block = element.parentElement.closest(BLOCKS),
+		box = element.getClientRects()[0];
+	if(!block || !box) {
+		return null;
+	}
+	const style = window.getComputedStyle(element),
+		edge = element.matches("kbd") ? "border$Width" : "padding$",
+		top = box.top + parseFloat(style[edge.replace("$","Top")]),
+		bottom = box.bottom - parseFloat(style[edge.replace("$","Bottom")]),
+		middle = (top + bottom) / 2,
+		walker = document.createTreeWalker(block,NodeFilter.SHOW_TEXT),
+		range = document.createRange();
+	while(walker.nextNode()) {
+		const text = walker.currentNode;
+		if(text.parentElement.closest(OTHER_HEIGHTS) || text.parentElement.closest(BLOCKS) !== block) {
+			continue;
+		}
+		range.selectNodeContents(text);
+		const line = Array.from(range.getClientRects()).find((rect) => rect.width > 0 && rect.top < middle && rect.bottom > middle);
+		if(line) {
+			return [(top - line.top) + "px",(line.bottom - bottom) + "px"];
+		}
+	}
+	return null;
+}
+
 /* The passages cut by the selection */
 function cutPassages(selection) {
 	const passages = new Map();
@@ -196,7 +230,24 @@ exports.startup = function() {
 	let cut = new Map(),
 		passages = new Map();
 	const marked = MARKS.map(() => new Set());
-	let waiting = false;
+	let waiting = false,
+		rooms = new Map();
+	// Only the words that the selection has just reached; all the places are read before any is written
+	const measure = function(found) {
+		rooms.forEach((value,element) => {
+			if(!found.has(element)) {
+				ROOMS.forEach((name) => element.style.removeProperty(name));
+				rooms.delete(element);
+			}
+		});
+		const added = Array.from(found).filter((element) => !rooms.has(element) && element.matches(UNEVEN)).map((element) => [element,roomsOf(element)]);
+		added.forEach(([element,value]) => {
+			rooms.set(element,value);
+			if(value) {
+				ROOMS.forEach((name,index) => element.style.setProperty(name,value[index]));
+			}
+		});
+	};
 	const update = function() {
 		waiting = false;
 		const selection = document.getSelection();
@@ -230,6 +281,7 @@ exports.startup = function() {
 			element.style.setProperty("--nk-cut-width",part.width + "px");
 		});
 		cut = cuts;
+		measure(new Set(marked.flatMap((set) => Array.from(set)).concat(Array.from(cuts.keys()))));
 		const reached = selection && !selection.isCollapsed ? cutPassages(selection) : new Map();
 		passages.forEach((value,element) => {
 			if(!reached.has(element)) {
@@ -245,7 +297,9 @@ exports.startup = function() {
 	};
 	// A narrower window moves the words from line to line
 	window.addEventListener("resize",function() {
-		if((cut.size || passages.size) && !waiting) {
+		// Another zoom changes the rounding
+		rooms.clear();
+		if((cut.size || passages.size || marked.some((set) => set.size)) && !waiting) {
 			waiting = true;
 			window.requestAnimationFrame(update);
 		}
