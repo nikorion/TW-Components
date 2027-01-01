@@ -166,15 +166,16 @@ function rimsOf(range,element) {
 		right = Math.max(...lines.map((line) => line.right)),
 		origin = lines[0],
 		layers = [];
+	// Each room overlaps the selected letters by 1px: Chrome softens the two edges that meet at 125 or 150%, and showed a hairline
 	lines.forEach((line) => {
 		const middle = (line.top + line.bottom) / 2,
 			here = selected.filter((rect) => rect.top < middle && rect.bottom > middle),
 			layer = (x,width) => layers.push("linear-gradient(var(--nk-sel),var(--nk-sel)) " + (x - left) + "px " + (line.top - origin.top) + "px / " + width + "px " + line.height + "px no-repeat");
 		if(before && here.some((rect) => rect.left < line.left + before + 1)) {
-			layer(line.left,before);
+			layer(line.left,before + 1);
 		}
 		if(after && here.some((rect) => rect.right > line.right - after - 1)) {
-			layer(line.right - after,after);
+			layer(line.right - after - 1,after + 1);
 		}
 	});
 	return layers.length ? [layers.join(", "),(right - left) + "px",(lines[lines.length - 1].bottom - origin.top) + "px",(left - origin.left) + "px"] : null;
