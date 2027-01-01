@@ -72,6 +72,17 @@ function elementsIn(range,selector,end) {
 	return elements.filter((element) => !element.isContentEditable && holdsEnd(range,element,end));
 }
 
+/* Whether an element is selected from end to end */
+function isWhole(selection,element) {
+	for(let i = 0; i < selection.rangeCount; i++) {
+		const range = selection.getRangeAt(i);
+		if(holdsEnd(range,element,"start") && holdsEnd(range,element,"end")) {
+			return true;
+		}
+	}
+	return false;
+}
+
 exports.startup = function() {
 	const marked = MARKS.map(() => new Set());
 	let waiting = false;
@@ -85,6 +96,15 @@ exports.startup = function() {
 				for(let i = 0; i < selection.rangeCount; i++) {
 					elementsIn(selection.getRangeAt(i),selector,end).forEach((element) => found.add(element));
 				}
+			}
+			// A passage cut by the selection and written on several lines: a theme paints the room at the ends of each of its lines,
+			// those the selection does not reach too
+			if(selector === HIGHLIGHTS) {
+				found.forEach((element) => {
+					if(element.getClientRects().length > 1 && !isWhole(selection,element)) {
+						found.delete(element);
+					}
+				});
 			}
 			marked[index].forEach((element) => found.has(element) || element.classList.remove(name));
 			found.forEach((element) => element.classList.add(name));
