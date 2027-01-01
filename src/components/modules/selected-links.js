@@ -12,9 +12,9 @@ Marks what the browsers leave out of the text selected with the mouse or the key
 - the inline codes cut by the selection and written on one line: class nk-code-cut, with the place of the selected part in
   --nk-cut-from and --nk-cut-width. Firefox colours the height of the letters only, less than the text around: a theme can
   paint that part itself
-- the bold, underlined, struck, raised and lowered words and the keys, selected from end to end: class nk-selected. The
+- the bold, slanted, underlined, struck, raised and lowered words and the keys, selected from end to end: class nk-selected. The
   browsers colour the letters of a key only, and Firefox leaves gaps around small, raised or lowered letters
-- the keys, and in Firefox the links, the codes, the bold, raised and lowered words: --nk-above and --nk-below, the room between their letters (the
+- the keys, the raised and lowered words, and in Firefox the links, the codes and the bold words: --nk-above and --nk-below, the room between their letters (the
   inside of the frame for a key) and the box of the text on the same line, negative where they go past it. Firefox rounds the height of each font to the pixels of the screen, so no fixed size is right everywhere
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
@@ -36,11 +36,11 @@ exports.synchronous = true;
 
 const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > code",
 	HIGHLIGHTS = "mark:not(.nk-code-line), .tc-inline-style",
-	WORDS = "strong, b, u, ins, s, strike, del, sup, sub, kbd",
+	WORDS = "strong, b, em, i, u, ins, s, strike, del, sup, sub, kbd",
 	OTHER_HEIGHTS = "strong, b, sup, sub, kbd, code, small, a",
 	BLOCKS = "p, li, dd, dt, td, th, blockquote, figcaption, summary, div, h1, h2, h3, h4, h5, h6",
 	ROOMS = ["--nk-above","--nk-below"],
-	UNEVEN = typeof CSS !== "undefined" && CSS.supports("-moz-appearance","none") ? "strong, b, sup, sub, kbd, " + CODES + ", " + LINKS : "kbd",
+	UNEVEN = typeof CSS !== "undefined" && CSS.supports("-moz-appearance","none") ? "strong, b, sup, sub, kbd, " + CODES + ", " + LINKS : "sup, sub, kbd",
 	// Class, elements, which end of them must be selected
 	MARKS = [
 		["nk-link-selected",LINKS,"end"],
