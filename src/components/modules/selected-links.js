@@ -7,9 +7,13 @@ Marks what the browsers leave out of the text selected with the mouse or the key
 - the links whose end is selected: class nk-link-selected
 - the inline codes whose start or end is selected: classes nk-code-selected-start and nk-code-selected-end
 - the highlighted passages, the same way: classes nk-mark-selected-start and nk-mark-selected-end
+- the highlighted passages cut by the selection: class nk-mark-cut instead, and --nk-rims, the room at the ends of each of their
+  lines that the selection reaches, as layers of background, to paint in a box at the top left of the passage
 - the inline codes cut by the selection and written on one line: class nk-code-cut, with the place of the selected part in
   --nk-cut-from and --nk-cut-width. Firefox colours the height of the letters only, less than the text around: a theme can
   paint that part itself
+- the bold, underlined, struck, raised and lowered words and the keys, selected from end to end: class nk-selected. The
+  browsers colour the letters of a key only, and Firefox leaves gaps around small, raised or lowered letters
 
 A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
@@ -30,18 +34,23 @@ exports.synchronous = true;
 
 const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > code",
 	HIGHLIGHTS = "mark:not(.nk-code-line), .tc-inline-style",
+	WORDS = "strong, b, u, ins, s, strike, del, sup, sub, kbd",
 	// Class, elements, which end of them must be selected
 	MARKS = [
 		["nk-link-selected",LINKS,"end"],
 		["nk-code-selected-start",CODES,"start"],
 		["nk-code-selected-end",CODES,"end"],
 		["nk-mark-selected-start",HIGHLIGHTS,"start"],
-		["nk-mark-selected-end",HIGHLIGHTS,"end"]
+		["nk-mark-selected-end",HIGHLIGHTS,"end"],
+		["nk-selected",WORDS,"both"]
 	];
 
 /* Whether a range holds the first or the last letter of an element. Its letters, not its edges: a selection made with the
    mouse stops within the element, at the edge of its text, which is not the edge of the element */
 function holdsEnd(range,element,end) {
+	if(end === "both") {
+		return holdsEnd(range,element,"start") && holdsEnd(range,element,"end");
+	}
 	const walker = document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
 	let text = null;
 	while(walker.nextNode()) {
@@ -126,8 +135,66 @@ function cutCodes(selection) {
 	return cuts;
 }
 
+const RIMS = ["--nk-rims","--nk-rims-width","--nk-rims-height","--nk-rims-left"];
+
+/* The room at both ends of each line of a passage, where the selection reaches the first or the last letter of that line.
+   Browsers give one look to all the lines of an element: each room has its place here, measured from the top left corner */
+function rimsOf(range,element) {
+	const style = window.getComputedStyle(element),
+		before = parseFloat(style.paddingLeft),
+		after = parseFloat(style.paddingRight),
+		lines = Array.from(element.getClientRects()).filter((line) => line.width > before + after),
+		part = document.createRange();
+	part.selectNodeContents(element);
+	if(part.comparePoint(range.startContainer,range.startOffset) === 0) {
+		part.setStart(range.startContainer,range.startOffset);
+	}
+	if(part.comparePoint(range.endContainer,range.endOffset) === 0) {
+		part.setEnd(range.endContainer,range.endOffset);
+	}
+	if(part.collapsed || !lines.length) {
+		return null;
+	}
+	const selected = Array.from(part.getClientRects()).filter((rect) => rect.width > 0),
+		left = Math.min(...lines.map((line) => line.left)),
+		right = Math.max(...lines.map((line) => line.right)),
+		origin = lines[0],
+		layers = [];
+	lines.forEach((line) => {
+		const middle = (line.top + line.bottom) / 2,
+			here = selected.filter((rect) => rect.top < middle && rect.bottom > middle),
+			layer = (x,width) => layers.push("linear-gradient(var(--nk-sel),var(--nk-sel)) " + (x - left) + "px " + (line.top - origin.top) + "px / " + width + "px " + line.height + "px no-repeat");
+		if(before && here.some((rect) => rect.left < line.left + before + 1)) {
+			layer(line.left,before);
+		}
+		if(after && here.some((rect) => rect.right > line.right - after - 1)) {
+			layer(line.right - after,after);
+		}
+	});
+	return layers.length ? [layers.join(", "),(right - left) + "px",(lines[lines.length - 1].bottom - origin.top) + "px",(left - origin.left) + "px"] : null;
+}
+
+/* The passages cut by the selection */
+function cutPassages(selection) {
+	const passages = new Map();
+	for(let i = 0; i < selection.rangeCount; i++) {
+		const range = selection.getRangeAt(i);
+		[range.startContainer,range.endContainer].forEach((node) => {
+			const element = (node.nodeType === 1 ? node : node.parentElement).closest(HIGHLIGHTS);
+			if(element && !element.isContentEditable && !isWhole(selection,element)) {
+				const rims = rimsOf(range,element);
+				if(rims) {
+					passages.set(element,rims);
+				}
+			}
+		});
+	}
+	return passages;
+}
+
 exports.startup = function() {
-	let cut = new Map();
+	let cut = new Map(),
+		passages = new Map();
 	const marked = MARKS.map(() => new Set());
 	let waiting = false;
 	const update = function() {
@@ -141,14 +208,9 @@ exports.startup = function() {
 					elementsIn(selection.getRangeAt(i),selector,end).forEach((element) => found.add(element));
 				}
 			}
-			// A passage cut by the selection and written on several lines: a theme paints the room at the ends of each of its lines,
-			// those the selection does not reach too
+			// A passage cut by the selection has its own way (rimsOf)
 			if(selector === HIGHLIGHTS) {
-				found.forEach((element) => {
-					if(element.getClientRects().length > 1 && !isWhole(selection,element)) {
-						found.delete(element);
-					}
-				});
+				found.forEach((element) => isWhole(selection,element) || found.delete(element));
 			}
 			marked[index].forEach((element) => found.has(element) || element.classList.remove(name));
 			found.forEach((element) => element.classList.add(name));
@@ -168,17 +230,29 @@ exports.startup = function() {
 			element.style.setProperty("--nk-cut-width",part.width + "px");
 		});
 		cut = cuts;
+		const reached = selection && !selection.isCollapsed ? cutPassages(selection) : new Map();
+		passages.forEach((value,element) => {
+			if(!reached.has(element)) {
+				element.classList.remove("nk-mark-cut");
+				RIMS.forEach((name) => element.style.removeProperty(name));
+			}
+		});
+		reached.forEach((value,element) => {
+			element.classList.add("nk-mark-cut");
+			RIMS.forEach((name,index) => element.style.setProperty(name,value[index]));
+		});
+		passages = reached;
 	};
-	// A narrower window may send the end of a code to the next line
+	// A narrower window moves the words from line to line
 	window.addEventListener("resize",function() {
-		if(cut.size && !waiting) {
+		if((cut.size || passages.size) && !waiting) {
 			waiting = true;
 			window.requestAnimationFrame(update);
 		}
 	});
 	document.addEventListener("selectionchange",function() {
 		// Typing moves the cursor, which is a selection too: nothing to do then
-		if(waiting || (!cut.size && !marked.some((set) => set.size) && document.getSelection().isCollapsed)) {
+		if(waiting || (!cut.size && !passages.size && !marked.some((set) => set.size) && document.getSelection().isCollapsed)) {
 			return;
 		}
 		waiting = true;
