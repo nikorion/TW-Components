@@ -1,0 +1,19 @@
+tags: $:/tags/Stylesheet
+title: $:/plugins/nikorion/dyntable/styles/align
+type: text/vnd.tiddlywiki
+
+\rules only html macrodef macrocallinline
+
+/* A heading stands on the same side as its cells, never in the middle (request of the user, 2026-12-30): at the start,
+   or as the class of the table says (text-center). The columns of icons are not concerned. */
+.nk-dyntable-container thead th:not(.nk-dyntable-svg) {
+	text-align: inherit;
+}
+/* The columns of numbers, at the end: classes given by procedures/nk-dyntable-align, one per column, counted
+   from the last one. A field being edited follows its column. */
+<$list filter="[range[1,40]]" variable="n">
+.nk-dyntable-container > table.nk-dyntable-end-<$text text=<<n>>/> > :is(thead, tbody, tfoot) > tr:not(.nk-dyntable-page-footer, .nk-dyntable-delete-confirm) > :is(th, td):not(.nk-dyntable-expanded-record):nth-last-child(<$text text=<<n>>/>) { text-align: end; }
+</$list>
+.nk-dyntable-container > table > tbody > tr > td > input.nk-dyntable-textbox {
+	text-align: inherit;
+}
