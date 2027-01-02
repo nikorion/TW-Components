@@ -1,6 +1,6 @@
 /* The colour of each kind, shared by the components: one hue, one meaning, never a decoration. A palette
    may give its own (nk-<kind>-head, the title of a callout and a badge; nk-<kind>-body, the rest of a callout;
-   nk-<kind>-line, the line at its start; nk-<kind>-icon, the icon on them: as Bristol, Folio and Kern do).
+   nk-<kind>-line, the line at its start; nk-<kind>-icon, the icon on them: as Gamut, Folio and Kern do).
    Otherwise it comes from the four stability-* keys of the core, alone or two by two: the line is mixed with the
    text colour, because alone, some are too close to the background of a dark palette. No colour is written here. */
 .nk-callout,

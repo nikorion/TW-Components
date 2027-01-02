@@ -17,7 +17,7 @@ Marks what the browsers leave out of the text selected with the mouse or the key
 - the keys, the raised and lowered words, and in Firefox the links, the codes and the bold words: --nk-above and --nk-below, the room between their letters (the
   inside of the frame for a key) and the box of the text on the same line, negative where they go past it. Firefox rounds the height of each font to the pixels of the screen, so no fixed size is right everywhere
 
-A theme may draw an icon after a link (Bristol, Folio and Kern do). It is not text, so the browsers leave it out of the
+A theme may draw an icon after a link (Gamut, Folio and Kern do). It is not text, so the browsers leave it out of the
 selection: a hole in the colour. With this class, a theme gives it the colours of the selection. Only the look changes:
 the icon is still no part of what is copied. The same goes for the room a theme leaves in the frame of a code or at the
 ends of a highlighted passage.

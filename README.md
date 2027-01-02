@@ -42,7 +42,7 @@ One exception: the headings of a table can take one of 8 pale tints, at the choi
 
 No colour is written in the stylesheets. They all come from the palette, in this order:
 
-1. the keys of the palette, if it has them (those of Bristol, Folio and Kern do): `nk-<kind>-head` for the title of a callout and for a badge, `nk-<kind>-body` for the rest of a callout, `nk-<kind>-line` for the line at its start, `nk-<kind>-icon` for the icon;
+1. the keys of the palette, if it has them (those of Gamut, Folio and Kern do): `nk-<kind>-head` for the title of a callout and for a badge, `nk-<kind>-body` for the rest of a callout, `nk-<kind>-line` for the line at its start, `nk-<kind>-icon` for the icon;
 2. otherwise the 4 `stability-*` keys of TiddlyWiki, alone or in pairs, mixed with the text colour. Used alone, some of them are hard to see on a dark background. The backgrounds of a callout then take a little of the colour, over the background of the note.
 
 The tints of the headings follow the same order: `nk-thead-<hue>`, if the palette provides it, otherwise a little of the colours above over the background of the note. A palette may also give the colour of the text on the title of a callout and on these headings: `nk-tint-tx`, and that of the lines of such a table: `nk-thead-<hue>-line`. `nk-thead-strong` is the ground of the headings of the stronger table with no tint (`thead-strong`); with `-row`, `-foot` and `-tx` after the name, those of the rows and of the total, and the text. Without them, the greys come from the background of the note.
