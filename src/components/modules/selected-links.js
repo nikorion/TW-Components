@@ -41,6 +41,8 @@ const LINKS = "a.tc-tiddlylink, a.tc-tiddlylink-external", CODES = ":not(pre) > 
 	BLOCKS = "p, li, dd, dt, td, th, blockquote, figcaption, summary, div, h1, h2, h3, h4, h5, h6",
 	ROOMS = ["--nk-above","--nk-below"],
 	UNEVEN = typeof CSS !== "undefined" && CSS.supports("-moz-appearance","none") ? "strong, b, sup, sub, kbd, " + CODES + ", " + LINKS : "sup, sub, kbd",
+	// Of the ends of a cut passage over its letters, in pixels (rimsOf)
+	OVERLAP = typeof CSS !== "undefined" && CSS.supports("-moz-appearance","none") ? 0 : 1,
 	// Class, elements, which end of them must be selected
 	MARKS = [
 		["nk-link-selected",LINKS,"end"],
@@ -166,16 +168,17 @@ function rimsOf(range,element) {
 		right = Math.max(...lines.map((line) => line.right)),
 		origin = lines[0],
 		layers = [];
-	// Each room overlaps the selected letters by 1px: Chrome softens the two edges that meet at 125 or 150%, and showed a hairline
+	// Each room overlaps the selected letters by 1px: Chrome softens the two edges that meet at 125 or 150%, and showed a hairline.
+	// Not in Firefox, which rounds both to the same pixel: the overlap cut the frame of a key
 	lines.forEach((line) => {
 		const middle = (line.top + line.bottom) / 2,
 			here = selected.filter((rect) => rect.top < middle && rect.bottom > middle),
 			layer = (x,width) => layers.push("linear-gradient(var(--nk-sel),var(--nk-sel)) " + (x - left) + "px " + (line.top - origin.top) + "px / " + width + "px " + line.height + "px no-repeat");
 		if(before && here.some((rect) => rect.left < line.left + before + 1)) {
-			layer(line.left,before + 1);
+			layer(line.left,before + OVERLAP);
 		}
 		if(after && here.some((rect) => rect.right > line.right - after - 1)) {
-			layer(line.right - after - 1,after + 1);
+			layer(line.right - after - OVERLAP,after + OVERLAP);
 		}
 	});
 	return layers.length ? [layers.join(", "),(right - left) + "px",(lines[lines.length - 1].bottom - origin.top) + "px",(left - origin.left) + "px"] : null;
