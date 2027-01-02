@@ -4,7 +4,7 @@
   "description": "Callouts, badges, cards, examples, tables and code blocks; colours from your palette",
   "author": "nikorion",
   "source": "https://github.com/nikorion/TW-Components",
-  "list": "readme license history",
+  "list": "readme settings license history",
   "version": "0.21.2",
   "stability": "STABILITY_1_EXPERIMENTAL",
   "core-version": ">=5.4.0",
