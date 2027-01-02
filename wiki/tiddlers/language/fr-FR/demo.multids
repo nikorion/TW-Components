@@ -1,0 +1,3 @@
+title: $:/nikorion/language/fr-FR/Demo/
+
+Comment/Page: La seule page d’exemples, pour le wiki de dev et pour les visiteurs de la démo en ligne. Son texte est dans language/<lang>/demo.tid. sample montre un extrait de code, puis son résultat : n’écrivez jamais les deux à la main.

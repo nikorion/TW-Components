@@ -1,13 +1,12 @@
 created: 20261223140000000
 creator: nikorion
-modified: 20261223140000000
+modified: 20270102145825576
 modifier: nikorion
 title: Demo
 type: text/vnd.tiddlywiki
 
 <!--
-The one page of examples, for the dev wiki and for the visitors of the online demo. Its text is in
-language/<lang>/demo.tid. sample shows a piece of code, then its result: never write both by hand.
+<<dev-lingo "Demo/Comment/Page">>
 -->
 \procedure sample(code)
 <$codeblock code=<<code>>/>
