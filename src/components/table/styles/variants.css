@@ -1,7 +1,7 @@
 /* Classes for any table of a note: |table-center thead-blue|k, or the class parameter of <<table>>.
    They have the names of Shiraz and Bootstrap, so that existing notes keep working. No colour is written
    here: they come from the palette. Selectors start with "table" to win over the copies of these classes
-   in Shiraz and TW-Dynamic-Table, whatever the order of the stylesheets. */
+   in Shiraz and Dynamic Table, whatever the order of the stylesheets. */
 
 /* A date, or a name with a digit, never cut at its hyphens (modules/table-breaks.js) */
 .nk-nobreak {

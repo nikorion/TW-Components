@@ -11,7 +11,7 @@ export default [
     ],
   },
   {
-    files: ["src/components/modules/*.js"],
+    files: ["src/*/modules/*.js"],
     languageOptions: {
       ecmaVersion: 2021,
       sourceType: "script",

@@ -6,3 +6,4 @@ title: $:/DefaultTiddlers
 type: text/vnd.tiddlywiki
 
 $:/plugins/nikorion/components
+$:/plugins/nikorion/dyntable

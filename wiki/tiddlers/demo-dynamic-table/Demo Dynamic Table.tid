@@ -2,52 +2,52 @@ created: 20260919000020172
 creator: nikorion
 modified: 20260919000244745
 modifier: nikorion
-title: Demo
+title: Demo Dynamic Table
 type: text/vnd.tiddlywiki
 
-<<dev-lingo "Demo/Intro">>
+<<dev-lingo "DemoDynamicTable/Intro">>
 
-<<dev-lingo "Demo/BasicHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/BasicHeading" mode="block">>
 
-<<dev-lingo "Demo/BasicBody">>
+<<dev-lingo "DemoDynamicTable/BasicBody">>
 
 <<dyntable filter:"[tag[Demo Task]]" fields:"title status priority due-date tags" stateTiddler:"Demo/basic" editButton:"no"
 class="table-borderless table-lines thead-strong table-tight table-rounded-3 table-sides table-center">>
 
-<<dev-lingo "Demo/EditableHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/EditableHeading" mode="block">>
 
-<<dev-lingo "Demo/EditableBody">>
+<<dev-lingo "DemoDynamicTable/EditableBody">>
 
 <<dyntable filter:"[tag[Demo Task]]" fields:"nk-checkbox nk-expand title status priority due-date nk-clone nk-delete" pagination:"yes" caption:"Demo tasks" stateTiddler:"Demo/editable">>
 
-<<dev-lingo "Demo/FooterHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/FooterHeading" mode="block">>
 
-<<dev-lingo "Demo/FooterBody">>
+<<dev-lingo "DemoDynamicTable/FooterBody">>
 
 <<dyntable filter:"[tag[Demo Task]]" fields:"title priority" sortType:"number" footer:"sum average:1 min max" stateTiddler:"Demo/footer">>
 
-<<dev-lingo "Demo/AverageMedianHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/AverageMedianHeading" mode="block">>
 
-<<dev-lingo "Demo/AverageMedianBody">>
+<<dev-lingo "DemoDynamicTable/AverageMedianBody">>
 
-<<dev-lingo "Demo/AverageBetter">>
+<<dev-lingo "DemoDynamicTable/AverageBetter">>
 
 <<dyntable filter:"[tag[Demo Expense]]" fields:"title amount" sortType:"number" footer:"sum average:1 median:1" stateTiddler:"Demo/expenses">>
 
-<<dev-lingo "Demo/MedianBetter">>
+<<dev-lingo "DemoDynamicTable/MedianBetter">>
 
 <<dyntable filter:"[tag[Demo Ticket]]" fields:"title hours" sortType:"number" footer:"average:1 median:1" stateTiddler:"Demo/tickets">>
 
-<<dev-lingo "Demo/ReliableHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/ReliableHeading" mode="block">>
 
-<<dev-lingo "Demo/ReliableBody">>
+<<dev-lingo "DemoDynamicTable/ReliableBody">>
 
 <<dyntable filter:"[tag[Demo Ticket]]" fields:"title hours" sortType:"number" footer:"average:1 median:1 min max" stateTiddler:"Demo/reliable">>
 
-<<dev-lingo "Demo/ReliableFooterNote">>
+<<dev-lingo "DemoDynamicTable/ReliableFooterNote">>
 
-<<dev-lingo "Demo/GradesHeading" mode="block">>
+<<dev-lingo "DemoDynamicTable/GradesHeading" mode="block">>
 
-<<dev-lingo "Demo/GradesBody">>
+<<dev-lingo "DemoDynamicTable/GradesBody">>
 
 <<dyntable filter:"[tag[Demo Student]]" fields:"title grade-maths" sortType:"number" footer:"average:1@grade-maths median max" stateTiddler:"Demo/grades">>

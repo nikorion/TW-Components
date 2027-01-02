@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Renders an editable, sortable, paginated HTML table from a filter — one row per tiddler, one column per field or data-index. Extracted from [[Shiraz|https://github.com/kookma/TW-Shiraz]]'s Dynamic Table feature as an independent plugin, with no dependency on Shiraz itself.
 
-<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/dyntable]] :filter[[Demo]is[tiddler]]" variable="nk-demo">Ready-made tables to try: [[Demo]].</$list>
+<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/dyntable]] :filter[[Demo Dynamic Table]is[tiddler]]" variable="nk-demo">Ready-made tables to try: [[Demo Dynamic Table]].</$list>
 
 ! Usage
 

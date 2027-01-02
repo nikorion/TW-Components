@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/dyntable/language/fr-FR/history
 type: text/vnd.tiddlywiki
 
+* ''1.1.1'' (2027-01-02) -- Les sources et la démo de Dynamic Table sont maintenant dans [[TW-Components|https://github.com/nikorion/TW-Components]]. Il reste un plugin à part.
 * ''1.1.0'' (2026-12-31) -- Un titre est du même côté que sa colonne, et non plus au milieu. Une colonne qui ne contient que des nombres est à droite ; les autres sont à gauche, tags et couleurs compris. Les totaux du pied sont de nouveau sous leur colonne quand le tableau commence par plusieurs colonnes d’icônes.
 * ''1.0.3'' (2026-12-30) -- Sur un écran tactile, une colonne avec une aide a un bouton à côté de son titre : touchez-le pour lire l’aide. Le libellé d’une ligne de pied affiche son explication quand vous le touchez ou l’atteignez au clavier.
 * ''1.0.2'' (2026-12-27) -- Les tableaux se rafraîchissent plus vite : le modèle de chaque colonne est cherché une fois pour tout le tableau, et non plus dans chaque cellule.

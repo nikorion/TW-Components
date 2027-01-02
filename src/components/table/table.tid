@@ -3,7 +3,7 @@ title: $:/plugins/nikorion/components/table/table
 type: text/vnd.tiddlywiki
 
 <!-- Which columns stand on the right, heading and cells: those that hold only bare numbers. A unit, which belongs in
-  the heading, or a date keeps a column on the left (choice of the user, 2026-12-31). Empty cells, a dash or a question mark do not count. Dates and formulas keep the side their format gives. TW-Dynamic-Table has
+  the heading, or a date keeps a column on the left (choice of the user, 2026-12-31). Empty cells, a dash or a question mark do not count. Dates and formulas keep the side their format gives. The plugin Dynamic Table has
   a copy of the two expressions (procedures/nk-dyntable-align). -->
 \procedure nk-table-figure() ^(?!\d{17}$)[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:e[+\-]?\d+)?$
 \procedure nk-table-no-value() ^\s*[-\u2013\u2014?]?\s*$

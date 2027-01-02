@@ -11,7 +11,7 @@ type: text/vnd.tiddlywiki
   typed remakes no cell, so that the field keeps the cursor. A variable around the table would remake them all.
   Counted from the end, for the label of a footer row spans the first columns.
 
-  TW-Components has a copy of the two expressions (table/table). -->
+  The plugin Components has a copy of the two expressions (table/table). -->
 \procedure nk-dyntable-figure() ^(?!\d{17}$)[+\-\u2212\u00b1~\u2248<>\u2264\u2265]?\s?\d+(?:[ \u00a0\u202f'\u2019.,]\d{3})*(?:[.,]\d*)?(?:e[+\-]?\d+)?$
 \procedure nk-dyntable-no-value() ^\s*[-\u2013\u2014?]?\s*$
 \function nk-dyntable-align-values(records,currentColumn) [<dataType>match[field]then<records>enlist-input:raw[]get<currentColumn>!regexp<nk-dyntable-no-value>] [<dataType>match[index]then<records>enlist-input:raw[]getindex<currentColumn>!regexp<nk-dyntable-no-value>]

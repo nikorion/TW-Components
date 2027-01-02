@@ -1,6 +1,7 @@
 title: $:/plugins/nikorion/dyntable/language/en-GB/history
 type: text/vnd.tiddlywiki
 
+* ''1.1.1'' (2027-01-02) -- The sources and the demo of Dynamic Table are now in [[TW-Components|https://github.com/nikorion/TW-Components]]. It stays a separate plugin.
 * ''1.1.0'' (2026-12-31) -- A heading stands on the same side as its column, no longer in the middle. A column that holds only numbers is on the right; the others are on the left, tags and colours too. The totals of the footer stand under their column again when the table starts with several columns of icons.
 * ''1.0.3'' (2026-12-30) -- On a touch screen, a column with a hint has a button beside its heading: touch it to read the hint. The label of a footer row shows its explanation when touched, or reached with the keyboard.
 * ''1.0.2'' (2026-12-27) -- Tables refresh faster: the template of each column is looked up once for the table, no longer in every cell.

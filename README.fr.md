@@ -5,9 +5,12 @@
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 ![TiddlyWiki](https://img.shields.io/badge/TiddlyWiki-%E2%89%A55.4.0-blue)
 
-Un plugin TiddlyWiki qui apporte six composants au contenu d’une note : le callout (remarque encadrée), le badge, la fiche, l’exemple, le tableau et le bloc de code. Toutes les couleurs viennent de la palette du wiki.
+Deux plugins TiddlyWiki pour le contenu d’une note, à installer ensemble ou l’un sans l’autre :
 
-## Présentation
+- **Components** : le callout (remarque encadrée), le badge, la fiche, l’exemple, le tableau et le bloc de code. Toutes les couleurs viennent de la palette du wiki.
+- **Dynamic Table** : `<<dyntable>>`, un tableau modifiable, triable et paginé, construit depuis un filtre.
+
+## Components
 
 | Composant | Rôle | Exemple |
 |---|---|---|
@@ -51,20 +54,34 @@ Un bloc de code prend les couleurs du plugin officiel Highlight, ou celles du th
 
 La couleur de chaque type et de chaque état atteint un contraste d’au moins 3:1 avec les palettes de TiddlyWiki 5.4.1. Le contraste du texte lui-même dépend de la palette.
 
+## Dynamic Table
+
+`<<dyntable>>` dessine un tableau depuis un filtre : une ligne par tiddler, une colonne par champ ou par index.
+
+```
+<<dyntable filter:"[tag[task]]" fields:"title status tags modified"/>>
+```
+
+Un tableau écrit dans la note relève de `<<table>>`, de Components. `<<dyntable>>` montre des tiddlers et permet de les modifier.
+
+Il vient du tableau dynamique de [Shiraz](https://github.com/kookma/TW-Shiraz), de Mohammad Rahmani. Il n’a pas besoin de Shiraz, et les deux peuvent être installés dans le même wiki.
+
+Le readme du plugin décrit les paramètres, les modèles de colonnes et les réglages.
+
 ## Installation
 
-**Démo en ligne** : [nikorion.github.io/TW-Components](https://nikorion.github.io/TW-Components/), pour essayer le plugin avant de l’installer.
+**Démo en ligne** : [nikorion.github.io/TW-Components](https://nikorion.github.io/TW-Components/), pour essayer les plugins avant de les installer.
 
 **Depuis la bibliothèque de plugins nikorion** (TiddlyWiki propose ensuite chaque nouvelle version en mise à jour) :
 
 1. Sur [nikorion.github.io/TW-Plugin-Library](https://nikorion.github.io/TW-Plugin-Library/), glissez le bouton **Bibliothèque de plugins nikorion** sur votre wiki (une fois par wiki).
-2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Components**.
+2. Ouvrez *Panneau de configuration → Plugins → Obtenir d’autres plugins → Ouvrir la bibliothèque de plugins*, choisissez l’onglet nikorion et installez **Components**, **Dynamic Table** ou les deux.
 
-**À la main** : téléchargez [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) et glissez-le sur votre wiki, puis rechargez la page.
+**À la main** : téléchargez [`TW-Components-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Components-Plugin.json) ou [`TW-Dynamic-Table-Plugin.json`](https://nikorion.github.io/TW-Components/TW-Dynamic-Table-Plugin.json) et glissez-le sur votre wiki, puis rechargez la page.
 
-Le plugin nécessite TiddlyWiki 5.4.0 ou plus récent.
+Components nécessite TiddlyWiki 5.4.0 ou plus récent, Dynamic Table 5.3.5 ou plus récent.
 
-Il remplace l’ancien plugin Table (`$:/plugins/nikorion/table`), qui n’est plus publié : `<<table>>` et les classes gardent leurs noms.
+Components remplace l’ancien plugin Table (`$:/plugins/nikorion/table`), qui n’est plus publié : `<<table>>` et les classes gardent leurs noms.
 
 ## Développement
 
@@ -74,7 +91,7 @@ Clonez [tw-dev](https://github.com/nikorion/tw-dev) à côté de ce dépôt : l
 pnpm install
 pnpm lint     # contrôle les modules JavaScript
 pnpm dev      # wiki de dev avec rechargement à chaud ; l'URL s'affiche au démarrage
-pnpm build    # dist/TW-Components-Plugin.json et docs/ (wiki de démo)
+pnpm build    # dist/ (un fichier JSON par plugin) et docs/ (wiki de démo)
 ```
 
 La commande `pnpm build` seule a besoin de la variable `TIDDLYWIKI_PLUGIN_PATH` : faites-la pointer sur `../tw-dev/.state/TW-Components/plugins`, créé par `pnpm dev`.
@@ -83,7 +100,9 @@ Le wiki de dev prend le thème Folio dans les sources locales de [TW-Themes](htt
 
 ## Structure
 
-Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/kinds.css` contient la seule chose qu’ils partagent : les couleurs.
+Chaque plugin a son dossier : `src/components/` et `src/dyntable/`. Ils partagent le wiki de dev et la démo, et aucun n’a besoin de l’autre. Les classes de tableau (`table-*`, `thead-*`) sont donc dans les deux : `components/table/styles/variants.css` et `dyntable/styles/table-variants.css`. Corrigez l’un, puis l’autre.
+
+Dans Components, chaque composant a son dossier, avec sa procédure et sa feuille de style dans des fichiers séparés. `styles/kinds.css` contient la seule chose qu’ils partagent : les couleurs.
 
 **Ajouter un type de callout** : créez un tiddler dans `callout/types/`, avec l’icône pour texte, et ajoutez son nom au fichier `callout.multids` de chaque langue. Son champ `kind` (genre) nomme sa couleur : une qui existe, ou une nouvelle à ajouter dans `styles/kinds.css`.
 
@@ -96,6 +115,22 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 **Suivre TiddlyWiki** : à chaque nouvelle version, comparez `overrides/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
 
 **Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
+
+## Étendre Dynamic Table depuis un autre plugin
+
+Dynamic Table ne connaît aucun champ hormis ceux du core. Un autre plugin lui fait connaître ses propres champs en taguant des tiddlers, que le tableau collecte avec `[all[shadows+tiddlers]tag[…]]` — rien à modifier ici, et rien ne se passe quand ce plugin est absent :
+
+| Tag | Tiddler | Évalué avec |
+|---|---|---|
+| `$:/tags/nk-dyntable/BodyTemplate` + `nk-dyntable-column-filter` | un modèle de cellule, choisi quand le filtre renvoie quelque chose (un `nk-dyntable-column-list` qui nomme la colonne l’emporte sur lui) | `currentColumn` |
+| `$:/tags/nk-dyntable/BodyTemplate` + `nk-dyntable-sort-filter` (+ `nk-dyntable-sort-type`) | la clé de tri d’une colonne calculée, utilisée quand le tableau est trié sur une colonne que nomme son `nk-dyntable-column-list` ; le type remplace le `sortType` du tableau ; `footer` calcule sur la même clé et affiche sommes/moyennes/extrêmes via la procédure nommée par un `nk-dyntable-value-format` facultatif (paramètre `value`) (exemple intégré : `templates/body/nk-size`) | l’enregistrement en entrée et `currentTiddler` |
+| `$:/tags/nk-dyntable/RowClassFilter` | un filtre dont tous les résultats sont ajoutés aux classes de la ligne (`nk-dyntable-row-success` et `nk-dyntable-row-danger` sont stylées ici) | `currentRecord` |
+| `$:/tags/nk-dyntable/ColumnLabelFilter` | un filtre qui donne l’en-tête de colonne ; le premier qui renvoie quelque chose l’emporte, donc ne rien renvoyer — pas une chaîne vide — pour une colonne inconnue | `currentTiddler` = `currentColumn` |
+| `$:/tags/nk-dyntable/ColumnHintFilter` | un filtre qui donne l’infobulle de l’en-tête de colonne, même contrat que les filtres de libellé (le premier qui renvoie quelque chose l’emporte ; rien pour une colonne inconnue) ; pas d’infobulle si aucun ne répond | `currentTiddler` = `currentColumn` |
+| `$:/tags/nk-dyntable/ColumnNoCalcFilter` | un filtre qui renvoie quelque chose pour une colonne que les lignes `footer` ne nommant aucune colonne (sans `@`) doivent ignorer — des codes d’allure numérique, pas des quantités ; une colonne nommée après `@` est tout de même calculée | `currentTiddler` = `currentColumn` |
+| `$:/tags/nk-dyntable/Procedure` | procédures et fonctions importées dans chaque tableau (`\import`), à l’usage des modèles | — |
+
+Un modèle de corps voit `currentRecord` (le tiddler de la ligne), `currentColumn` (le champ ou l’index), `tempTableEdit` (`getindex[mode]` vaut `edit` en mode édition) et `tempTableSort` (`getindex[sortIndex]` : la colonne de tri, verrouillée en mode édition), et peut utiliser les chaînes `dyntable-lingo`/`dyntable-lingo-text` (`Tables/Select`, `Tables/Format/Date`…) et les classes de cellule (`nk-dyntable-cell-left`, `nk-dyntable-col-fixedsize`, `nk-dyntable-date`, `nk-dyntable-overdue`, `nk-dyntable-locked-cell`). Ces noms constituent le contrat : [TW-PKM](https://github.com/nikorion/TW-PKM) s’appuie dessus pour les colonnes du plugin PKM (`src/pkm/fields/dyntable/`), donc un renommage ici le casse.
 
 ## Crédits
 

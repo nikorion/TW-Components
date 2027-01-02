@@ -3,11 +3,11 @@
 	"name": "Dynamic Table",
 	"description": "Dynamic Table: editable, sortable, paginated HTML tables from a filter",
 	"author": "nikorion",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"stability": "STABILITY_1_EXPERIMENTAL",
 	"core-version": ">=5.3.5",
 	"list": "readme settings license history",
-	"source": "https://github.com/nikorion/TW-Dynamic-Table",
+	"source": "https://github.com/nikorion/TW-Components",
 	"type": "application/json",
 	"plugin-type": "plugin"
 }

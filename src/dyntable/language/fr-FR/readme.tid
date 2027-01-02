@@ -3,7 +3,7 @@ type: text/vnd.tiddlywiki
 
 Affiche un tableau HTML éditable, triable et paginable à partir d’un filtre — une ligne par tiddler, une colonne par champ ou index de data-tiddler. Extrait de la fonctionnalité Dynamic Table de [[Shiraz|https://github.com/kookma/TW-Shiraz]] sous forme de plugin indépendant, sans dépendance à Shiraz lui-même.
 
-<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/dyntable]] :filter[[Demo]is[tiddler]]" variable="nk-demo">Des tableaux tout faits, à essayer : [[Demo]].</$list>
+<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/dyntable]] :filter[[Demo Dynamic Table]is[tiddler]]" variable="nk-demo">Des tableaux tout faits, à essayer : [[Demo Dynamic Table]].</$list>
 
 ! Utilisation
 
