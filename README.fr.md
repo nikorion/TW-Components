@@ -93,7 +93,7 @@ Chaque composant a son dossier dans `src/components/`, avec sa procédure et sa 
 
 **Liens sélectionnés** : `modules/selected-links.js` donne la classe `nk-link-selected` à chaque lien dont la fin est dans le texte sélectionné. Un thème peut alors colorer son icône, que les navigateurs laissent hors de la sélection. Il donne aussi `nk-code-selected-start` et `nk-code-selected-end` à chaque code en ligne dont le début ou la fin est sélectionné, pour l’espace qu’un thème laisse dans son cadre.
 
-**Suivre TiddlyWiki** : à chaque nouvelle version, comparez `snippets/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
+**Suivre TiddlyWiki** : à chaque nouvelle version, comparez `overrides/stamp-dropdown.tid`, `modules/code-rule.js` et `tabs/tab-link.tid` avec les originaux. Ils remplacent un tiddler, une règle et une macro (`tabs-tab`) du cœur, qui n’offre pas de point d’accroche pour cela.
 
 **Changer le style depuis un thème** : visez les classes `nk-*` et l’attribut `data-nk-kind`. La police de `ex` est la variable `--nk-heading-font`, si le thème la définit. Le plugin n’a besoin d’aucun thème, et aucun thème n’a besoin de lui.
 
