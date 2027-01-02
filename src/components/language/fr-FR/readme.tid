@@ -3,6 +3,8 @@ type: text/vnd.tiddlywiki
 
 Six composants pour le contenu de vos notes : le callout, une remarque encadrée ; le badge, une courte étiquette dans le texte ; la fiche, qui met un sujet à part ; l’exemple, un texte qu’on étudie ; le tableau, triable et écrit au format CSV ; le bloc de code, avec son langage, son système et un bouton pour copier. Des classes changent aussi l’aspect de n’importe quel tableau.
 
+<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/components]] :filter[[Demo]is[tiddler]]" variable="nk-demo">Tous les composants, avec le code à copier : [[Demo]].</$list>
+
 ''Chaque couleur a un seul sens'' : le type d’un callout, ou l’état donné par un badge. Elle ne décore jamais, et elle n’est jamais seule : une icône l’accompagne toujours. Une exception : les en-têtes de tableau, dont vous choisissez la teinte. Toutes les couleurs viennent de la palette du wiki.
 
 !! Callout

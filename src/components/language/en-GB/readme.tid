@@ -3,6 +3,8 @@ type: text/vnd.tiddlywiki
 
 Six components for the content of your notes: the callout, a framed remark; the badge, a short label in the text; the card, which sets one subject apart; the example, a text under study; the table, sortable and written as CSV; the code block, with its language, its system and a copy button. Classes also change the look of any table.
 
+<$list filter="[subfilter{$:/DefaultTiddlers}match[$:/plugins/nikorion/components]] :filter[[Demo]is[tiddler]]" variable="nk-demo">Every component with the code to copy: [[Demo]].</$list>
+
 ''Each colour has one meaning'': the type of a callout, or the state told by a badge. It never decorates, and it never stands alone: an icon always comes with it. One exception: the headings of a table, whose tint you choose. All the colours come from the palette of the wiki.
 
 !! Callout
